@@ -1,0 +1,47 @@
+# 将作品接入项目集
+
+[项目集首页](https://cochranek.github.io/) · [已接入作品](README.md) · [部署记录](https://github.com/CochraneK/cochranek.github.io/actions/workflows/pages.yml)
+
+有独立网站的作品可以只在项目集首页添加链接，继续由原站发布。需要由本站托管的作品，按下列步骤接入。修改仓库可见性或 README 本身不会配置跨仓库同步。
+
+## 先确定读者使用的地址
+
+| 用途 | 链接写法 |
+| --- | --- |
+| 分享作品 | 直接使用线上网址，如 [越南卷](https://cochranek.github.io/history-country/vn/)。原网址仍可用时不用改。 |
+| 分享某一页或文件 | 保留子路径、大小写、查询参数和书签，如 [1954 年年表](https://cochranek.github.io/history-country/vn/#view=timeline&year=1954) 和 [打印件](https://cochranek.github.io/history-country/vn/downloads/timeline.pdf)。 |
+| 检查同步结果 | 在维护说明中链接[展示仓库的成品目录](https://github.com/CochraneK/cochranek.github.io/tree/main/history-country/vn/)。 |
+| 阅读源码或开发文档 | 在源仓库 README 中保留相对链接。公开页面只引用访客可以访问的内容。 |
+
+迁移前检查其他 README、徽章、插图、下载按钮和二维码。指向源仓库文件、原始文件地址或 Releases 的公开链接，需要为访客另备公开文件后再换网址。已对外分享的页面应保留原路径或兼容入口。
+
+## 首次接入
+
+1. **确认公开范围。** 在源仓库把网页、所需资源和允许下载的文件生成到干净的输出目录。检查 HTML、JavaScript、数据文件和下载件中实际包含的内容。访客可以保存这些文件。原稿、内部记录、未公开数据和凭据留在源仓库或受控环境。
+2. **登记展示目录。** 每个作品占用独立路径。新顶层项目需要在[站点构建脚本](.github/assemble.py)中显式加入发布范围，并在[首页](index.html)和 [README](README.md) 添加入口。单独上传目录不会让新顶层项目自动上线。
+3. **配置源仓库工作流。** 指定发布分支、构建命令、检查项目和目标路径。检查通过后，用专用的发布凭据只同步该目录到 `CochraneK/cochranek.github.io` 的 `main`。检查失败或成品无变化时不提交。拉取请求只运行检查。避免把源仓库整个复制过来。
+4. **验证再交付。** 核对源仓库运行结果、展示仓库改动范围和本站部署记录。用未登录的浏览器检查旧网址、深层链接、图片和下载。把实际分支、目录、网址和验证方法填进源仓库 README。
+
+各国近现代史共用 `history-country/`。新卷按 `history-country/<两位小写国家代码>/` 发布，每卷有独立的 `index.html`、素材和下载件。配置该卷的源端发布流程后，本站会自动汇总国家目录。越南卷继续保留原有阅读路径。
+
+## 可复制到源仓库的 README
+
+完成自动发布配置后，用本项目实际值替换以下花括号字段。只有外链的项目只需注明网址和原站的维护方式。
+
+```markdown
+## 在线访问与自动发布
+
+[打开作品]({公开网址}) · [项目集](https://cochranek.github.io/) · [已发布文件](https://github.com/CochraneK/cochranek.github.io/tree/main/{目标目录}/)
+
+请在本仓库修改源码和内容。完成修改后，推送或合并到 `{发布分支}`。
+[本项目工作流]({源仓库工作流网址}) 通过检查后，将 `{构建输出目录}` 中允许公开的成品自动同步到
+`CochraneK/cochranek.github.io` 的 `main` 分支，范围仅限 `{目标目录}/`。
+请勿直接修改展示仓库中的成品。成品无变化时跳过提交。
+
+有更新时，查看[项目集部署记录](https://github.com/CochraneK/cochranek.github.io/actions/workflows/pages.yml)，
+再用未登录的浏览器打开作品，核对 {关键页面和下载件}。
+```
+
+## 更新后没有看到变化
+
+先看源仓库工作流是否运行并通过。若成品没有变化，展示仓库不会收到新的提交。若已有成品提交，核对该提交对应的[本站部署记录](https://github.com/CochraneK/cochranek.github.io/actions/workflows/pages.yml)。内容需要修正或回退时，在源仓库处理后重新发布。
