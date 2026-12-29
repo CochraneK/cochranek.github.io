@@ -31,7 +31,7 @@
     a:hover {color:var(--accent)}
     :focus-visible {outline:3px solid #0079bd;outline-offset:4px}
     svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-    header,.brand,.index,.github,.project,.action,.extra,footer,footer nav {display:flex;align-items:center}
+    header,.brand,.index,.github,.project,.action,footer,footer a {display:flex;align-items:center}
     header {gap:clamp(20px,3.2vw,48px);padding:20px 0;border-bottom:1px solid var(--rule)}
     .brand {gap:10px}
     .brand strong {font:bold 25px/1.2 Georgia,serif;letter-spacing:-.6px}
@@ -84,10 +84,11 @@
       .project:hover svg {transform:translateX(3px)}
       .preview:hover {transform:translateY(-2px)}
     }
-    footer {border-top:1px solid var(--rule);justify-content:space-between;padding:20px 0 30px;gap:14px;flex-wrap:wrap;color:var(--subtle)}
-    footer nav {gap:0 24px;flex-wrap:wrap}
-    footer strong {font-size:14px;color:var(--ink)}
-    footer small {font-size:12px}
+    footer {border-top:1px solid var(--rule);justify-content:space-between;padding:16px 0 24px;gap:16px}
+    footer small {font-size:13px;color:var(--subtle)}
+    footer small span {display:inline-block}
+    footer a {gap:6px;white-space:nowrap}
+    footer svg {transform:rotate(-90deg)}
     /* 预览只在用户打开时加载，按屏幕宽度切换真实的桌面版和手机版截图。 */
     body:has(dialog[open]) {overflow:hidden}
     dialog {padding:0;border:0;background:transparent;color:white;margin:auto;width:min(1080px,94vw);max-width:none;max-height:96vh;max-height:96dvh}
@@ -121,7 +122,6 @@
       .projects {margin-top:24px;row-gap:30px}
       article p {font-size:14px}
       .preview {top:10px;right:10px;padding:9px 12px}
-      footer nav {gap:0 18px}
     }
     @media(max-width:760px) {
       body {width:min(91%,570px)}
@@ -135,7 +135,6 @@
       h2 {font-size:22px;margin:13px 0 5px}
       .project small {font-size:14px}
       footer {padding-top:14px}
-      footer nav {gap:0 16px}
       .stage {height:min(900px,calc(96vh - 132px));height:min(900px,calc(96dvh - 132px))}
     }
     @media(max-width:360px) {
@@ -156,7 +155,7 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
-  <header>
+  <header id="top">
     <div class="brand"><img src="./compass.svg" width="34" height="34" alt=""><strong>CochraneK</strong><h1>项目集</h1></div>
     <nav class="index" aria-label="作品直达">
       <a href="./history-country/countries/">各国近现代史</a>
@@ -291,16 +290,8 @@
     </article>
   </main>
   <footer>
-    <nav aria-label="各国近现代史常用入口">
-      <strong><a href="./history-country/vn/">越南卷</a></strong>
-      <a href="./history-country/#view=timeline">连续年表</a>
-      <a href="./history-country/#view=map&amp;place=奠边府">地图探索</a>
-      <a href="./history-country/#person=胡志明">人物索引</a>
-      <a href="./history-country/downloads/vietnam.html" download>离线阅读器 ↓</a>
-      <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>
-      <a href="./history-country/countries/">国家目录 →</a>
-    </nav>
-    <small>滴球封面取自游戏，其余封面由 AI 生成 · 预览为网页和文档截图</small>
+    <small>预览均为真实截图。<span>多数封面由 AI 生成。</span></small>
+    <a href="#top">返回顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
   <dialog id="viewer" aria-labelledby="title">
     <div class="bar">
@@ -319,7 +310,11 @@
       },
       history: {
         title: "越南近现代史", responsive: true,
-        shots: [["叙事阅读", "vn-read"], ["地图探索", "vn-map"], ["连续年表", "vn-timeline"]]
+        shots: [
+          ["叙事阅读", "vn-read"],
+          ["地图探索", "vn-map", { path: "#view=map", action: "打开地图" }],
+          ["连续年表", "vn-timeline", { path: "#view=timeline", action: "查看年表" }]
+        ]
       },
       pharm: { title: "药枢", shots: [["药物检索", "neuro-library"], ["记忆闪卡", "neuro-study"]] },
       cris: { title: "性别角色探索", shots: [["测验介绍", "cris-welcome"], ["答题界面", "cris-questions"]] },
