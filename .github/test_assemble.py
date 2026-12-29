@@ -6,6 +6,7 @@ import unittest
 
 from assemble import ROOT, assemble
 from project_files import FILES
+from stage_drop import stage
 
 
 class CatalogTests(unittest.TestCase):
@@ -70,6 +71,41 @@ class CatalogTests(unittest.TestCase):
         (self.root / "diqiu-admin/desk.js").write_bytes(b"DQ1-" + 43*b"x")
         with self.assertRaisesRegex(ValueError, "Private"):
             assemble(self.out, self.root)
+
+    def test_rejects_private_material_in_game(self):
+        self.add_volume("vn", "Test")
+        for name, secret in (("share.html", b"#invite/" + 32*b"c"),
+                             ("index.html", b"DQ1-" + 43*b"x"),
+                             ("peerjs.min.js", b"/join/" + 32*b"f"),
+                             ("cover.jpg", b"github_pat_" + 40*b"x")):
+            with self.subTest(name=name):
+                path = self.root / "drop-universe" / name
+                path.write_bytes(secret)
+                with self.assertRaisesRegex(ValueError, "Private material"):
+                    assemble(self.out / name, self.root)
+                path.write_bytes(b"public")
+
+    def test_game_must_stay_separate_from_admin(self):
+        self.add_volume("vn", "Test")
+        (self.root / "drop-universe/store").mkdir()
+        (self.root / "drop-universe/store/index.bin").write_bytes(b"encrypted")
+        with self.assertRaisesRegex(ValueError, "drop-universe"):
+            assemble(self.out, self.root)
+
+    def test_stage_game_only_updates_approved_files_once(self):
+        source = self.root.parent / "players"
+        shutil.copytree(self.root / "drop-universe", source)
+        (source / "guide/sky.jpg").write_bytes(b"unexpected")
+        (source / "index.html").write_bytes(b"new game")
+        with self.assertRaisesRegex(ValueError, "drop-universe"):
+            stage(source, self.root)
+        self.assertEqual((self.root / "drop-universe/index.html").read_bytes(), b"drop-universe")
+        (source / "guide/sky.jpg").unlink()
+        self.assertEqual(stage(source, self.root), ["index.html"])
+        self.assertEqual(stage(source, self.root), [])
+        self.assertEqual((self.root / "drop-universe/index.html").read_bytes(), b"new game")
+        self.assertEqual((self.root / "diqiu-admin/index.html").read_bytes(), b"diqiu-admin")
+        self.assertEqual((self.root / "cris/index.html").read_bytes(), b"cris")
 
     def test_rejects_extra_research_data(self):
         self.add_volume("vn", "Test")

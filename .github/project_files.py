@@ -67,6 +67,12 @@ def validate(project, folder):
         actual.add(path.relative_to(folder).as_posix())
     if actual != expected:
         raise ValueError(f"{project}: unexpected files or missing public assets")
+    if project == "drop-universe":
+        for name in expected:
+            data = (folder / name).read_bytes()
+            if re.search(rb"DQ1-[a-z0-9_-]{43}|#invite/[a-z0-9_-]{10,}|/join/[a-f0-9]{32}|"
+                         rb"-----BEGIN [^\r\n]*PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{30,}", data, re.I):
+                raise ValueError("Private material in game files")
     if project == "diqiu-admin":
         for name in expected:
             data = (folder / name).read_bytes()

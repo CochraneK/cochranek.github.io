@@ -4,7 +4,9 @@ on:
   workflow_call:
     secrets:
       SHOWCASE_DEPLOY_KEY:
-        required: true
+        required: false
+      SHOWCASE_TOKEN:
+        required: false
 
 permissions: {}
 
@@ -15,13 +17,23 @@ jobs:
        github.repository == 'CochraneK/drop-universe') &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
+       (github.repository != 'CochraneK/drop-universe' &&
+        github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
       group: showcase-sync-${{ github.repository }}
       cancel-in-progress: false
     steps:
+      - name: 核对发布授权
+        env:
+          HAS_TOKEN: ${{ secrets.SHOWCASE_TOKEN != '' }}
+          HAS_KEY: ${{ secrets.SHOWCASE_DEPLOY_KEY != '' }}
+        run: |
+          if [ "$HAS_TOKEN" = "$HAS_KEY" ]; then
+            echo "::error::请在源仓库 Actions secrets 配置一种项目集写入凭据。"
+            exit 1
+          fi
       - name: 下载本次检查生成的成品
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -32,6 +44,7 @@ jobs:
         with:
           repository: CochraneK/cochranek.github.io
           ref: main
+          token: ${{ secrets.SHOWCASE_TOKEN || github.token }}
           ssh-key: ${{ secrets.SHOWCASE_DEPLOY_KEY }}
           ssh-strict: true
           persist-credentials: true
@@ -46,9 +59,13 @@ jobs:
             *) exit 1 ;;
           esac
           src="$RUNNER_TEMP/public-site"
-          python3 -B .github/project_files.py "$dest" "$src"
           test "$(realpath "$dest")" = "$GITHUB_WORKSPACE/$dest"
-          rsync --archive --delete --no-links "$src/" "$dest/"
+          if [ "$dest" = drop-universe ]; then
+            python3 -B .github/stage_drop.py "$src"
+          else
+            python3 -B .github/project_files.py "$dest" "$src"
+            rsync --archive --delete --no-links "$src/" "$dest/"
+          fi
           git add -A -- "$dest"
           if git diff --cached --quiet -- "$dest"; then
             echo '公开成品没有变化，跳过提交。'
