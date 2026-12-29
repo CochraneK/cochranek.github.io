@@ -257,6 +257,9 @@ dialog h2{font:500 27px var(--book);letter-spacing:.1em;margin:0}
   <button id="bayOpen" aria-haspopup="dialog" title="召回座驾，挑战城市机甲  B" aria-keyshortcuts="B" hidden>
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M7 20l5-10 5 10-5-2Z"/></svg>机库
   </button>
+  <button id="starCall" aria-haspopup="dialog" aria-controls="starDock" aria-keyshortcuts="G B" title="召唤机甲或飞行器 · G" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 18l8-3 8 3ZM12 8v7m-3 4-1 2m7-2 1 2m-4-3v4"/></svg>召唤
+  </button>
   <button id="weave" aria-label="穿梭 · 唤出水滴" aria-keyshortcuts="X" aria-controls="weaveRoute" aria-expanded="false" title="唤出穿梭水滴 · X">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C10 7 5 9 5 14a7 7 0 0 0 14 0c0-5-5-7-7-12.5Z"/><ellipse cx="12" cy="14" rx="11" ry="3.3" transform="rotate(-31 12 14)"/><path d="m12 8 .9 2.6L15 11.5l-2.1.8L12 15l-.8-2.7L9 11.5l2.2-.9z" stroke="none" fill="currentColor"/></svg>
     <span>穿梭</span>
@@ -787,6 +790,7 @@ body:is(.piloting,.docking) :is(header,footer,#pad,#hide,#hint,#flow,#timeline,#
     <button id="airFm" title="当地电台 · M" aria-haspopup="dialog" aria-keyshortcuts="M">
       <svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><span id="airFmLabel">FM</span>
     </button>
+    <button id="starExit" title="离舱，原地太空漫步 · G" aria-keyshortcuts="G" hidden>离舱</button>
     <button id="tail" aria-pressed="true" title="跟随视角 · V 轮换">跟随</button>
     <button id="face" aria-pressed="false" title="正面视角 · C" aria-keyshortcuts="C">正面</button>
     <button id="view" aria-pressed="false" title="座舱视角 · V 轮换" aria-keyshortcuts="V">座舱</button>
@@ -1888,8 +1892,12 @@ body.onTrail :is(#tour,#sit){display:none}
 #depthPad button{padding:0;touch-action:none;font-size:12px;min-width:50px;min-height:50px;line-height:1.44;user-select:none}
 #depthPad button:active{background:#caffee;color:#18353c}
 body:not(.touchDevice) #depthPad,body:is(.clean,.piloting) #depthPad,body:has(#atlas:not([hidden])) #depthPad{display:none}
+/* Reserve a separate thumb area for ascent and descent in button mode. */
+@media(min-width:621px),(max-height:560px){
+ body.freeDepth.touchDevice:not(.sliding) #depthPad{right:calc(var(--edge) + 128px)}
+}
 @media(min-width:1000px) and (min-height:640px){
-  .freeDepth:not(.touchDevice):not(.clean):not(.moved):not(:has(#atlas:not([hidden]))) #floatHint{
+  .freeDepth:not(.piloting):not(.touchDevice):not(.clean):not(.moved):not(:has(#atlas:not([hidden]))) #floatHint{
     display:block;position:fixed;right:var(--edge);bottom:calc(var(--bottom) + 74px);
     color:#e1f9f3;font-size:12px;letter-spacing:.07em;text-shadow:0 1px 6px #011121;pointer-events:none}
 }
@@ -1904,7 +1912,7 @@ body:not(.touchDevice) #depthPad,body:is(.clean,.piloting) #depthPad,body:has(#a
 }
 @media(max-width:620px) and (min-height:561px){
  body.freeDepth.sliding:not(.simulation):not(.piloting) #stick{left:var(--edge);right:auto;bottom:calc(var(--bottom) + 174px)}
- body.freeDepth #pad{bottom:calc(var(--bottom) + 174px)}
+ body.freeDepth #pad{left:var(--edge);right:auto;bottom:calc(var(--bottom) + 174px);transform-origin:bottom left}
  body.freeDepth #depthPad{bottom:calc(var(--bottom) + 170px)}
  body.freeDepth #info{display:none}
  .freeDepth #where{font-size:clamp(22px,6.6vw,30px)}
@@ -1917,7 +1925,7 @@ body:not(.touchDevice) #depthPad,body:is(.clean,.piloting) #depthPad,body:has(#a
  #rollSite svg{display:none}#rollSite{padding:6px 7px;font-size:11px}
 }
 </style>
-<div id="floatHint" class="polarOnly">WASD 移动　·　Q / E 升降　·　X 穿梭　·　Shift 加速</div>
+<div id="floatHint" class="polarOnly">WASD 移动　·　Q / E 升降　·　<span id="summonHint" hidden>G 召唤　·　</span>X 穿梭　·　Shift 加速</div>
 <div id="depthPad" class="polarOnly" role="group" aria-label="控制高度" hidden>
   <button data-depth="e" aria-keyshortcuts="E">上升</button>
   <button data-depth="q" aria-keyshortcuts="Q">下降</button>
@@ -2007,6 +2015,73 @@ body:has(#weaveRoute:not([hidden])) #trailState{visibility:hidden}
   <button id="weaveEnter" aria-keyshortcuts="X" title="朝水滴前进，或点此穿过 · X">穿过 <span id="weaveDistance"></span></button>
   <button id="weaveClose" aria-keyshortcuts="Escape" aria-label="收起水滴">×</button>
 </div>
+<style>
+#starCall{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 15px;white-space:nowrap;
+  color:#d1fff6;border:1px solid #98f7ed99;background:linear-gradient(112deg,#174e61dd,#182c52cf);
+  box-shadow:0 0 20px #5adcff1f,inset 0 1px #bffffc24}
+#starCall svg{width:21px;height:21px;filter:drop-shadow(0 0 6px #65efec)}
+#starCall:hover,#flightHUD #cameraViews #starExit{background:#15515e;color:var(--mint)}
+#starDock{width:min(540px,94vw);max-height:94vh;max-height:94dvh;padding:24px;
+  background:radial-gradient(ellipse at 0 0,#25565e9e,transparent 59%),linear-gradient(135deg,#091d2df5,#0e142af5);
+  border-color:#9edcea59;box-shadow:0 26px 80px #0006;text-align:left}
+#starDock .dlgHead{margin-bottom:14px}
+#starDock .dlgHead button{height:38px;width:38px;padding:0}
+#starSystem{display:block;color:var(--mint);font-size:12px;letter-spacing:.12em;margin-bottom:3px}
+#starRigLine{display:flex;gap:10px;align-items:center}
+#starRigLine label{flex:none;letter-spacing:.08em;color:#cae1ed;font-size:13px}
+#starRig{width:100%;min-width:0;cursor:pointer;background:#0b1c30cf;border:1px solid #aedeee50;
+  border-radius:10px;letter-spacing:.05em;padding:9px 12px}
+#starRig:disabled{appearance:none;color:#e8fbff;opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+#starForms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#starForms button{position:relative;border-radius:17px;padding:5px 4px 13px;overflow:hidden;min-width:0;
+  border-color:#96e8eb52;background:radial-gradient(70% 61% at 50% 46%,#29878759,transparent),#091e32a1}
+#starForms #summonShip{background:radial-gradient(70% 61% at 50% 46%,#4856bb73,transparent),#141e3db8;border-color:#b1c7ff61}
+#starForms canvas{width:100%;max-height:26vh;display:block;object-fit:contain;transform:scaleY(-1)}
+#starForms button::before{content:"";position:absolute;left:17%;width:66%;top:40%;height:20%;border-radius:50%;
+  transform:rotate(-20deg);border:1px solid #9ee9ff42;box-shadow:0 0 19px #9ee9ff12}
+#starForms button strong{font:500 18px var(--book);letter-spacing:.09em;color:#ebfff8}
+#starForms button:hover,#starForms button:focus-visible,#starForms #summonShip:is(:hover,:focus-visible){
+  border-color:var(--mint);box-shadow:inset 0 0 28px #8cf5ff1c}
+#starNote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 9px;margin:15px 0 0;font:13px/1.7 system-ui;color:#c3dce7}
+#starReturn{color:var(--mint);white-space:nowrap}
+@media(max-width:380px){
+ #flightHUD.inSpace .status{gap:4px}
+ #flightHUD.inSpace .actions :is(#convert,#land){padding-inline:5px}
+ #flightHUD.inSpace #callsign{font-size:14px;letter-spacing:.02em}
+ #flightHUD.inSpace #callsign span{font-size:11px;letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:900px),(max-height:560px){#starCall{font-size:13px;padding:7px 10px;gap:4px}#starCall svg{width:17px}}
+@media(max-width:620px),(max-height:560px){
+ #starDock{padding:17px;border-radius:18px}
+ #starDock h2{font-size:22px}
+ #starForms{gap:8px;margin-top:10px}
+ #starForms button strong{font-size:16px}
+ #starNote{font-size:12px;margin-top:10px}
+}
+@media(max-width:400px),(max-height:560px) and (max-width:720px){#starCall svg{display:none}}
+@media(max-height:490px){
+ #starDock{padding:12px 17px}
+ #starDock .dlgHead{margin-bottom:6px}
+ #starDock h2{font-size:19px}
+ #starSystem{display:inline-block;margin-right:12px}
+ #starDock h2{display:inline-block}
+ #starRig{padding:5px 9px}
+ #starForms button{padding:0 2px 6px}
+ #starNote{margin-top:6px;line-height:1.5}
+}
+</style>
+<dialog id="starDock" aria-labelledby="starTitle" aria-describedby="starNote">
+  <div class="dlgHead">
+    <div><span id="starSystem"></span><h2 id="starTitle">星域机库</h2></div>
+    <button data-close aria-label="关闭星域机库">×</button>
+  </div>
+  <div id="starRigLine"><label for="starRig">座驾</label><select id="starRig"></select></div>
+  <div id="starForms">
+    <button id="summonMech"><canvas width="456" height="320" aria-hidden="true"></canvas><strong>召唤机甲</strong></button>
+    <button id="summonShip"><canvas width="456" height="320" aria-hidden="true"></canvas><strong>召唤飞行器</strong></button>
+  </div>
+  <p id="starNote"><span id="starTip"></span><span id="starReturn"></span></p>
+</dialog>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -8352,7 +8427,9 @@ function machineStatus(){
   const available=chosen&&fleet[currentSite?.key]&&!stories;
   const b=$('machineLink');
   $('groundLook').hidden=$('bayOpen').hidden=b.hidden=!parked;
-  $('machines').hidden=!available&&!currentSite?.wood;
+  const stellar=currentSite?.realm==='cosmos';
+  $('machines').hidden=!available&&!currentSite?.wood&&!stellar;
+  $('summonHint').hidden=$('starCall').hidden=!stellar||!machinesOn;
   $('groundForm').hidden=!available;
   $('groundForm').disabled=!parked;
   $('inspectMachine').hidden=!parked;
@@ -8669,7 +8746,12 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(flightMode==='walk'){
     if(e.repeat||e.target.matches?.('input,textarea,select,[contenteditable]'))return;
-    if(model?.volume)return;
+    if(model?.volume){
+      if(currentSite.realm==='cosmos'&&(k==='g'||k==='b')){
+        e.preventDefault();starDock.open();
+      }
+      return;
+    }
     if(trail.key(k)){e.preventDefault();return}
     if(k==='e'){e.preventDefault();dockMachine()}
     if(k==='f')switchGroundForm();
@@ -8715,7 +8797,7 @@ function setCourse(){
   $('destination').value=run.remote?'random-'+siteChapter(run.remote):'random';
   run.route=null;
   flightCourse.refresh();
-  $('callsign').textContent=unitName(craft.key);
+  $('callsign').textContent=unitName(craft.key)+(run.loan?' · 试飞':'');
   const place=document.createElement('span');
   place.textContent=siteLabel(run.remote||currentSite);
   $('callsign').append(place);
@@ -8742,7 +8824,7 @@ function pilotView(){
     $(id).disabled=flightMode==='landing'||flightMode==='lift'||!!craft.folding;
   }
   $('convert').textContent=(craft.toFold??craft.fold)>.5?'变机甲':'变飞行器';
-  $('convert').disabled=flightMode!=='air'||!!craft.folding;
+  $('starExit').disabled=$('convert').disabled=flightMode!=='air'||!!craft.folding;
   $('jump').disabled=flightMode!=='air'||!!craft.folding;
   $('land').disabled=flightMode==='landing';
   $('airPhoto').disabled=flightMode!=='air';
@@ -8769,9 +8851,17 @@ function beginFlight(){
   crossing.close();
   const asMech=trail.driving&&(parked.toFold??parked.fold)<.5;
   trail.reset();trail.disposeHidden();
-  const launchPosition=parked.structure.position.clone();
   craft=parked;parked=null;
-  rememberShip(craft.key);
+  takeControls();
+  setCourse();
+  craft.pad.visible=false;
+  convert(craft,asMech?0:1);
+  setFlightMode('lift');
+  messagePilot('准备起飞',unitName(craft.key)+'　·　'+currentSite.name);
+  updateFlight(0);
+}
+function takeControls(loan=false){
+  if(!loan)rememberShip(craft.key);
   C.clearViewOffset();
   setLens(1);
   if(dockView){
@@ -8786,21 +8876,15 @@ function beginFlight(){
   keys={};drag=null;touches.clear();seat(false,false);
   alternate=false;updateVantage();window.chapters.address();
   run={
-    t:0,phase:0,age:0,pos:craft.structure.position,from:launchPosition,
+    t:0,phase:0,age:0,loan,pos:craft.structure.position,from:craft.structure.position.clone(),
     startAngle:craft.structure.rotation.y,startScale:craft.structure.scale.x,
     heading:home.heading,pitch:-.086,speed:0,reported:0,bank:0,thrust:0,
     cockpit:false,front:false,buttons:{},target:null,bound:false,queuedView:false,
     space:false,sea:false,remote:null,diveAnchor:null,surfacing:false,gate:null,launchFold:craft.fold,
     edgeFrom:-1,inbound:null
   };
-  setCourse();
   attachEngines(craft);
-  craft.pad.visible=false;
-  convert(craft,asMech?0:1);
-  setFlightMode('lift');
-  messagePilot('准备起飞',unitName(craft.key)+'　·　'+currentSite.name);
   $('window').focus({preventScroll:true});
-  updateFlight(0);
 }
 function abortFlight(){
   if(flightMode==='dock'){
@@ -8844,7 +8928,7 @@ function landCraft(){
   if(run.space||run.sea){
     if(flightMode==='air'&&craft.folding){run.returnQueued=true;return}
     if(flightMode!=='air')startPiloting();
-    jump(places.indexOf(chosen));
+    jump(flightHome());
     return;
   }
   if(flightMode==='warp'||flightMode==='arrival'){
@@ -8902,6 +8986,9 @@ function crossDrop(){
   // Detach the hull before disposing an old volume, even within one chapter.
   setCosmicFlight(false);
   setOceanFlight(false);
+  // A walker who called a ship has no hidden Earth scene. Move their
+  // actual station with the ship, including the address and crew presence.
+  if(chosen.realm&&destination)enter(realmPoint(destination),true);
   if(above)setCosmicFlight(true,destination);
   if(below)setOceanFlight(true,destination);
   const side=run.physical&&run.route;
@@ -8912,6 +8999,11 @@ function crossDrop(){
     render();
     enter(p,true);
     if(!craft||!chosen)return;
+  }
+  if(run.loan&&!above){
+    abortFlight();
+    announceOnGround('试飞结束，座驾已归还。'+(below?'可以自由潜游。':'完成城市挑战即可解锁驾驶。'),4100);
+    return;
   }
   run.heading=above||below?0:run.surfacing?run.diveAnchor.heading:side?-run.inbound:home.heading;
   run.pitch=below?-.038:-.17;
@@ -9204,6 +9296,11 @@ function pilotKey(e,k){
       if(k!=='w'||!e.repeat||run.buttons.w)run.buttons[k]=1;
     }
     if(k==='s')autoCruise.clear();
+    return;
+  }
+  if(k==='g'&&run.space){
+    e.preventDefault();
+    if(!e.repeat)starDock.exit();
     return;
   }
   if(k==='t'&&!e.repeat){trail.signal();return}
@@ -9569,16 +9666,18 @@ function setCosmicFlight(enabled,site=byPort(skyPort)){
   run.space=enabled;
   if(enabled){
     run.remote=site;
-    deepSpace=makeNebula(site);
+    // A summons shares the walker's scene. clearSite owns that volume.
+    deepSpace=currentSite===site?model.volume:makeNebula(site);
     deepSpace.scene.add(craft.structure);
   }else{
     S.add(craft.structure);
     run.remote=null;
     window.crew?.departVolume();
-    deepSpace.cleanup();
+    if(deepSpace!==model?.volume)deepSpace.cleanup();
     deepSpace=null;
     reflectedAt=-1;
   }
+  $('starExit').hidden=!enabled;
   $('land').textContent=enabled?'返航':'着陆';
   $('flightHUD').classList.toggle('inSpace',enabled);
 }
@@ -9647,13 +9746,14 @@ function setOceanFlight(enabled,site=byPort(oceanPort)){
   run.sea=enabled;
   if(enabled){
     run.remote=site;
-    deepWater=makeOcean(site);
+    deepWater=currentSite===site?model.volume:makeOcean(site);
     deepWater.scene.add(craft.structure);
   }else{
     S.add(craft.structure);
     run.remote=null;
     window.crew?.departVolume();
-    deepWater.cleanup();deepWater=null;
+    if(deepWater!==model?.volume)deepWater.cleanup();
+    deepWater=null;
     reflectedAt=-1;
   }
   $('verticalUnit').textContent=enabled?'深度':'高度';
@@ -10197,7 +10297,7 @@ function drawStop(chapter){
 }
 
 // Free swimming and spacewalking use the same scene (and scale) as a
-// visiting pilot. They don't grant a vehicle or consume an unlock.
+// visiting pilot. A summoned vehicle can use the volume in place.
 function openRealm(site){
   const ocean=site.realm==='ocean';
   home.heading=home.pitch=home.x=0;
@@ -10311,7 +10411,8 @@ function syncRealmControls(site,chapter){
   $('depthPad').querySelector('[data-depth="e"]').textContent=ocean?'上浮':'上升';
   $('depthPad').querySelector('[data-depth="q"]').textContent=ocean?'下潜':'下降';
   $('freeHelp').textContent='拖动环顾，用 WASD 或方向键移动，朝上看再前进就能'+(ocean?'上浮':'升高')+
-    '。Q 下降，E 上升，Shift 加速。V 切换视角，K 拍照。用 [ 和 ] 换站，重按当前标签随机换站，X 唤出穿梭水滴，R 随机穿梭。';
+    '。Q 下降，E 上升，Shift 加速。'+(ocean?'':'G 召唤机甲或飞行器，再按 G 离舱。F 变形。')+
+    'V 切换视角，K 拍照。用 [ 和 ] 换站，重按当前标签随机换站，X 唤出穿梭水滴，R 随机穿梭。';
   $('diveGauge').textContent='';
 }
 
@@ -11595,8 +11696,13 @@ function directionalStation(origin,course,previous=-1,inbound=null){
   }
   return {...best,course,detour:sector>4};
 }
+// A direct star link has no takeoff pad. Use the last visited aurora
+// station (the first station on a fresh visit), never fictitious coordinates.
+function flightHome(){
+  return chosen?.realm?window.chapters.earthPort:places.indexOf(chosen);
+}
 function forwardStation(course){
-  return directionalStation(chosen,course,run.edgeFrom,run.inbound);
+  return directionalStation(places[flightHome()]||chosen,course,run.edgeFrom,run.inbound);
 }
 function trailBearing(route){
   return (route.detour?'转往':'')+compassPoint(route.azimuth);
@@ -11647,7 +11753,7 @@ function passThroughWater(k){
   for(const arc of g.orbit.children)arc.material.opacity=.86*g.strength.value;
 }
 function waterPortal(kind,point,route,retarget=false){
-  const target=run.sea||run.space?places.indexOf(chosen):
+  const target=run.sea||run.space?flightHome():
     kind==='sky'?skyPort:kind==='dive'?oceanPort:route.target;
   const above=target===skyPort;
   const thumb=above||target===oceanPort||live||historical?null:cityButtons[target]?.preview;
@@ -12121,7 +12227,7 @@ const scanner=(()=>{
   function prepare(){
     peer=track();
     peer.name=locations[peer.target].name;
-    const s=currentSite;
+    const s=chosen?.realm?locations[flightHome()]:currentSite;
     peer.dive=run.sea||run.space?null:findDive();
     dive.hidden=!peer.dive;
     side.hidden=!!run.sea||!!run.space&&run.remote?.port!==skyPort;
@@ -12624,13 +12730,13 @@ function screenPoint(rig,y){
   const p=rig.structure.localToWorld(new T.Vector3(0,y,0)).project(C);
   return [(1+p.x)*innerWidth/2,(1-p.y)*innerHeight/2,p.z];
 }
-function conversionEffect(rig){
+function conversionEffect(rig,k=rig.foldTime){
   if(motionPreference.matches)return;
   const [x,y,depth]=screenPoint(rig,2.1);
   if(depth>1||depth<0){clearEffects();return}
   const r=Math.abs(screenPoint(rig,4.89)[1]-y);
   if(!r||!isFinite(r))return;
-  const k=rig.foldTime,light='#'+rig.unit.colors[3].toString(16).padStart(6,'0');
+  const light='#'+rig.unit.colors[3].toString(16).padStart(6,'0');
   const s=sin(k*pi);
   effectSurface();
   fx.save();
@@ -12773,6 +12879,9 @@ function driveJets(rig,lift,throttle){
 }
 function flightEffects(){
   if(craft.folding){conversionEffect(craft);return}
+  if(!motionPreference.matches&&run.summoned&&run.age<1&&!run.cockpit&&flightMode==='air'){
+    conversionEffect(craft,run.age);return;
+  }
   if(motionPreference.matches&&!run.cockpit){clearEffects();return}
   const warp=flightMode==='warp',arrival=flightMode==='arrival';
   const boost=flightMode==='air'&&run.thrust>.59;
@@ -13474,6 +13583,131 @@ const trail=(()=>{
   };
 })();
 
+// Free spacewalking and piloting share one star system. A guest borrows
+// the return station's public hull, never a personal rig or an unlock.
+const starDock=(()=>{
+  const sheet=$('starDock'),list=$('starRig');
+  const forms=[$('summonMech'),$('summonShip')];
+  const available=()=>window.inPolar&&!window.atlasOpen&&!graphicsLost&&
+    flightMode==='walk'&&currentSite?.realm==='cosmos'&&!!model?.volume&&machinesOn;
+  // Fit the *visible* panels in camera space. The folded wings of one
+  // hull can extend far beyond the walking silhouette of another.
+  function frameRig(root,fold,aspect){
+    const camera=new T.OrthographicCamera();
+    camera.position.set(fold?-6:4,fold?9:4.7,11);
+    camera.lookAt(0,fold?1.64:2.42,0);
+    camera.updateMatrixWorld();
+    root.updateMatrixWorld(true);
+    const box=new T.Box3(),point=new T.Vector3(),matrix=new T.Matrix4();
+    root.traverseVisible(mesh=>{
+      if(!mesh.isMesh||mesh.material.transparent)return;
+      matrix.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
+      const vertices=mesh.geometry.attributes.position;
+      for(let i=0;i<vertices.count;i++)box.expandByPoint(point.fromBufferAttribute(vertices,i).applyMatrix4(matrix));
+    });
+    const {x,y}=box.getCenter(point);
+    const half=.59*Math.max(box.max.y-box.min.y,(box.max.x-box.min.x)/aspect);
+    camera.left=x-half*aspect;camera.right=x+half*aspect;
+    camera.bottom=y-half;camera.top=y+half;
+    camera.updateProjectionMatrix();
+    return camera;
+  }
+  // Render once per selection, with the same hull, livery and hinges as in
+  // flight. A small offscreen target leaves the player's camera untouched.
+  function preview(){
+    const rig=makeMachine(list.value),scene=new T.Scene();
+    const {width:w,height:h}=forms[0].querySelector('canvas');
+    const target=new T.WebGLRenderTarget(w,h);
+    const previous=R.getRenderTarget(),alpha=R.getClearAlpha(),color=R.getClearColor(new T.Color());
+    const pixels=new Uint8Array(w*h*4);
+    try{
+      scene.add(rig.structure);
+      R.setRenderTarget(target);
+      R.setClearColor(0,0);
+      forms.forEach((button,fold)=>{
+        rig.pose(time.value,1,0,0,fold);
+        R.render(scene,frameRig(rig.structure,fold,w/h));
+        R.readRenderTargetPixels(target,0,0,w,h,pixels);
+        const ctx=button.querySelector('canvas').getContext('2d');
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(pixels.buffer),w,h),0,0);
+      });
+    }finally{
+      R.setRenderTarget(previous);
+      R.setClearColor(color,alpha);
+      target.dispose();
+      releaseRig(rig);
+    }
+  }
+  function open(){
+    if(!available()||document.querySelector('dialog[open]'))return;
+    window.chapters.interact();
+    if(window.chapters.crossing)window.chapters.finishPassage();
+    crossing.close();cruise(false);slide.stop();
+    keys={};drag=null;touches.clear();
+    const roster=shipKeys.filter(unlocked),base=flightHome();
+    const loan=!roster.length;
+    if(loan)roster.push(portUnits[base].local);
+    list.replaceChildren();
+    for(const key of roster){
+      const detail=loan?'星域试飞':key===pilot?.key?'我的专属':portOf(key).name;
+      list.add(new Option(unitName(key)+'　·　'+detail,key));
+    }
+    list.value=roster.includes(carried)?carried:roster[0];
+    list.disabled=roster.length===1;
+    $('starSystem').textContent=currentSite.name;
+    $('starTip').textContent=loan?'八个星域内可试飞，离开星云自动归还。':'途中可变形，也可以原地离舱。';
+    $('starReturn').textContent='返航 · '+locations[base].name;
+    sheet.showModal();
+    sheet.scrollTop=0;
+    preview();
+  }
+  function summon(fold){
+    if(!sheet.open||!available())return;
+    const key=list.value,loan=!unlocked(key);
+    if(!shipKeys.includes(key)||loan&&(key!==portUnits[flightHome()].local||shipKeys.some(unlocked)))return;
+    sheet.close();
+    craft=makeMachine(key);
+    craft.fold=craft.toFold=fold;
+    craft.structure.position.copy(C.position);
+    takeControls(loan);
+    run.summoned=true;
+    run.heading=yaw;
+    run.pitch=limit(pitch,-.89,1.17);
+    setCosmicFlight(true,currentSite);
+    run.pos.y=Math.max(spaceLimits().floor,run.pos.y);
+    deepSpace.avoid(run.pos);
+    setCourse();
+    startPiloting();
+    updateFlight(0);
+    window.chapters.sfx('shift');
+    window.crew?.changed();
+  }
+  function exit(){
+    if(!run?.space||flightMode!=='air'||craft.folding||document.querySelector('dialog[open]'))return;
+    const {remote,heading,pitch:tilt}=run,position=run.pos.clone();
+    releaseControls();
+    if(remote!==currentSite){
+      // A ship arriving from Earth still has a landing site underneath.
+      // Leaving it deliberately enters the free, fictional star chapter.
+      window.chapters.visit(3,nebulae.indexOf(remote));
+      window.chapters.finishPassage();
+    }else abortFlight();
+    C.position.copy(position);
+    limitRealm(C.position);
+    yaw=heading;pitch=tilt;
+    C.rotation.set(pitch,yaw,0,'YXZ');
+    lastView='';reflectedAt=-1;
+    window.chapters.sfx('signal');
+    window.crew?.changed();
+    cv.focus({preventScroll:true});
+  }
+  $('starCall').onclick=open;
+  $('starExit').onclick=exit;
+  list.onchange=preview;
+  forms.forEach((button,fold)=>button.onclick=()=>summon(fold));
+  return {open,exit};
+})();
+
 // The postcard is one local render. Never read UI text containing names,
 // room invitations, URLs or account data, and never capture browser chrome.
 (()=>{
@@ -13966,7 +14200,7 @@ cv.addEventListener('webglcontextrestored',()=>{
 });
 function frame() {
   if(graphicsLost)graphicsPause();
-  if (graphicsLost || window.atlasOpen || !window.inPolar || document.hidden || $('destinations').open || $('courseMap').open || $('postcard').open) {
+  if (graphicsLost || window.atlasOpen || !window.inPolar || document.hidden || $('destinations').open || $('courseMap').open || $('starDock').open || $('postcard').open) {
     clock.getDelta();
     requestAnimationFrame(frame);
     return;
@@ -16672,6 +16906,12 @@ body:has(dialog[open],#atlas:not([hidden]),#flightHUD.quiet,#fmAlert:not([hidden
     left:auto;right:var(--edge);transform:translateY(-50%);
   }
 }
+@media(max-width:620px) and (min-height:561px) and (max-height:720px){
+ body.freeDepth.touchDevice:not(.piloting) #crewPing{left:50%;top:40%}
+}
+@media(max-width:580px) and (max-height:560px){
+ body.freeDepth.touchDevice:not(.sliding,.piloting) #crewPing{left:40%;top:42%}
+}
 #wingNames{pointer-events:none;position:fixed;inset:0;z-index:3;overflow:hidden}
 body:not(.polar) #wingNames,body:is(.docking,.clean) #wingNames,body:has(#atlas:not([hidden]),#flightHUD.quiet) #wingNames{display:none}
 .wingLabel{position:absolute;transform:translate(-50%,-100%);font-size:12px;background:#00142296;border:1px solid #d5faff30;
@@ -18946,7 +19186,11 @@ function visit(chapter,index,{automatic=false,resume=false,view=false}={}){
   render();
   enter(p,true);
   if(resume&&savedViews[chapter]?.p===p){
-    trail.restore(savedViews[chapter].view);
+    const saved=savedViews[chapter].view;
+    // The pad remembers its position and pose. A hull selected in orbit
+    // takes precedence over the one that was parked on our last visit.
+    const recall=saved.pad&&carried&&parked?.key===carried&&unlocked(carried);
+    trail.restore(recall?{...saved,pad:{...saved.pad,key:carried}}:saved);
   }else if(view)resetLookout(true);
   C.rotation.set(pitch,yaw,0,'YXZ');
   renderSite(true);
@@ -18996,7 +19240,7 @@ window.chapters={
   engine:speed=>{if(playing||speed<0)audio?.engine(speed)},
   ambience:dist=>{if(playing)audio?.ambience(dist)},
   radioMix:level=>audio?.radioMix(level),
-  get index(){return i}, get crossing(){return !!cross}
+  get earthPort(){return lastStop[2]}, get index(){return i}, get crossing(){return !!cross}
 };
 if(!has3D&&!pics.length)return;
 if(!has3D)$('photoGallery').hidden=true;
