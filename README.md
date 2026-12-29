@@ -1,9 +1,15 @@
-# 越南近现代史
+# CochraneK · 项目集
 
-[开始阅读](https://cochranek.github.io/history-country-pages/)　·　[连续年表](https://cochranek.github.io/history-country-pages/#view=timeline)　·　[地图探索](https://cochranek.github.io/history-country-pages/#view=map)　·　[年表 PDF](https://cochranek.github.io/history-country-pages/downloads/timeline.pdf)
+[打开项目集](https://cochranek.github.io/) · [越南近现代史](https://cochranek.github.io/history-country/) · [连续年表](https://cochranek.github.io/history-country/#view=timeline) · [地图探索](https://cochranek.github.io/history-country/#view=map)
 
-[![奠边府战役开始的阅读画面，包含正文、导读与地形图](preview.jpg)](https://cochranek.github.io/history-country-pages/)
+[![越南近现代史 · 奠边府运粮途中，AI 插画](covers/vietnam.webp)](https://cochranek.github.io/history-country/)
 
-全书收录 11 章、468 条原文。沿着书稿读，点左上书名选“从头读”。想从一个地方开始，可以先找[奠边府](https://cochranek.github.io/history-country-pages/#view=map&place=奠边府)，再读[日内瓦会议开幕](https://cochranek.github.io/history-country-pages/#view=read&id=95892b9c44d816)，在导读里对照两处位置。
+《越南近现代史》收录 11 章、468 条原文。可以从 1954 年的奠边府读起，也可以[返回序章](https://cochranek.github.io/history-country/#view=read&id=e6819097dbe3e4)。
 
-页脚提供完整离线 HTML。地图采用现代地理参照，推断位置单独标明。图版按史料与 AI 插画分列，照片年代、原始出处和许可随图提供。
+[离线阅读器](https://cochranek.github.io/history-country/downloads/vietnam.html) · [连续年表 PDF](https://cochranek.github.io/history-country/downloads/timeline.pdf)
+
+## 发布约定
+
+GitHub Pages 从 `main` 根目录发布。首页、封面和站点图标由本仓库维护。每个项目将自己的公开成品放在独立目录。保留 `history-country-pages/` 供旧阅读链接跳转。
+
+更新历史阅读器时，请在源项目中修改并验证。发布任务只更新 `history-country/`，下次发布会替换这里的文件。
