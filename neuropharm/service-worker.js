@@ -6,7 +6,7 @@
  *   - 后端 API（Cloudflare Worker 同步）：不缓存，直接走网络
  * file:// 环境（Android assets）下注册会失败，已在注册处 try/catch 静默处理。
  */
-const CACHE = 'neuropharm-a4efa0d0913a98e2';
+const CACHE = 'neuropharm-be1b75ac9b65540a';
 const ASSETS = [
   './psychopharm.html',
   './data/drugs-data.js',

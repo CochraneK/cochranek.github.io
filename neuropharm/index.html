@@ -465,6 +465,11 @@
   .pwabtn{display:block;width:100%;margin-top:12px;padding:10px 8px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
   .dlqr .rel{font-size:12px;color:var(--text-2);margin-top:10px;}
   .dlqr .rel a{color:var(--accent);text-decoration:none;font-weight:600;}
+  #profile .dlqr{width:100%;padding:14px 16px;}
+  #profile .dlqr .s,#profile .dlqr img{display:none;}
+  #profile .dlqr .c{margin-top:4px;}
+  #profile .dlqr .rel{margin-top:4px;}
+  #profile .dlqr .rel a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;}
   /* 桌面端：二维码固定在手机右侧，脱离文档流，手机始终水平居中（不随 QR 偏移）。
      以视口中心为锚：手机居中右缘在 vw/2+195，QR 左缘贴到 vw/2+220（约 25px 间距），
      这样无论屏多宽，二维码都「贴在手机右边」而非飘到视口边缘。
@@ -2114,7 +2119,7 @@ GAM._goalDoneToday=(()=>{
     };
   })();
   </script>
-<div class="dlqr" aria-label="下载 Android App 二维码">
+<div class="dlqr" aria-label="下载药枢">
   <div class="t">下载 Android App</div>
   <div class="s">扫码下载，离线也能学</div>
   <img src="img/download-qr.png" alt="下载药枢 Android 调试版的二维码" width="196" height="196" />
@@ -2122,5 +2127,19 @@ GAM._goalDoneToday=(()=>{
   <div class="rel"><a href="https://cochranek.github.io/neuropharm/downloads/app-debug.apk" download>直接下载 APK</a></div>
   <button id="pwaInstall" class="pwabtn" style="display:none" onclick="installPWA()">添加到主屏幕 · 免安装离线用</button>
 </div>
+<script>
+  // 窄屏把下载入口放在「我的」，避免侧栏挤压学习区。共用同一组下载和安装按钮。
+  (function(){
+    const wide = window.matchMedia('(min-width:1000px)');
+    const download = document.querySelector('.dlqr');
+    const footer = document.querySelector('#profile .disclaimer');
+    function placeDownload(){
+      if(wide.matches) document.body.append(download);
+      else footer.before(download);
+    }
+    placeDownload();
+    wide.addEventListener('change', placeDownload);
+  })();
+</script>
 </body>
 </html>
