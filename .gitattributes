@@ -1,0 +1,4 @@
+*.html text eol=lf
+*.pdf binary
+*.md text eol=lf
+*.svg text eol=lf
