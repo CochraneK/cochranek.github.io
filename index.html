@@ -32,7 +32,8 @@
     .brand strong {font:700 24px/1.2 Georgia,serif;letter-spacing:-.5px}
     h1 {font:500 15px/1.5 var(--serif);padding-left:14px;margin-left:4px;border-left:1px solid var(--rule);letter-spacing:.1em}
     header a {font-size:14px;padding:10px 0}
-    .heading {font-size:14px;color:var(--muted);padding:26px 0 14px;gap:8px}
+    .heading {font-size:14px;color:var(--muted);padding:18px 0 8px;gap:8px}
+    .catalog {display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink)}
     .section {color:var(--red);font-weight:600;letter-spacing:.1em}
     .section b {font:italic 18px Georgia,serif;margin-right:13px}
     .hero {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(375px,36vw,470px);background:#f9eddc;overflow:hidden}
@@ -73,7 +74,7 @@
       .brand img {width:28px;height:28px}
       .brand strong {font-size:20px}
       h1 {font-size:14px;margin:0;padding-left:8px}
-      .heading {padding:20px 0 11px;font-size:13px}
+      .heading {padding:8px 0 5px;font-size:13px}
       .hero {display:block;min-height:0;padding-bottom:clamp(185px,51vw,300px)}
       .hero img {top:auto;height:clamp(217px,58vw,340px);object-position:77% bottom}
       .hero:before {background:linear-gradient(180deg,#fbefdc 0%,#fbefdc 44%,transparent 70%)}
@@ -102,11 +103,11 @@
   </header>
   <main>
     <article aria-labelledby="vietnam">
-      <div class="heading"><span class="section"><b>01</b>各国近现代史</span><span>11 章 · 468 条原文</span></div>
+      <div class="heading"><span class="section"><b>01</b>各国近现代史</span><a class="catalog" href="./history-country/countries/">国家目录 <span aria-hidden="true">→</span></a></div>
       <figure class="hero">
         <img src="./covers/vietnam.webp" alt="群山环绕的稻田间，几位运粮人推着满载的自行车。" width="2172" height="724" fetchpriority="high">
         <div class="copy">
-          <p class="label">历史阅读 · 越南卷</p>
+          <p class="label">越南卷 · 11 章 · 468 条原文</p>
           <h2 id="vietnam">越南近现代史</h2>
           <p class="intro">1954 年的奠边府，<br>粮食是怎样运进山谷的？</p>
           <a class="primary" href="./history-country/">开始阅读 <span class="arrow" aria-hidden="true">→</span></a>
@@ -130,7 +131,7 @@
     </article>
   </main>
   <footer>
-    <span>越南卷 · 原版</span>
+    <a href="./history-country/vn/">越南卷 · 独立入口 ↗</a>
     <div class="downloads">
       <a href="./history-country/downloads/vietnam.html" download>离线阅读器 ↓</a>
       <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>

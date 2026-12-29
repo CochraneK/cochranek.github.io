@@ -1,6 +1,6 @@
 # CochraneK · 项目集
 
-[打开项目集](https://cochranek.github.io/) · [越南近现代史](https://cochranek.github.io/history-country/) · [连续年表](https://cochranek.github.io/history-country/#view=timeline) · [地图探索](https://cochranek.github.io/history-country/#view=map)
+[打开项目集](https://cochranek.github.io/) · [各国近现代史目录](https://cochranek.github.io/history-country/countries/) · [越南卷](https://cochranek.github.io/history-country/vn/) · [连续年表](https://cochranek.github.io/history-country/#view=timeline) · [地图探索](https://cochranek.github.io/history-country/#view=map)
 
 [![越南近现代史 · 奠边府运粮途中，AI 插画](covers/vietnam.webp)](https://cochranek.github.io/history-country/)
 
@@ -10,6 +10,8 @@
 
 ## 发布约定
 
-GitHub Pages 从 `main` 根目录发布。首页、封面和站点图标由本仓库维护。每个项目将自己的公开成品放在独立目录。保留 `history-country-pages/` 供旧阅读链接跳转。
+首页、封面和站点图标由本仓库维护。每个项目使用独立目录。GitHub Actions 从 `main` 生成静态站点并交给 GitHub Pages。
 
-更新历史阅读器时，请在源项目中修改并验证。发布任务只更新 `history-country/`，下次发布会替换这里的文件。
+各国近现代史使用 `history-country/<国家代码>/` 存放各卷成品。每个两位小写国家代码目录提供自己的 `index.html`、素材和下载件。网站根据各卷的页面标题生成国家目录。请在相应的源项目更新内容，发布越南卷只会替换 `history-country/vn/`。
+
+读者原有的 `/history-country/` 地址继续打开越南卷。构建时生成兼容入口，保留章节、地图、年表和下载链接。更早的 `/history-country-pages/` 会自动跳转。
