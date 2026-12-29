@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfcfb">
-  <meta name="description" content="读越南近现代史原文，用药枢学精神药理，体验 CRIS 性别角色测验，翻翻我的微信读书档案，或在滴球里穿过极光。">
+  <meta name="description" content="读越南近现代史、查小说人物关系、看公益周报，试试声控头像，或在滴球里穿过极光。每个作品都可以先看预览再打开。">
   <link rel="canonical" href="https://cochranek.github.io/">
   <link rel="icon" href="./compass.svg" type="image/svg+xml">
   <meta property="og:title" content="CochraneK · 项目集">
-  <meta property="og:description" content="各国近现代史、药枢、CRIS 性别角色探索、微信读书档案与滴球。">
+  <meta property="og:description" content="各国近现代史、药枢、CRIS、微信读书、Book-Meal、SecondMe、Yi-Hot、声控头像与滴球。">
   <meta property="og:image" content="https://cochranek.github.io/covers/projects.jpg">
-  <meta property="og:image:alt" content="各国近现代史、药枢、性别角色探索与微信读书四幅封面">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="九个项目的封面，从越南山谷、神经元和书架到公益纸飞机、声控头像和极光夜港。">
   <meta property="og:url" content="https://cochranek.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <title>CochraneK · 项目集</title>
@@ -30,11 +32,11 @@
     :focus-visible {outline:3px solid #0079bd;outline-offset:4px}
     svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
     header,.brand,.index,.github,.project,.action,.extra,footer,footer nav {display:flex;align-items:center}
-    header {gap:clamp(24px,4.2vw,70px);padding:20px 0;border-bottom:1px solid var(--rule)}
+    header {gap:clamp(20px,3.2vw,48px);padding:20px 0;border-bottom:1px solid var(--rule)}
     .brand {gap:10px}
     .brand strong {font:bold 25px/1.2 Georgia,serif;letter-spacing:-.6px}
     h1 {font-size:15px;line-height:1.3;letter-spacing:.06em;font-weight:500;padding-left:14px;margin-left:5px;border-left:1px solid #c1c6c7}
-    .index {gap:clamp(18px,2.9vw,44px);margin-left:auto}
+    .index {gap:clamp(14px,1.8vw,28px);margin-left:auto;white-space:nowrap}
     .index a,.github,footer a {font-size:14px;font-weight:500;line-height:24px;padding-block:10px}
     .github {gap:6px}
     .github svg {width:15px}
@@ -44,6 +46,10 @@
     #pharm {--accent:#05776b}
     #cris {--accent:#9e3778}
     #books {--accent:#985025}
+    #book-meal {--accent:#215673}
+    #secondme {--accent:#235c89}
+    #yihot {--accent:#b23b17}
+    #voicemod {--accent:#7043ad}
     #diqiu {--accent:#086554}
     @media(min-width:761px) {
       #diqiu {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px)}
@@ -103,10 +109,12 @@
     .switcher {height:68px;gap:6px;justify-content:center}
     .switcher button {font-size:14px;padding:9px 16px;color:white;background:transparent;border-radius:24px;min-height:42px}
     .switcher [aria-pressed="true"],.switcher [aria-pressed="true"]:hover {color:var(--ink);background:white}
+    @media(max-width:1150px) {
+      header {justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0 0}
+      .index {width:100%;order:3;justify-content:space-between;gap:8px}
+    }
     @media(max-width:900px) {
-      header {gap:18px}
       .brand strong {font-size:22px}
-      .index {gap:16px}
       .action {font-size:13px;gap:4px}
       .project {gap:7px}
       .project small {font-size:13px}
@@ -117,11 +125,10 @@
     }
     @media(max-width:760px) {
       body {width:min(91%,570px)}
-      header {justify-content:space-between;flex-wrap:wrap;gap:7px;padding:16px 0 0}
       .brand img {width:29px;height:29px}
       .brand {gap:7px}
       h1 {font-size:14px;padding-left:10px}
-      .index {width:100%;order:3;justify-content:space-between;gap:4px}
+      .index {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;text-align:center}
       .index a {font-size:13px}
       .projects {grid-template-columns:1fr;margin:20px auto 32px}
       .cover {border-radius:12px}
@@ -146,6 +153,7 @@
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
   <header>
@@ -155,9 +163,13 @@
       <a href="./neuropharm/">药枢</a>
       <a href="./cris/">CRIS</a>
       <a href="./we-read/">微信读书</a>
+      <a href="./book-meal/">拆书知识库</a>
+      <a href="https://github.com/CochraneK/Secondme-Framework#60-秒开始">SecondMe</a>
+      <a href="https://49.233.72.222/yihot/">Yi-Hot</a>
+      <a href="./Voicemod_Portrait/">声控头像</a>
       <a href="./drop-universe/">滴球</a>
     </nav>
-    <a class="github" href="https://github.com/CochraneK">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a class="github" href="https://github.com/CochraneK">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
   </header>
   <main class="projects">
     <article id="history" aria-labelledby="history-name">
@@ -212,6 +224,58 @@
       </h2>
       <p>翻翻我的书架和阅读日历，看看哪一年读得最多。</p>
     </article>
+    <article id="book-meal" aria-labelledby="book-meal-name">
+      <div class="cover">
+        <img src="./covers/book-meal.webp" width="1280" height="720" alt="翻开的书里立起城楼和群山，一列红色小火车驶上拱桥。" loading="lazy" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览拆书知识库界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./book-meal/">
+          <span id="book-meal-name">拆书知识库</span> <small>Book-Meal</small>
+          <span class="action">浏览书库<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>查人物关系，沿着地图和时间线重读一本书。</p>
+    </article>
+    <article id="secondme" aria-labelledby="secondme-name">
+      <div class="cover">
+        <img src="./covers/secondme-framework.webp" width="1280" height="720" alt="盐湖上，穿橙色外套的人望向一面椭圆镜，镜中的自己正走向绿色山丘。" loading="lazy" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览 SecondMe 指南"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="https://github.com/CochraneK/Secondme-Framework#60-秒开始">
+          <span id="secondme-name">SecondMe</span> <small>自我理解框架</small>
+          <span class="action">查看指南<svg aria-hidden="true"><use href="#external"/></svg></span>
+        </a>
+      </h2>
+      <p>从一件小事聊起，用对话提示词梳理经历和感受。</p>
+    </article>
+    <article id="yihot" aria-labelledby="yihot-name">
+      <div class="cover">
+        <img src="./covers/yihot.webp" width="1280" height="720" alt="两只手在城市上空放飞一架印着红心的报纸飞机。" loading="lazy" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览 Yi-Hot 公益动态界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="https://49.233.72.222/yihot/">
+          <span id="yihot-name">Yi-Hot</span> <small>公益动态</small>
+          <span class="action">查看动态<svg aria-hidden="true"><use href="#external"/></svg></span>
+        </a>
+      </h2>
+      <p>按主题和地区追踪公益动态，读儿童公益周报。</p>
+    </article>
+    <article id="voicemod" aria-labelledby="voicemod-name">
+      <div class="cover">
+        <img src="./covers/voicemod-portrait.webp" width="1280" height="720" alt="戴着薄荷绿耳机的紫色毛球对着麦克风唱歌，身后亮起彩色声波。" loading="lazy" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览声控头像界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./Voicemod_Portrait/">
+          <span id="voicemod-name">声控头像</span> <small>Voicemod Portrait</small>
+          <span class="action">打开舞台<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>换上自己的头像，让它跟着麦克风里的声音动起来。</p>
+    </article>
     <article id="diqiu" aria-labelledby="diqiu-name">
       <div class="cover">
         <img src="./drop-universe/cover.jpg" width="1200" height="630" alt="极光照亮特罗姆瑟的夜港，CK 飞行器停在木栈道旁。" loading="lazy">
@@ -236,7 +300,7 @@
       <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>
       <a href="./history-country/countries/">国家目录 →</a>
     </nav>
-    <small>滴球封面取自游戏，其余封面由 AI 生成 · 界面为项目截图</small>
+    <small>滴球封面取自游戏，其余封面由 AI 生成 · 预览为网页和文档截图</small>
   </footer>
   <dialog id="viewer" aria-labelledby="title">
     <div class="bar">
@@ -262,17 +326,38 @@
       books: {
         title: "微信读书档案", responsive: true,
         shots: [["阅读热力图", "wr-calendar"], ["阅读时钟", "wr-clock"]]
+      },
+      "book-meal": {
+        title: "拆书知识库", responsive: true,
+        shots: [["书库", "book-library"], ["人物图谱", "book-network", { path: "ming/index.html#view=visuals", action: "打开图谱" }]]
+      },
+      secondme: {
+        title: "SecondMe", responsive: true,
+        shots: [
+          ["入门指南", "second-guide"],
+          ["对话提示词", "second-lite", { path: "https://github.com/CochraneK/Secondme-Framework/blob/main/prompts/secondme-lite.md", action: "查看提示词" }]
+        ]
+      },
+      yihot: {
+        title: "Yi-Hot 公益动态", responsive: true,
+        shots: [["公益动态", "yi-feed"], ["儿童公益周报", "yi-weekly", { path: "weekly", action: "阅读周报" }]]
+      },
+      voicemod: {
+        title: "声控头像", responsive: true,
+        shots: [["自定义头像", "voice-avatar"], ["声音控制台", "voice-controls"]]
       }
     };
     const viewer = document.querySelector("#viewer");
     const visit = document.querySelector("#visit");
     const stage = viewer.querySelector(".stage");
     const switcher = viewer.querySelector(".switcher");
-    let current, index, touch;
+    let current, project, index, touch;
 
     function showShot(i) {
       index = (i + current.shots.length) % current.shots.length;
-      const [label, file] = current.shots[index];
+      const [label, file, detail] = current.shots[index];
+      visit.href = detail ? new URL(detail.path, project.href) : project.href;
+      visit.querySelector("span").textContent = detail?.action ?? project.querySelector(".action").textContent;
       const picture = document.createElement("picture");
       if (current.responsive) {
         const mobile = document.createElement("source");
@@ -292,9 +377,8 @@
       current = gallery[article.id];
       viewer.querySelector("#title").textContent = current.title;
       viewer.classList.toggle("portrait", !current.responsive && !current.landscape);
-      const link = article.querySelector(".project");
-      visit.href = link.href;
-      visit.querySelector("span").textContent = link.querySelector(".action").textContent;
+      project = article.querySelector(".project");
+      visit.querySelector("use").setAttribute("href", project.querySelector(".action use").getAttribute("href"));
       switcher.replaceChildren(...current.shots.map(([label], i) => {
         const button = document.createElement("button");
         button.textContent = label;
@@ -320,6 +404,14 @@
         if (switcher.contains(document.activeElement)) switcher.children[index].focus();
       };
       stage.ontouchstart = e => { touch = e.touches.length === 1 ? e.touches[0] : null; };
+      // 仅接管单指横滑，避免浏览器的惯性滑动吞掉紧接着的点击。
+      stage.addEventListener("touchmove", e => {
+        if (!touch || e.touches.length !== 1 || !e.cancelable) return;
+        const dx = e.touches[0].clientX - touch.clientX;
+        const dy = e.touches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > Math.abs(dy) * 1.5) e.preventDefault();
+      }, { passive: false });
+      stage.ontouchcancel = () => { touch = null; };
       stage.ontouchend = e => {
         if (!touch) return;
         const dx = e.changedTouches[0].clientX - touch.clientX;
@@ -327,7 +419,10 @@
         if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) showShot(index + (dx < 0 ? 1 : -1));
         touch = null;
       };
-      viewer.onclose = () => stage.replaceChildren();
+      viewer.onclose = () => {
+        touch = null;
+        stage.replaceChildren();
+      };
       document.body.classList.add("can-preview");
     }
   </script>
