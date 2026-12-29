@@ -1,12 +1,18 @@
 # CochraneK · 项目集
 
-[打开项目集](https://cochranek.github.io/) · [各国近现代史目录](https://cochranek.github.io/history-country/countries/) · [越南卷](https://cochranek.github.io/history-country/vn/) · [连续年表](https://cochranek.github.io/history-country/#view=timeline) · [地图探索](https://cochranek.github.io/history-country/#view=map)
+[打开项目集](https://cochranek.github.io/) · [各国近现代史](https://cochranek.github.io/history-country/countries/) · [药枢](https://cochranek.github.io/neuropharm/) · [CRIS](https://cochranek.github.io/cris/) · [微信读书](https://cochranek.github.io/we-read/)
 
 [![越南近现代史 · 奠边府运粮途中，AI 插画](covers/vietnam.webp)](https://cochranek.github.io/history-country/)
 
 《越南近现代史》收录 11 章、468 条原文。可以从 1954 年的奠边府读起，也可以[返回序章](https://cochranek.github.io/history-country/#view=read&id=e6819097dbe3e4)。
 
-[离线阅读器](https://cochranek.github.io/history-country/downloads/vietnam.html) · [连续年表 PDF](https://cochranek.github.io/history-country/downloads/timeline.pdf)
+[连续年表](https://cochranek.github.io/history-country/#view=timeline) · [地图探索](https://cochranek.github.io/history-country/#view=map) · [离线阅读器](https://cochranek.github.io/history-country/downloads/vietnam.html) · [年表 PDF](https://cochranek.github.io/history-country/downloads/timeline.pdf)
+
+## 更多作品
+
+- [药枢 · NeuroPharm](https://cochranek.github.io/neuropharm/)提供精神药理学习卡片与情境练习。也可下载 [Android 调试版 APK](https://cochranek.github.io/neuropharm/downloads/app-debug.apk)。仅供学习。
+- [CRIS · 性别角色探索](https://cochranek.github.io/cris/)用 50 道题和四象限图呈现自我描述，供个人探索。
+- [微信读书档案](https://cochranek.github.io/we-read/)记录我的阅读节律、书架与兴趣变化，由原站独立发布。
 
 ## 作品怎样更新
 
@@ -15,8 +21,10 @@
 | 已接入作品 | 源仓库的发布分支 | 本仓库的同步目录 | 对外分享 |
 | --- | --- | --- | --- |
 | 各国近现代史 · 越南卷 | `master` | [`history-country/vn/`](history-country/vn/) | [越南卷](https://cochranek.github.io/history-country/vn/) · [国家目录](https://cochranek.github.io/history-country/countries/) |
+| 药枢 | `main` | [`neuropharm/`](neuropharm/) | [学习网页版](https://cochranek.github.io/neuropharm/) |
+| CRIS | `main` | [`cris/`](cris/) | [性别角色探索测验](https://cochranek.github.io/cris/) |
 
-越南卷成品没有变化时，工作流会跳过提交。请在源仓库修正内容，直接编辑同步目录的改动可能在下次发布时被覆盖。项目集首页、封面和公共导航在这里维护。仅收录外链的作品仍在原站更新。
+成品没有变化时，工作流会跳过提交。请在源仓库修正内容，直接编辑同步目录的改动可能在下次发布时被覆盖。项目集首页、封面和公共导航在这里维护。微信读书只收录链接，无需复制网页或数据。
 
 ## 分享和引用
 

@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from assemble import ROOT, assemble
+from project_files import FILES
 
 
 class CatalogTests(unittest.TestCase):
@@ -19,6 +20,11 @@ class CatalogTests(unittest.TestCase):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)
             path.touch()
+        for project, names in FILES.items():
+            for name in names:
+                path = self.root / project / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(project.encode())
 
     def add_volume(self, code, title):
         folder = self.root / "history-country" / code
@@ -47,6 +53,22 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual((books / "aa/assets/map.webp").read_bytes(), b"aa")
         self.assertEqual((self.out / "history-country-pages/downloads/timeline.pdf").read_bytes(), b"vn")
         self.assertFalse((self.out / ".github").exists())
+        self.assertFalse((self.out / "we-read").exists())
+        for project, names in FILES.items():
+            for name in names:
+                self.assertEqual((self.out / project / name).read_bytes(), project.encode())
+
+    def test_rejects_extra_research_data(self):
+        self.add_volume("vn", "Test")
+        (self.root / "cris/assets/history.json").write_text("[]", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "cris"):
+            assemble(self.out, self.root)
+
+    def test_missing_apk_fails_before_deployment(self):
+        self.add_volume("vn", "Test")
+        (self.root / "neuropharm/downloads/app-debug.apk").unlink()
+        with self.assertRaisesRegex(ValueError, "neuropharm"):
+            assemble(self.out, self.root)
 
     def test_rejects_unexpected_volume_directory(self):
         self.add_volume("vn", "越南近现代史")

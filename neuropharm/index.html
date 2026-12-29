@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>药枢 · 精神药理学习</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0E8C7F" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="药枢" />
+<link rel="apple-touch-icon" href="img/icon-192.png" />
+<style>
+  :root{
+    --bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#F0F2F5;
+    --text:#1B1F24;
+    --text-2:#6B7280;
+    --text-3:#9AA1AC;
+    --border:#E8EAED;
+    --accent:#0E8C7F;
+    --accent-press:#0B756A;
+    --accent-soft:#E3F3F0;
+    --warn:#C2466B;
+    --warn-soft:#FBE7EE;
+    --c-anti:#2E7DD1;
+    --c-anti-soft:#E7F0FB;
+    --c-psy:#4F46B8;
+    --c-psy-soft:#ECEBF9;
+    --c-mood:#C08A1E;
+    --c-mood-soft:#F8F0DC;
+    --c-anx:#0E8C7F;
+    --c-anx-soft:#E3F3F0;
+    --c-stim:#C2466B;
+    --c-stim-soft:#FBE7EE;
+    --c-hyp:#7C3AED;
+    --c-hyp-soft:#F0ECFF;
+    --c-other:#6B7280;
+    --c-other-soft:#EEF1F5;
+    --radius-card:20px;
+    --radius-sm:12px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:var(--font);
+    background:radial-gradient(1200px 600px at 50% -10%,#EDF1F4 0%,#E7EAEE 55%,#DEE2E7 100%);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:28px 16px;
+  }
+  .phone{
+    position:relative;
+    width:390px;height:844px;
+    background:var(--bg);
+    border-radius:46px;
+    box-shadow:0 0 0 11px #16181C,0 0 0 13px #2A2D33,0 30px 70px rgba(16,24,40,.38);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  /* ---------- Status Bar ---------- */
+  .statusbar{
+    height:62px;flex:0 0 62px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 30px;
+    font-family:"SF Pro",var(--font);
+    font-size:15px;font-weight:600;color:var(--text);
+    z-index:5;
+  }
+  .statusbar .icons{display:flex;align-items:center;gap:6px;}
+  .statusbar svg{display:block;}
+  /* ---------- Screens ---------- */
+  .screens{position:relative;flex:1 1 auto;overflow:hidden;}
+  .screen{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    overflow-y:auto;
+    padding:8px 20px 120px;
+    display:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .screen.active{display:block;}
+  .screen::-webkit-scrollbar{width:0;}
+  .sec{margin-top:26px;}
+  .sec:first-child{margin-top:6px;}
+  .seclabel{
+    font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-3);margin-bottom:12px;
+  }
+  /* ---------- Home ---------- */
+  .hello{font-size:13px;color:var(--text-2);font-weight:500;}
+  .hello b{color:var(--text);font-weight:700;}
+  .htitle{font-size:25px;font-weight:800;letter-spacing:-.01em;margin-top:4px;}
+  .streak{
+    margin-top:18px;background:linear-gradient(135deg,#0E8C7F,#14A892);
+    border-radius:var(--radius-card);padding:18px;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 10px 26px rgba(14,140,127,.30);
+  }
+  .streak .big{font-size:28px;font-weight:800;line-height:1;}
+  .streak .lab{font-size:13px;opacity:.9;margin-top:4px;}
+  .streak .sub{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.45;}
+  .streak .flame{font-size:34px;}
+  .continue{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+    padding:16px;box-shadow:var(--shadow);
+  }
+  .continue .row{display:flex;align-items:center;justify-content:space-between;}
+  .continue .ttl{font-size:15px;font-weight:700;}
+  .continue .meta{font-size:12.5px;color:var(--text-2);margin-top:3px;}
+  .bar{height:7px;background:var(--surface-2);border-radius:99px;margin-top:14px;overflow:hidden;}
+  .bar > i{display:block;height:100%;width:64%;background:var(--accent);border-radius:99px;}
+  .btn{
+    border:none;cursor:pointer;font-family:var(--font);
+    background:var(--accent);color:#fff;font-weight:700;font-size:14px;
+    padding:11px 18px;border-radius:12px;margin-top:14px;width:100%;
+  }
+  .btn:active{background:var(--accent-press);}
+  .btn.ghost{background:var(--accent-soft);color:var(--accent);}
+  .pills{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;}
+  .pills::-webkit-scrollbar{height:0;}
+  .pill{
+    flex:0 0 auto;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:12px 14px;min-width:104px;box-shadow:var(--shadow);
+    cursor:pointer;
+  }
+  .pill .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px;}
+  .pill .nm{font-size:13px;font-weight:700;}
+  .pill .ct{font-size:11.5px;color:var(--text-3);margin-top:2px;}
+  .featured{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+    padding:16px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;cursor:pointer;
+  }
+  .featured .medal{
+    flex:0 0 56px;height:56px;border-radius:16px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+  }
+  .featured .fttl{font-size:16px;font-weight:800;}
+  .featured .fen{font-size:12.5px;color:var(--text-2);margin-top:2px;}
+  .featured .fbadge{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;}
+  .featured .arrow{margin-left:auto;color:var(--text-3);font-size:20px;}
+  .qlinks{display:flex;gap:12px;}
+  .qlink{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);cursor:pointer;}
+  .qlink .qi{font-size:20px;}
+  .qlink .qt{font-size:12.5px;font-weight:700;margin-top:8px;}
+  .disclaimer{margin-top:22px;font-size:11px;color:var(--text-3);line-height:1.5;text-align:center;}
+  /* ---------- Library ---------- */
+  .search{
+    display:flex;align-items:center;gap:9px;background:var(--surface);
+    border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:6px;
+    box-shadow:var(--shadow);
+  }
+  .search input{border:none;outline:none;font-family:var(--font);font-size:14px;flex:1;color:var(--text);background:transparent;}
+  .search svg{flex:0 0 auto;}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;}
+  .chips::-webkit-scrollbar{height:0;}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--border);background:var(--surface);
+    color:var(--text-2);font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:99px;cursor:pointer;white-space:nowrap;
+  }
+  .chip.on{background:var(--text);color:#fff;border-color:var(--text);}
+  .drug{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:14px 15px;margin-bottom:12px;display:flex;align-items:center;gap:13px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .drug:active{transform:scale(.99);}
+  .drug .dot{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;}
+  .drug .info{flex:1;min-width:0;}
+  .drug .zh{font-size:15.5px;font-weight:700;}
+  .drug .en{font-size:12px;color:var(--text-3);margin-top:1px;}
+  .drug .cls{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin-top:7px;}
+  /* 搜索：结果分组标题 + 关键词高亮 */
+  .grp{font-size:11.5px;font-weight:800;color:var(--text-3);letter-spacing:.5px;padding:14px 2px 7px;display:flex;align-items:center;gap:7px;}
+  .grp::after{content:"";flex:1;height:1px;background:var(--border);}
+  .grp:first-child{padding-top:4px;}
+  .drug mark{background:#FFF3A3;color:inherit;border-radius:3px;padding:0 1px;}
+  .searchhint{font-size:11.5px;color:var(--text-3);padding:8px 2px 0;}
+  /* 每日学习提醒条 */
+  .remindbar{display:none;align-items:center;gap:8px;margin:10px 14px 0;padding:11px 14px;background:var(--accent-soft);color:var(--accent);border-radius:12px;font-size:13px;font-weight:600;line-height:1.4;}
+  .remindbar .go{margin-left:auto;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .remindbar b{font-weight:800;}
+  /* 仅显示通用名：隐藏英文药名 */
+  body.generic-only .drug .en,body.generic-only .den{display:none;}
+  /* 自测：题型筛选 + 场景病例 + 解析 */
+  .quizfilter{display:flex;gap:8px;margin-top:16px;}
+  .qf{border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:99px;cursor:pointer;font-family:inherit;}
+  .qf.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .casebox{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:13px 15px;margin-top:14px;font-size:13.5px;line-height:1.65;color:var(--text-2);}
+  .casebox b{color:var(--text);}
+  .casebox .cl{display:block;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.6px;margin-bottom:6px;}
+  .why{margin-top:14px;padding:11px 13px;background:var(--accent-soft);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--text-2);}
+  .why b{color:var(--accent);}
+  /* 药物对比 */
+  .cmprow{margin-top:12px;}
+  .cmpbtn{border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:99px;cursor:pointer;font-family:inherit;}
+  .cmpbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .drug .cbox{display:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--border);flex:0 0 auto;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;}
+  body.cmp-mode .drug .cbox{display:flex;}
+  .drug.cmp-on{border-color:var(--accent);background:var(--accent-soft);}
+  .drug.cmp-on .cbox{background:var(--accent);border-color:var(--accent);}
+  .cmpbar{position:sticky;bottom:10px;display:none;align-items:center;gap:10px;margin:14px 0 0;padding:11px 14px;background:var(--text);color:#fff;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);}
+  .cmpbar-r{margin-left:auto;display:flex;gap:8px;}
+  .cmpbar button{border:0;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .cmpgo{background:var(--accent);color:#fff;}
+  .cmpgo:disabled{background:#5A6270;color:#9AA1AC;cursor:not-allowed;}
+  .cmpcancel{background:rgba(255,255,255,.14);color:#fff;}
+  .cmpwrap{overflow-x:auto;margin-top:14px;}
+  .cmptab{width:100%;border-collapse:collapse;font-size:12.5px;min-width:100%;}
+  .cmptab th,.cmptab td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.6;}
+  .cmptab thead th{background:var(--surface-2);font-weight:800;font-size:13px;color:var(--text);position:sticky;top:0;}
+  .cmptab tbody th{background:var(--surface-2);color:var(--text-3);font-weight:700;white-space:nowrap;width:88px;}
+  .drug .chev{color:var(--text-3);font-size:18px;}
+  /* ---------- Detail ---------- */
+  .detail-head{display:flex;align-items:center;gap:12px;margin-top:4px;}
+  .back{
+    width:38px;height:38px;border-radius:11px;background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);font-size:18px;color:var(--text);
+  }
+  .dname{font-size:24px;font-weight:800;letter-spacing:-.01em;}
+  .den{font-size:13px;color:var(--text-3);margin-top:2px;}
+  .dbadge{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:10px;}
+  .facts{display:flex;gap:10px;margin-top:16px;}
+  .fact{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow);}
+  .fact .fv{font-size:15px;font-weight:800;}
+  .fact .fl{font-size:11px;color:var(--text-3);margin-top:3px;}
+  .block{margin-top:22px;}
+  .block .bt{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .block .bt .tag{width:6px;height:16px;border-radius:3px;background:var(--accent);}
+  .block .bd{font-size:13.5px;color:var(--text-2);line-height:1.6;}
+  .ul{list-style:none;}
+  .ul li{font-size:13.5px;color:var(--text-2);line-height:1.5;padding:9px 0 9px 20px;position:relative;border-bottom:1px solid var(--border);}
+  .ul li:last-child{border-bottom:none;}
+  .ul li::before{content:"";position:absolute;left:4px;top:16px;width:6px;height:6px;border-radius:99px;background:var(--accent);}
+  .warnbox{background:var(--warn-soft);border:1px solid #F3C9D8;border-radius:14px;padding:13px 14px;}
+  .warnbox .wt{font-size:13px;font-weight:800;color:var(--warn);display:flex;align-items:center;gap:6px;margin-bottom:7px;}
+  .warnbox .wl{font-size:13px;color:#9A3552;line-height:1.55;}
+  /* ---------- Study ---------- */
+  .study-top{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+  .study-top .qt{font-size:15px;font-weight:800;}
+  .study-top .qs{font-size:12.5px;color:var(--text-2);}
+  .card{
+    margin-top:20px;border-radius:24px;cursor:pointer;position:relative;
+    width:100%;max-width:330px;margin-left:auto;margin-right:auto;
+    display:flex;flex-direction:column;
+  }
+  .card-inner{position:relative;min-height:260px;flex:1 1 auto;display:flex;flex-direction:column;}
+  .face{
+    position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;
+    border-radius:24px;padding:22px;display:flex;flex-direction:column;box-shadow:var(--shadow);border:1px solid var(--border);
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .face.front{background:linear-gradient(150deg,#FFFFFF,#F3F7F6);align-items:center;justify-content:center;text-align:center;opacity:1;transform:scale(1);}
+  .card.flip .face.front{opacity:0;transform:scale(.96);}
+  .face.front .fcz{font-size:30px;font-weight:800;letter-spacing:-.01em;}
+  .face.front .fce{font-size:14px;color:var(--text-3);margin-top:6px;}
+  .face.front .fcls{margin-top:16px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);}
+  .face.front .ftip{margin-top:18px;font-size:12px;color:var(--text-3);}
+  .face.back{background:linear-gradient(150deg,#0A6A60,#0B7C70);color:#FFFFFF;opacity:0;transform:scale(.96);pointer-events:none;overflow-y:auto;}
+  .card.flip .face.back{opacity:1;transform:scale(1);pointer-events:auto;}
+  .face.back .rt{font-size:17px;font-weight:800;margin-top:2px;margin-bottom:2px;color:#FFFFFF;}
+  .face.back .rbd{font-size:12.5px;line-height:1.4;margin-top:10px;display:flex;flex-direction:column;gap:9px;padding-right:2px;}
+  .face.back .rsec{display:flex;flex-direction:row;gap:8px;align-items:flex-start;}
+  .face.back .rl{font-size:10px;font-weight:700;letter-spacing:.03em;color:#BDEEE7;text-transform:uppercase;flex:0 0 66px;padding-top:1px;}
+  .face.back .rv{font-size:12.5px;color:#F4FFFC;opacity:1;flex:1 1 auto;min-width:0;}
+  .face.back .rv.rwarn{background:rgba(255,228,234,.16);border-left:3px solid #FF9DB4;padding:7px 9px;border-radius:0 8px 8px 0;color:#FFFFFF;font-weight:600;}
+  .face.back .chip{display:inline-block;font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:1px 7px;border-radius:99px;margin:0 4px 4px 0;color:#FFFFFF;}
+  .face.back .rcls{margin-top:8px;font-size:11.5px;color:#CFEFEA;opacity:1;}
+  .judge{display:flex;gap:12px;margin-top:18px;}
+  .judge button{flex:1;border:none;font-family:var(--font);font-size:14px;font-weight:700;padding:14px;border-radius:14px;cursor:pointer;}
+  .judge .no{background:var(--warn-soft);color:var(--warn);}
+  .judge .yes{background:var(--accent);color:#fff;}
+  .quiz-opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 15px;margin-top:12px;font-family:var(--font);font-size:14px;font-weight:600;color:var(--text);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s ease,background .15s ease;}
+  .quiz-opt:active{border-color:var(--accent);}
+  .quiz-nav{display:flex;align-items:center;gap:10px;margin-top:16px;}
+  .quiz-nav button{flex:1;border:1px solid var(--border);background:var(--surface);font-family:var(--font);font-size:13.5px;font-weight:700;color:var(--text);padding:12px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s ease,opacity .15s ease;}
+  .quiz-nav button:active{border-color:var(--accent);}
+  .quiz-nav .qprev{color:var(--text-2);}
+  .quiz-nav .qnext{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .quiz-nav .qnext.finish{background:var(--c-mood);border-color:var(--c-mood);}
+  .quiz-nav button.disabled{opacity:.4;pointer-events:none;}
+  .quiz-nav .qprog{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--text-2);min-width:80px;text-align:center;}
+  .quiz-result{margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px 18px;text-align:center;box-shadow:var(--shadow);}
+  .quiz-result .qr-emoji{font-size:42px;line-height:1;}
+  .quiz-result .qr-title{font-size:17px;font-weight:800;margin-top:8px;}
+  .quiz-result .qr-score{font-size:13px;color:var(--text-2);margin-top:7px;font-weight:700;}
+  .quiz-result .qr-sub{font-size:12.5px;color:var(--text-3);margin-top:4px;}
+  .quiz-result .btn{margin-top:14px;}
+  .seg{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;margin-top:16px;}
+  .seg button{flex:1;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:700;color:var(--text-2);padding:9px;border-radius:9px;cursor:pointer;}
+  .seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow);}
+  /* Study screen: single-screen, no-scroll fit (card fills, judge pinned) */
+  #study.active{display:flex;flex-direction:column;overflow:hidden;height:100%;padding-bottom:96px;}
+  #study .study-top{flex:0 0 auto;margin-top:4px;}
+  #study .seg{flex:0 0 auto;}
+  #cardWrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-top:8px;}
+  #cardWrap .card{margin-top:14px;flex:1 1 auto;min-height:0;}
+  .judge{flex:0 0 auto;}
+  #quizWrap{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:8px;}
+  /* ---------- Interaction ---------- */
+  .sel{
+    width:100%;font-family:var(--font);font-size:14px;font-weight:600;color:var(--text);
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px;
+    box-shadow:var(--shadow);-webkit-appearance:none;appearance:none;
+  }
+  .plus{text-align:center;color:var(--text-3);font-size:18px;margin:10px 0;font-weight:700;}
+  .ihead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .ibadge{font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap;}
+  .ihead .inames{font-size:14px;font-weight:800;}
+  .ibody{font-size:13.5px;color:var(--text-2);line-height:1.6;}
+  .ihint{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .ihint .iht{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .ihint .ihl{font-size:12.5px;color:var(--text-2);line-height:1.5;}
+  /* ---------- Profile ---------- */
+  .profile-head{display:flex;align-items:center;gap:15px;margin-top:8px;}
+  .avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#0E8C7F,#14A892);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;font-weight:800;}
+  .pname{font-size:20px;font-weight:800;}
+  .prole{font-size:13px;color:var(--text-2);margin-top:3px;}
+  .stats{display:flex;gap:10px;margin-top:18px;}
+  .stat{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow);}
+  .stat .sv{font-size:22px;font-weight:800;}
+  .stat .sl{font-size:11.5px;color:var(--text-3);margin-top:4px;}
+  .setrow{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 15px;margin-top:12px;box-shadow:var(--shadow);}
+  .setrow .sl{font-size:14px;font-weight:600;}
+  .setrow .sr{color:var(--text-3);font-size:13px;display:flex;align-items:center;gap:8px;}
+  .toggle{width:42px;height:25px;border-radius:99px;background:var(--accent);position:relative;}
+  .toggle::after{content:"";position:absolute;right:3px;top:3px;width:19px;height:19px;border-radius:99px;background:#fff;}
+  .toggle.off{background:var(--border);}
+  .toggle.off::after{right:auto;left:3px;}
+  /* ---------- Tab Bar (pill) ---------- */
+  .tabbar{
+    position:absolute;left:0;right:0;bottom:0;z-index:6;
+    padding:12px 21px 21px;
+    display:flex;justify-content:center;
+    pointer-events:none;
+  }
+  .pillbar{
+    pointer-events:auto;
+    width:100%;height:62px;background:var(--surface);border:1px solid var(--border);
+    border-radius:36px;padding:4px;display:flex;
+    box-shadow:0 8px 30px rgba(16,24,40,.12);
+  }
+  .tab{
+    flex:1;height:100%;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  }
+  .tab svg{width:18px;height:18px;}
+  .tab .tl{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);}
+  .tab.on{background:var(--accent);}
+  .tab.on svg{stroke:var(--accent-soft);}
+  .tab.on .tl{color:#fff;}
+  /* ---------- Gamification ---------- */
+  .lvbadge{margin-left:auto;background:linear-gradient(135deg,#0E8C7F,#14A892);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:99px;box-shadow:var(--shadow);}
+  .lvbar{height:9px;background:var(--surface-2);border-radius:99px;margin-top:14px;overflow:hidden;border:1px solid var(--border);}
+  .lvbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#0E8C7F,#14A892);border-radius:99px;transition:width .4s ease;}
+  .lvtxt{font-size:11.5px;color:var(--text-3);margin-top:6px;}
+  .seclabel-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
+  .seclabel-row .seclabel{margin-bottom:0;}
+  .expand-btn{
+    border:none;background:none;font-family:var(--font);
+    font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;
+    padding:4px 6px;-webkit-user-select:none;user-select:none;letter-spacing:.02em;
+  }
+  .expand-btn:active{opacity:.6;}
+  /* Collapsed (default): compact horizontal chips, no descriptions — saves space */
+  .badges{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
+  .badges::-webkit-scrollbar{height:0;}
+  .badge{flex:0 0 auto;min-width:84px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);transition:opacity .2s ease;}
+  .badge .bi{font-size:24px;}
+  .badge .bn{font-size:12px;font-weight:700;margin-top:5px;line-height:1.25;}
+  .badge .bd{display:none;}
+  .badge.locked{opacity:.45;}
+  /* Expanded: full 3-column grid with names + descriptions */
+  .badges.expanded{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;overflow:visible;}
+  .badges.expanded .badge{flex:none;min-width:0;padding:14px 10px;}
+  .badges.expanded .badge .bi{font-size:26px;}
+  .badges.expanded .badge .bn{font-size:12.5px;margin-top:6px;}
+  .badges.expanded .badge .bd{display:block;font-size:10.5px;color:var(--text-3);margin-top:3px;line-height:1.4;}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(14,140,127,.95);color:#fff;font-size:14px;font-weight:700;padding:9px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(16,24,40,.22);z-index:50;opacity:0;transition:opacity .25s ease, transform .25s ease;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+  .ptag{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;margin-top:8px;}
+  /* daily goal row below streak */
+  .goal-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-top:12px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);}
+  .goal-row .gl{flex:1;min-width:0;}
+  .goal-row .gl .gt{font-size:12.5px;font-weight:700;}
+  .goal-row .gl .gp{font-size:11px;color:var(--text-3);margin-top:3px;}
+  .goal-row .gl .gb{height:5px;background:var(--surface-2);border-radius:99px;margin-top:6px;overflow:hidden;}
+  .goal-row .gl .gb i{display:block;height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .4s ease;}
+  .goal-row .gv{font-size:16px;font-weight:800;color:var(--accent);flex:0 0 auto;}
+
+  /* ---------- Mature standards: a11y & mobile ---------- */
+  button{font-family:var(--font);touch-action:manipulation;}
+  .btn,.judge button,.quiz-opt,.quiz-nav button,.seg button,.qprev,.qnext,.tab,.pill{cursor:pointer;-webkit-user-select:none;user-select:none;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:inherit;}
+  .quiz-opt:focus-visible,.quiz-nav button:focus-visible,.btn:focus-visible{outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+  /* ---------- App mode：真机 WebView 全屏（窄屏去掉桌面手机外框） ---------- */
+  @media (max-width:480px){
+    html,body{height:100%;}
+    body{
+      padding:0;min-height:0;
+      align-items:stretch;justify-content:flex-start;
+      background:var(--bg);
+    }
+    .phone{
+      width:100%;height:100%;
+      border-radius:0;box-shadow:none;
+      background:var(--bg);
+    }
+    .statusbar{display:none;}
+    .screen{
+      padding-top:calc(env(safe-area-inset-top,0px) + 8px);
+      padding-left:max(20px,env(safe-area-inset-left,0px));
+      padding-right:max(20px,env(safe-area-inset-right,0px));
+      padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px);
+    }
+    .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 96px);}
+  }
+
+  /* ---------- Visual polish & micro-interactions (added) ---------- */
+  .drug,.pill,.qlink,.featured,.badge,.continue,.setrow{
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .drug:hover,.pill:hover,.qlink:hover,.featured:hover,.continue:hover,.setrow:hover{
+    transform:translateY(-2px);
+    box-shadow:0 2px 4px rgba(16,24,40,.06), 0 14px 32px rgba(16,24,40,.10);
+  }
+  .badge:hover{transform:translateY(-2px);}
+  /* category dot gains a soft inner ring + drop shadow for depth */
+  .drug .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 6px rgba(16,24,40,.12);}
+  /* streak card sheen for a premium feel */
+  .streak{position:relative;overflow:hidden;}
+  .streak::after{content:"";position:absolute;top:0;left:0;right:0;height:44%;
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));
+    pointer-events:none;}
+  /* active tab gets a gentle glow */
+  .tab.on{box-shadow:0 6px 16px rgba(14,140,127,.35);}
+  /* subtle vertical depth on the device surface */
+  .phone{background:linear-gradient(180deg,#F7F8FA 0%,#EEF1F4 100%);}
+  /* ===== 登录门 / 同步 ===== */
+  .authgate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(14,140,127,.16),rgba(20,184,166,.06));
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:24px;box-sizing:border-box;}
+  .authcard{width:100%;max-width:340px;background:var(--surface,#fff);border-radius:22px;padding:26px 22px 22px;
+    box-shadow:0 18px 50px rgba(16,24,40,.18);border:1px solid var(--border,rgba(16,24,40,.08));box-sizing:border-box;}
+  .authcard h2{font-size:20px;margin:0 0 6px;color:var(--text,#0b1220);font-weight:800;}
+  .authcard .asub{font-size:13px;color:var(--text-2,#5b6473);margin:0 0 18px;line-height:1.5;}
+  .afield{margin-bottom:12px;}
+  .afield input{width:100%;padding:13px 14px;border:1px solid var(--border,rgba(16,24,40,.14));border-radius:13px;
+    font-family:var(--font,inherit);font-size:15px;background:#fff;color:var(--text,#0b1220);box-sizing:border-box;}
+  .afield input:focus{outline:none;border-color:var(--accent,#0E8C7F);box-shadow:0 0 0 3px rgba(14,140,127,.14);}
+  .abtn{width:100%;padding:14px;border:none;border-radius:13px;background:var(--accent,#0E8C7F);color:#fff;
+    font-family:var(--font,inherit);font-size:15.5px;font-weight:800;cursor:pointer;margin-top:2px;transition:transform .12s ease,filter .12s ease;}
+  .abtn:active{transform:translateY(1px);filter:brightness(.97);}
+  .aswitch{margin-top:14px;text-align:center;font-size:13.5px;color:var(--accent,#0E8C7F);cursor:pointer;font-weight:700;}
+  .amore{margin-top:8px;text-align:center;font-size:13px;color:var(--text-3,#8b94a3);cursor:pointer;}
+  .amsg{font-size:13px;color:#e5484d;min-height:18px;margin:2px 0 6px;text-align:center;}
+  /* ---------- Download QR (desktop, right of phone) ---------- */
+  .dlqr{display:block;flex:0 0 auto;width:236px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:20px;text-align:center;margin:16px auto;}
+  .dlqr img{width:196px;height:196px;display:block;margin:0 auto;}
+  .dlqr .t{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px;}
+  .dlqr .s{font-size:12.5px;color:var(--text-2);margin-bottom:14px;}
+  .dlqr .c{font-size:13px;color:var(--text);margin-top:12px;font-weight:600;}
+  .pwabtn{display:block;width:100%;margin-top:12px;padding:10px 8px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .dlqr .rel{font-size:12px;color:var(--text-2);margin-top:10px;}
+  .dlqr .rel a{color:var(--accent);text-decoration:none;font-weight:600;}
+  /* 桌面端：二维码固定在手机右侧，脱离文档流，手机始终水平居中（不随 QR 偏移）。
+     以视口中心为锚：手机居中右缘在 vw/2+195，QR 左缘贴到 vw/2+220（约 25px 间距），
+     这样无论屏多宽，二维码都「贴在手机右边」而非飘到视口边缘。
+     断点 1000px：此时 vw/2=500，QR 占 [720,956] 不超出视口、也不压到手机（手机右缘 695）。 */
+  @media (min-width:1000px){
+    .dlqr{
+      display:block;
+      position:fixed;
+      left:calc(50% + 220px);
+      top:50%;
+      transform:translateY(-50%);
+      margin-left:0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <!-- Status Bar -->
+  <div class="statusbar">
+    <span>17:00</span>
+    <span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3C13.8 1.6 11.3.5 8.5.5S3.2 1.6 1.3 3.6L2.5 4.9C4.1 3.4 6.2 2.5 8.5 2.5z"/><path d="M8.5 6c1.2 0 2.4.5 3.2 1.3l1.2-1.3C11.9 5.1 10.3 4.3 8.5 4.3S5.1 5.1 4.1 6l1.2 1.3C6.1 6.5 7.3 6 8.5 6z"/><circle cx="8.5" cy="10" r="1.6"/></svg>
+      <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.5" y="2.5" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="23.5" y="4" width="1.6" height="5" rx="1" fill="currentColor" opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <div class="screens">
+    <!-- ===== HOME ===== -->
+    <section class="screen active" id="home">
+      <div class="remindbar" id="remindBar"></div>
+      <div class="hello">下午好，<b>未来精神科医师</b></div>
+      <div class="htitle">今天想从哪一类药起步？</div>
+
+      <div class="streak">
+        <div>
+          <div class="big" id="homeStreakBig">开始</div>
+          <div class="lab" id="homeStreakLab">你的精神药理学习</div>
+          <div class="sub" id="homeStreakSub">还没有学习记录 · 从「今日药物」或药库起步</div>
+          <div class="ptag" id="homePtag" style="display:none;">🪙 <span id="homePts">0</span> 今日积分</div>
+          <div class="sub" id="srsCount" style="display:none;margin-top:6px;"></div>
+        </div>
+        <div class="flame" id="homeFlame">🌱</div>
+      </div>
+
+      <!-- 每日目标 -->
+      <div class="goal-row" id="goalRow" style="display:none;">
+        <div class="gl">
+          <div class="gt">今日目标</div>
+          <div class="gp" id="goalText">0 / 30 张卡片</div>
+          <div class="gb"><i id="goalBar" style="width:0%"></i></div>
+        </div>
+        <div class="gv" id="goalPct">0%</div>
+      </div>
+
+      <div class="sec">
+        <div class="seclabel">第一步</div>
+        <div class="continue">
+          <div class="row">
+            <div>
+              <div class="ttl" id="contTtl">还没有学习记录</div>
+              <div class="meta" id="contMeta">选一个药物类别，开始你的第一天</div>
+            </div>
+          </div>
+          <div class="bar"><i id="contBar" style="width:0%"></i></div>
+          <button class="btn" onclick="showScreen('library')">浏览药库开始</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="search" onclick="homeSearchFocus()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9AA1AC" stroke-width="2"/><path d="M16 16L20 20" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="homeSearch" placeholder="搜索药物、类别或适应症…" onkeydown="if(event.key==='Enter')homeSearchGo()" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="seclabel">按类别浏览</div>
+        <div class="pills" id="homePills"></div>
+      </div>
+
+      <div class="sec">
+        <div class="seclabel">今日药物 · 推荐起步</div>
+        <div class="featured" onclick="openDrug('舍曲林')">
+          <div class="medal">💊</div>
+          <div>
+            <div class="fttl">舍曲林 Sertraline</div>
+            <div class="fen">最常用 SSRI 之一 · 抑郁 / 强迫 / 惊恐</div>
+            <span class="fbadge">抗抑郁药 · SSRI</span>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="seclabel">工具</div>
+        <div class="qlinks">
+          <div class="qlink" onclick="showScreen('study')"><div class="qi">🃏</div><div class="qt">记忆卡片</div></div>
+          <div class="qlink" onclick="showScreen('study')"><div class="qi">🧪</div><div class="qt">自测小考</div></div>
+          <div class="qlink" onclick="showScreen('interact')"><div class="qi">🔗</div><div class="qt">相互作用</div></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">本应用仅供精神药理学习使用，不构成任何临床用药建议。用药请遵循指南与医师指导。</div>
+    </section>
+
+    <!-- ===== LIBRARY ===== -->
+    <section class="screen" id="library">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9AA1AC" stroke-width="2"/><path d="M16 16L20 20" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="searchInput" placeholder="搜索药名 / 拼音(sql) / 英文 / 适应症…" oninput="renderLibrary()" />
+      </div>
+
+      <div class="sec" style="margin-top:16px;">
+        <div class="chips" id="chips"></div>
+        <div class="cmprow"><button class="cmpbtn" id="cmpToggle" onclick="toggleCompareMode()">⇄ 药物对比</button></div>
+      </div>
+
+      <div class="sec" style="margin-top:18px;">
+        <div id="drugList"></div>
+      </div>
+      <div class="cmpbar" id="cmpBar" style="display:none;">
+        <span id="cmpText">已选 0 味（2–3 味）</span>
+        <div class="cmpbar-r">
+          <button class="cmpgo" id="cmpGo" onclick="openCompare()">开始对比</button>
+          <button class="cmpcancel" onclick="toggleCompareMode()">取消</button>
+        </div>
+      </div>
+      <div class="disclaimer">数据用于学习，实际临床请以药品说明书与权威指南为准。</div>
+    </section>
+
+    <!-- ===== COMPARE ===== -->
+    <section class="screen" id="compare">
+      <div class="detail-head">
+        <div class="back" onclick="showScreen('library')">‹</div>
+        <div>
+          <div class="dname">药物对比</div>
+          <div class="den" id="cmpSub"></div>
+        </div>
+      </div>
+      <div id="cmpTable"></div>
+      <div class="disclaimer">对比数据来自本 App 药库，临床决策请以说明书与指南为准。</div>
+    </section>
+
+    <!-- ===== STUDY ===== -->
+    <section class="screen" id="study">
+      <div class="study-top">
+        <div class="qt" id="studyModeLabel">记忆卡片</div>
+        <div class="qs" id="studyProgress">1 / 18</div>
+        <div style="font-size:10.5px;color:var(--text-3);" id="srsStudyHint"></div>
+      </div>
+
+      <div class="seg" id="studySeg">
+        <button class="on" onclick="setStudyMode('cards')">闪卡</button>
+        <button onclick="setStudyMode('quiz')">自测</button>
+      </div>
+
+      <div id="cardWrap">
+        <div class="card" id="flashcard" onclick="flipCard()">
+          <div class="card-inner">
+            <div class="face front">
+              <div class="fcz" id="fcZh">舍曲林</div>
+              <div class="fce" id="fcEn">Sertraline</div>
+              <div class="fcls" id="fcCls">抗抑郁药 · SSRI</div>
+              <div class="ftip">点击卡片查看药理要点 ↻</div>
+            </div>
+            <div class="face back">
+              <div class="rt" id="fcName">舍曲林 Sertraline</div>
+              <div class="rbd" id="fcBody">
+                <div class="rsec"><div class="rl">作用机制</div><div class="rv" id="fcMech">—</div></div>
+                <div class="rsec"><div class="rl">适应症</div><div class="rv" id="fcInd">—</div></div>
+                <div class="rsec"><div class="rl">常见不良反应</div><div class="rv" id="fcSide">—</div></div>
+                <div class="rsec"><div class="rl">关键警示</div><div class="rv rwarn" id="fcWarn">—</div></div>
+                <div class="rsec"><div class="rl">用法用量</div><div class="rv" id="fcDose">—</div></div>
+              </div>
+              <div class="rcls" id="fcCls2">抗抑郁药 · SSRI</div>
+            </div>
+          </div>
+        </div>
+        <div class="judge">
+          <button class="no" onclick="nextCard(false)">还没记住</button>
+          <button class="yes" onclick="nextCard(true)">记住了</button>
+        </div>
+      </div>
+
+      <div id="quizWrap" style="display:none;">
+        <div class="quizfilter">
+          <button class="qf on" data-f="all" onclick="setQuizFilter('all')">全部题型</button>
+          <button class="qf" data-f="scen" onclick="setQuizFilter('scen')">🩺 场景病例</button>
+        </div>
+        <div class="casebox" id="quizCase" style="display:none;"></div>
+        <div class="block" style="margin-top:18px;">
+          <div class="bt"><span class="tag"></span><span id="quizQ">下列哪种药物属于苯二氮䓬类抗焦虑药？</span></div>
+          <div id="quizOpts"></div>
+          <div class="why" id="quizWhy" style="display:none;"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="qprev" id="quizPrev" onclick="quizPrev()">‹ 上一题</button>
+          <div class="qprog" id="quizProg">第 1 / 15 题</div>
+          <button class="qnext" id="quizNext" onclick="quizNext()">下一题 ›</button>
+        </div>
+        <div class="quiz-result" id="quizResult" style="display:none;">
+          <div class="qr-emoji" id="qrEmoji">🎉</div>
+          <div class="qr-title" id="qrTitle">自测完成</div>
+          <div class="qr-score" id="qrScore">0 / 7</div>
+          <div class="qr-sub" id="qrSub">正确率 0% · 本次 +0 🪙</div>
+          <button class="btn" onclick="startQuiz()">再来一组</button>
+          <button class="btn ghost" onclick="setStudyMode('cards')">返回卡片</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTERACTION ===== -->
+    <section class="screen" id="interact">
+      <div class="detail-head">
+        <div class="back" onclick="showScreen('home')">‹</div>
+        <div>
+          <div class="dname">药物相互作用</div>
+          <div class="den">选择两种药物查询分级警示</div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:18px;">
+        <div class="seclabel">选择药物</div>
+        <select id="ia" class="sel"></select>
+        <div class="plus">＋</div>
+        <select id="ib" class="sel"></select>
+        <button class="btn" style="margin-top:14px;" onclick="queryInteraction()">查询相互作用</button>
+        <div id="interactResult"></div>
+      </div>
+
+      <div class="sec">
+        <div class="seclabel">高危组合 · 学习提示</div>
+        <div class="ihint">
+          <div class="iht">⛔ 禁忌级</div>
+          <div class="ihl">SSRI/SNRI × MAOI：5-羟色胺综合征。安非他酮 × 氯氮平：癫痫阈叠加。帕罗西汀 × TCA：CYP2D6 抑制致 TCA 中毒。卡马西平 × 氯氮平：粒细胞缺乏。</div>
+        </div>
+        <div class="ihint">
+          <div class="iht">⚠ 严重</div>
+          <div class="ihl">SSRI × 碳酸锂 / 西酞普兰 × 齐拉西酮（QT 延长）。锂 × NSAIDs/ACEI：血锂飙升。卡马西平 × 华法林/避孕药：酶诱导降低药效。纳曲酮 + 阿片类：急性戒断。</div>
+        </div>
+        <div class="ihint">
+          <div class="iht">🌙 镇静叠加</div>
+          <div class="ihl">苯二氮䓬类（地西泮/阿普唑仑）× 镇静性抗精神病药（奥氮平/喹硫平）：呼吸抑制、跌倒风险。</div>
+        </div>
+      </div>
+      <div class="disclaimer">相互作用仅供参考，临床决策以说明书、指南与药师核对为准。</div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="screen" id="profile">
+      <div class="profile-head">
+        <div class="avatar">药</div>
+        <div>
+          <div class="pname">新手学员 <span class="lvbadge" id="pLvBadge">Lv.1 萌新</span></div>
+          <div class="prole" id="pRole">刚注册 · 准备出发</div>
+        </div>
+      </div>
+      <div class="lvbar"><i id="pLvBar"></i></div>
+      <div class="lvtxt" id="pLvTxt">距离 Lv.2 还需 100 积分</div>
+      <div class="stats">
+        <div class="stat"><div class="sv" id="pPts">0</div><div class="sl">总积分</div></div>
+        <div class="stat"><div class="sv" id="pStreak">0</div><div class="sl">连续天数</div></div>
+        <div class="stat"><div class="sv" id="pLearned">0</div><div class="sl">已学药物</div></div>
+      </div>
+      <div class="sec">
+        <div class="seclabel-row">
+          <div class="seclabel">成就徽章</div>
+          <button class="expand-btn" id="badgeExpand" onclick="toggleBadges()" aria-expanded="false">展开 ›</button>
+        </div>
+        <div class="badges" id="pBadges"></div>
+      </div>
+      <div class="sec">
+        <div class="seclabel">学习设置</div>
+        <div class="setrow" onclick="toggleSetting('remind')"><div class="sl">每日学习提醒</div><div class="sr"><div class="toggle on" id="set-remind"></div></div></div>
+        <div class="setrow" onclick="toggleSetting('srs')"><div class="sl">间隔重复背诵</div><div class="sr"><div class="toggle on" id="set-srs"></div></div></div>
+        <div class="setrow" onclick="toggleSetting('genericOnly')"><div class="sl">仅显示通用名</div><div class="sr"><div class="toggle off" id="set-genericOnly"></div></div></div>
+        <div class="setrow" onclick="exportData()"><div class="sl">数据导出</div><div class="sr">›</div></div>
+        <div class="setrow"><div class="sl">关于 · 资料来源</div><div class="sr">›</div></div>
+      </div>
+      <div class="sec">
+        <div class="seclabel">数据同步</div>
+        <div class="setrow"><div class="sl">同步状态</div><div class="sr" id="syncStatus">本地模式（不同步）</div></div>
+        <div class="setrow" id="syncNowRow"><div class="sl">立即同步</div><div class="sr">›</div></div>
+        <div class="setrow" id="syncDevicesRow"><div class="sl">已登录设备</div><div class="sr" id="syncDevCount">—</div></div>
+        <div class="setrow" id="logoutRow"><div class="sl">退出登录</div><div class="sr">›</div></div>
+        <div class="setrow" id="syncLoginRow"><div class="sl">登录 / 注册</div><div class="sr">›</div></div>
+      </div>
+      <div class="disclaimer">药枢 NeuroPharm · 学习助手原型 · 内容需结合教材与指南核实</div>
+    </section>
+
+    <!-- ===== DETAIL (overlay) ===== -->
+    <section class="screen" id="detail">
+      <div class="detail-head">
+        <div class="back" onclick="historyBack()">‹</div>
+        <div>
+          <div class="dname" id="dName">舍曲林</div>
+          <div class="den" id="dEn">Sertraline</div>
+        </div>
+      </div>
+      <span class="dbadge" id="dBadge">抗抑郁药 · SSRI</span>
+
+      <div class="facts">
+        <div class="fact"><div class="fv" id="fCat">SSRI</div><div class="fl">药物类别</div></div>
+        <div class="fact"><div class="fv" id="fHalf">~26h</div><div class="fl">半衰期</div></div>
+        <div class="fact"><div class="fv" id="fPreg">C</div><div class="fl">妊娠分级</div></div>
+      </div>
+
+      <div class="block">
+        <div class="bt"><span class="tag"></span>作用机制</div>
+        <div class="bd" id="dMech"></div>
+      </div>
+
+      <div class="block">
+        <div class="bt"><span class="tag"></span>适应症</div>
+        <ul class="ul" id="dInd"></ul>
+      </div>
+
+      <div class="block">
+        <div class="bt"><span class="tag"></span>常见不良反应</div>
+        <ul class="ul" id="dSide"></ul>
+      </div>
+
+      <div class="block">
+        <div class="bt"><span class="tag"></span>用法用量</div>
+        <div class="bd" id="dDose"></div>
+      </div>
+
+      <div class="block">
+        <div class="warnbox">
+          <div class="wt">⚠ 重要警示</div>
+          <div class="wl" id="dWarn"></div>
+        </div>
+      </div>
+
+      <div class="block" id="noteBlock" style="display:none;">
+        <div class="bt"><span class="tag"></span>临床经验</div>
+        <div class="bd" id="dNote"></div>
+      </div>
+
+      <button class="btn ghost" style="margin-top:10px;" onclick="openInteract(document.getElementById('dName').textContent)">查看相互作用</button>
+      <button class="btn" style="margin-top:12px;" onclick="showScreen('study')">加入记忆卡片</button>
+      <div class="disclaimer">仅供学习，临床用药请遵循说明书与指南。</div>
+    </section>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tabbar">
+    <div class="pillbar">
+      <div class="tab on" data-tab="home" onclick="showScreen('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span class="tl">首页</span>
+      </div>
+      <div class="tab" data-tab="library" onclick="showScreen('library')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h5v16H6a2 2 0 00-2 2z"/><path d="M20 5a2 2 0 00-2-2h-5v16h5a2 2 0 012 2z"/></svg>
+        <span class="tl">药库</span>
+      </div>
+      <div class="tab" data-tab="study" onclick="showScreen('study')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M8 4v16"/><path d="M16 8l5-3v14l-5-3"/></svg>
+        <span class="tl">复习</span>
+      </div>
+      <div class="tab" data-tab="profile" onclick="showScreen('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9AA1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span class="tl">我的</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data/drugs-data.js"></script>
+<script>
+
+
+const CHIPS = ["全部","典型抗精神病药","非典型抗精神病药","抗抑郁药","心境稳定剂","抗焦虑药","催眠药","兴奋剂","抗帕金森药","抗痴呆药","β受体阻滞剂","相关药物"];
+let activeChip = "全部";
+let detailFrom = "library";
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===id));
+  if(id==='library'){ GAM.visitedLib=true; saveGam(); renderLibrary(); renderChips(); checkBadges(); }
+  if(id==='home'){ renderHomePills(); updateSRSHomeUI(); if(typeof checkDailyRemind==='function') checkDailyRemind(); }
+  if(id==='study'){ renderStudy(); updateSRSHomeUI(); }
+  if(id==='interact'){ ensureInteractOptions(); }
+  updateGamUI();
+  document.getElementById(id).scrollTop = 0;
+}
+
+function renderHomePills(){
+  const counts = {};
+  DRUGS.forEach(d=>counts[d.cls]=(counts[d.cls]||0)+1);
+  const map = {
+    "抗抑郁药":{e:"🟦",c:"var(--c-anti-soft)"},
+    "抗精神病药":{e:"🟪",c:"var(--c-psy-soft)"},
+    "心境稳定剂":{e:"🟧",c:"var(--c-mood-soft)"},
+    "抗焦虑药":{e:"🟩",c:"var(--c-anx-soft)"},
+    "催眠药":{e:"🟣",c:"var(--c-hyp-soft)"},
+    "兴奋剂":{e:"🟥",c:"var(--c-stim-soft)"},
+    "抗帕金森药":{e:"⬜",c:"var(--c-other-soft)"},
+    "抗痴呆药":{e:"⬜",c:"var(--c-other-soft)"},
+    "β受体阻滞剂":{e:"⬜",c:"var(--c-other-soft)"},
+    "相关药物":{e:"⬜",c:"var(--c-other-soft)"}
+  };
+  const wrap = document.getElementById('homePills');
+  wrap.innerHTML='';
+  Object.keys(map).forEach(k=>{
+    const d=map[k];
+    const el=document.createElement('div');
+    el.className='pill';
+    el.innerHTML=`<div class="ic" style="background:${d.c}">${d.e}</div><div class="nm">${k.replace('药','')}</div><div class="ct">${counts[k]||0} 种</div>`;
+    el.onclick=()=>{activeChip=k;showScreen('library');};
+    wrap.appendChild(el);
+  });
+}
+
+function homeSearchGo(){
+  const q=document.getElementById('homeSearch').value.trim();
+  if(!q) return;
+  document.getElementById('searchInput').value=q;
+  activeChip='全部';
+  showScreen('library');
+}
+function homeSearchFocus(){
+  document.getElementById('homeSearch').focus();
+}
+
+function renderChips(){
+  const wrap=document.getElementById('chips');
+  wrap.innerHTML='';
+  CHIPS.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='chip'+(c===activeChip?' on':'');
+    el.textContent=c;
+    el.onclick=()=>{activeChip=c;renderChips();renderLibrary();};
+    wrap.appendChild(el);
+  });
+}
+
+/* HTML 转义 + 搜索关键词高亮（字面命中高亮片段；拼音命中整名高亮） */
+function escHtml(s){
+  return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function markText(s,q,pyHit){
+  const t=escHtml(s);
+  if(!q) return t;
+  if(t.toLowerCase().includes(q)){
+    const safe=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return t.replace(new RegExp(safe,'ig'),m=>'<mark>'+m+'</mark>');
+  }
+  return pyHit ? '<mark>'+t+'</mark>' : t;
+}
+/* 搜索匹配：字面(中/英/类别/适应症) 或 拼音(全拼/首字母，含子类) */
+function matchDrug(d,q){
+  if(!q) return {hit:true, py:false};
+  const literal=(d.zh+d.en+d.cls+d.sub+d.ind.join('')).toLowerCase().includes(q);
+  if(literal) return {hit:true, py:false};
+  const pyHay=((d.py||'')+(d.pyi||'')+(d.spy||'')+(d.spyi||'')).toLowerCase();
+  if(pyHay.includes(q)) return {hit:true, py:true};
+  return {hit:false, py:false};
+}
+
+function renderLibrary(){
+  const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+  const list=document.getElementById('drugList');
+  list.innerHTML='';
+  const scored=[];
+  DRUGS.forEach(d=>{
+    if(activeChip!=='全部' && d.tag!==activeChip && d.cls!==activeChip) return;
+    const m=matchDrug(d,q);
+    if(m.hit) scored.push({d, py:m.py});
+  });
+  // 排序：中文名前缀命中 > 中文名包含 > 拼音首字母命中 > 其余
+  if(q){
+    scored.sort((a,b)=>{
+      const ra=(a.d.zh.toLowerCase().startsWith(q)?0:(a.d.zh.toLowerCase().includes(q)?1:((a.d.pyi||'').startsWith(q)?2:3)));
+      const rb=(b.d.zh.toLowerCase().startsWith(q)?0:(b.d.zh.toLowerCase().includes(q)?1:((b.d.pyi||'').startsWith(q)?2:3)));
+      return ra-rb;
+    });
+  }
+  if(scored.length===0){
+    list.innerHTML='<div style="text-align:center;color:var(--text-3);padding:40px 0;font-size:13px;">未找到匹配的药物<br><span style="font-size:11.5px;">可试拼音首字母，如 <b>sql</b> 或全拼 <b>shequlin</b></span></div>';
+    return;
+  }
+  // 搜索时按大类分组展示
+  const grouped = q && scored.length>1;
+  let lastCls=null;
+  scored.forEach(({d,py})=>{
+    if(grouped && d.cls!==lastCls){
+      lastCls=d.cls;
+      const g=document.createElement('div');
+      g.className='grp';
+      g.textContent=d.cls;
+      list.appendChild(g);
+    }
+    const el=document.createElement('div');
+    el.className='drug';
+    const sel = compareMode && compareSel.indexOf(d.zh)>=0;
+    if(sel) el.classList.add('cmp-on');
+    el.innerHTML=`
+      <div class="dot" style="background:${d.color}">${d.emoji}</div>
+      <div class="info">
+        <div class="zh">${markText(d.zh,q,py)}</div>
+        <div class="en">${markText(d.en,q,py)}</div>
+        <span class="cls" style="background:${d.soft};color:${d.color}">${markText(d.cls+' · '+d.sub,q,py)}</span>
+      </div>
+      <div class="cbox">${sel?'✓':''}</div>
+      <div class="chev">›</div>`;
+    el.onclick=()=>{ if(compareMode) toggleCompareItem(d.zh); else openDrug(d.zh); };
+    list.appendChild(el);
+  });
+  const hint=document.createElement('div');
+  hint.className='searchhint';
+  hint.textContent= q ? `共 ${scored.length} 个结果${grouped?' · 按类别分组':''}` : '';
+  if(q) list.appendChild(hint);
+}
+
+/* ===== 药物对比（2–3 味并排） ===== */
+let compareMode=false, compareSel=[];
+function toggleCompareMode(){
+  compareMode=!compareMode;
+  compareSel=[];
+  document.body.classList.toggle('cmp-mode', compareMode);
+  const bar=document.getElementById('cmpBar'); if(bar) bar.style.display=compareMode?'flex':'none';
+  const b=document.getElementById('cmpToggle');
+  if(b){ b.textContent=compareMode?'✕ 退出对比':'⇄ 药物对比'; b.classList.toggle('on', compareMode); }
+  updateCmpBar();
+  renderLibrary();
+}
+function toggleCompareItem(zh){
+  const i=compareSel.indexOf(zh);
+  if(i>=0) compareSel.splice(i,1);
+  else {
+    if(compareSel.length>=3){ showToast('最多同时对比 3 味药'); return; }
+    compareSel.push(zh);
+  }
+  updateCmpBar();
+  renderLibrary();
+}
+function updateCmpBar(){
+  const t=document.getElementById('cmpText');
+  if(t) t.textContent = compareSel.length ? `已选 ${compareSel.length} 味：` + compareSel.join('、') : '已选 0 味（2–3 味）';
+  const go=document.getElementById('cmpGo');
+  if(go) go.disabled = compareSel.length<2;
+}
+function openCompare(){
+  if(compareSel.length<2){ showToast('至少选择 2 味药'); return; }
+  renderCompare();
+  showScreen('compare');
+}
+const CMP_ROWS=[
+  ['类别',       d=>d.cls+(d.sub?' · '+d.sub:'')],
+  ['英文名',     d=>d.en],
+  ['半衰期',     d=>d.half],
+  ['妊娠分级',   d=>d.preg],
+  ['作用机制',   d=>d.mech],
+  ['适应症',     d=>(d.ind||[]).join('、')],
+  ['常见不良反应', d=>(d.side||[]).join('、')],
+  ['剂量',       d=>d.dose],
+  ['警示',       d=>d.warn]
+];
+function renderCompare(){
+  const list=compareSel.map(zh=>DRUGS.find(d=>d.zh===zh)).filter(Boolean);
+  const sub=document.getElementById('cmpSub');
+  if(sub) sub.textContent=list.map(d=>d.zh).join('  vs  ');
+  const box=document.getElementById('cmpTable');
+  if(!box) return;
+  const head='<tr><th></th>'+list.map(d=>'<th>'+escHtml(d.zh)+'<div style="font-weight:600;font-size:11px;color:var(--text-3);margin-top:2px;">'+escHtml(d.en||'')+'</div></th>').join('')+'</tr>';
+  const rows=CMP_ROWS.map(r=>'<tr><th>'+r[0]+'</th>'+list.map(d=>'<td>'+escHtml(r[1](d)||'—')+'</td>').join('')+'</tr>').join('');
+  box.innerHTML='<div class="cmpwrap"><table class="cmptab"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function openDrug(zh){
+  const d=DRUGS.find(x=>x.zh===zh);
+  if(!d) return;
+  detailFrom='library';
+  document.getElementById('dName').textContent=d.zh;
+  document.getElementById('dEn').textContent=d.en;
+  const badge=document.getElementById('dBadge');
+  badge.textContent=`${d.cls} · ${d.sub}`;
+  badge.style.background=d.soft; badge.style.color=d.color;
+  document.getElementById('fCat').textContent=d.sub;
+  document.getElementById('fHalf').textContent=d.half;
+  document.getElementById('fPreg').textContent=d.preg;
+  document.getElementById('dMech').textContent=d.mech;
+  document.getElementById('dInd').innerHTML=d.ind.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('dSide').innerHTML=d.side.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('dDose').textContent=d.dose;
+  document.getElementById('dWarn').textContent=d.warn;
+  const nb=document.getElementById('noteBlock');
+  if(d.note){ nb.style.display='block'; document.getElementById('dNote').textContent=d.note; } else { nb.style.display='none'; }
+  showScreen('detail');
+}
+
+function historyBack(){ showScreen(detailFrom); }
+
+/* Interaction */
+/* 药物分类映射（用于 class-based 相互作用查询） */
+const CLASS_MAP = {
+  "SSRI":       ["草酸艾司西酞普兰","氟西汀","舍曲林","帕罗西汀","西酞普兰"],
+  "SNRI":       ["度洛西汀","文拉法辛"],
+  "TCA":        ["阿米替林","丙米嗪"],
+  "苯二氮䓬":   ["阿普唑仑","艾司唑仑","地西泮","劳拉西泮"],
+  "Z类":        ["思诺思","佐匹克隆"],
+  "非典型AP":   ["阿立哌唑","氨磺必利","奥氮平","喹硫平","利培酮","氯氮平","帕利哌酮","齐拉西酮","布南色林","舒必利"],
+  "典型AP":     ["氯丙嗪","氟哌啶醇","氟哌噻吨"],
+  "抗帕金森":   ["苯海索"],
+  "β阻滞":      ["普萘洛尔"]
+};
+function getClassKeys(drug){
+  const out=[drug];
+  for(const [cls,drugs] of Object.entries(CLASS_MAP)){
+    if(drugs.includes(drug)) out.push(cls);
+  }
+  return out;
+}
+const SEV = {
+  "禁忌":{bg:"var(--warn-soft)",color:"var(--warn)"},
+  "严重":{bg:"#FCE9D9",color:"#B5611E"},
+  "中等":{bg:"#F8F0DC",color:"#8A6212"},
+  "轻微":{bg:"var(--surface-2)",color:"var(--text-2)"},
+  "无明显":{bg:"var(--accent-soft)",color:"var(--accent)"}
+};
+const PAIRS = {
+  /* ═══ SSRI + 其他 ═══ */
+  "阿普唑仑|舍曲林":["中等","SSRI 与苯二氮䓬类联用较常见，注意叠加镇静及 5-HT 相关风险，老年尤须防跌倒。"],
+  "地西泮|舍曲林":["中等","同上，联用关注镇静叠加与跌倒风险。"],
+  "舍曲林|碳酸锂":["中等","联用监测 5-羟色胺综合征与血锂浓度。"],
+  "文拉法辛|舍曲林":["严重","两药均作用于 5-HT，避免联用以免 5-羟色胺综合征。"],
+  "文拉法辛|氟西汀":["严重","同上，SSRI 与 SNRI 避免联用。"],
+  "文拉法辛|碳酸锂":["中等","监测 5-羟色胺综合征与神经毒性。"],
+  "卡马西平|舍曲林":["轻微","卡马西平可能轻度降低 SSRI 血药浓度。"],
+  "氟西汀|碳酸锂":["严重","SSRI 可升高血锂并增加 5-羟色胺综合征风险，联用须监测血锂与神经毒性。"],
+  "氟西汀|奥氮平":["轻微","常联用增效，监测代谢与体重。"],
+  "舍曲林|奥氮平":["轻微","常联用，监测代谢。"],
+  /* ═══ 帕罗西汀新增 ═══ */
+  "帕罗西汀|阿米替林":["严重","帕罗西汀强效抑制 CYP2D6，显著升高 TCA 血浓度至中毒风险，避免联用或大幅减量 TCA。"],
+  "帕罗西汀|丙米嗪":["严重","同上，CYP2D6 抑制致 TCA 血浓度升高，注意中毒风险（QT 延长、抗胆碱）。"],
+  "帕罗西汀|阿立哌唑":["中等","帕罗西汀通过 CYP2D6 抑制升高阿立哌唑血浓度，需减量约 50%。"],
+  "帕罗西汀|利培酮":["中等","CYP2D6 抑制导致利培酮浓度升高，监测 EPS 与催乳素。"],
+  "帕罗西汀|安非他酮":["中等","两药均经 CYP2D6 代谢，帕罗西汀可升高安非他酮浓度，增加癫痫风险。"],
+  "帕罗西汀|地西泮":["轻微","叠加镇静作用，初期防跌倒。"],
+  "帕罗西汀|华法林":["中等","SSRI 抑制血小板聚集 + CYP2D6 抑制，增加出血风险，监测 INR。"],
+  /* ═══ 西酞普兰新增 ═══ */
+  "西酞普兰|阿米替林":["中等","两药均有 QT 延长风险，叠加致心律失常概率升高，监测 ECG。"],
+  "西酞普兰|齐拉西酮":["严重","两药均有显著 QT 延长风险，禁忌联用。"],
+  "西酞普兰|碳酸锂":["中等","联用增加 5-羟色胺综合征及 QT 延长风险。"],
+  "西酞普兰|氟哌啶醇":["中等","QT 延长叠加，监测 ECG。"],
+  /* ═══ 安非他酮新增 ═══ */
+  "安非他酮|卡马西平":["中等","卡马西平诱导 CYP2B6，降低安非他酮血药浓度。"],
+  "安非他酮|氯氮平":["严重","两药均降低癫痫阈，叠加致痫风险显著，避免联用。"],
+  "安非他酮|MAOI":["禁忌","安非他酮与 MAOI 联用增加高血压危象与癫痫风险，需 14 天洗脱期。"],
+  "安非他酮|氟西汀":["中等","CYP2D6 相互作用，监测血药浓度。"],
+  "安非他酮|碳酸锂":["轻微","可联用，注意癫痫阈变化。"],
+  /* ═══ TCA 类新增 ═══ */
+  "阿米替林|MAOI":["禁忌","TCA 与 MAOI 联用可致 5-羟色胺综合征与高血压危象，需要 14 天洗脱期。"],
+  "丙米嗪|MAOI":["禁忌","同上，禁忌联用。"],
+  "阿米替林|氟西汀":["中等","氟西汀抑制 CYP2D6 升高 TCA 血药浓度，监测 TCA 毒性（QT、抗胆碱）。"],
+  "丙米嗪|卡马西平":["中等","卡马西平诱导 CYP3A4，降低丙米嗪血药浓度，需调整剂量。"],
+  "阿米替林|氯丙嗪":["中等","两药均有抗胆碱作用，叠加口干、便秘、视力模糊；QT 延长风险。"],
+  "阿米替林|普萘洛尔":["轻微","β 受体阻滞可加重 TCA 的心脏传导抑制。"],
+  "丙米嗪|舍曲林":["中等","SSRI 轻度升高 TCA 浓度，注意毒性反应。"],
+  /* ═══ 抗精神病药 ═══ */
+  "齐拉西酮|氟哌啶醇":["严重","两药均有 QT 延长风险，避免联用或密切监测 QTc。"],
+  "齐拉西酮|西酞普兰":["严重","同上，QT 延长叠加，禁忌。"],
+  "齐拉西酮|卡马西平":["中等","卡马西平诱导 CYP3A4，降低齐拉西酮血药浓度。"],
+  "齐拉西酮|利尿剂":["中等","利尿剂致低钾血症，加重 QT 延长风险。"],
+  "布南色林|卡马西平":["中等","CYP3A4 诱导降低布南色林血药浓度。"],
+  "布南色林|帕罗西汀":["轻微","CYP3A4 轻度抑制，注意浓度波动。"],
+  "舒必利|左旋多巴":["中等","舒必利阻断 D2 受体，对抗左旋多巴效果。"],
+  "舒必利|碳酸锂":["中等","联用增加神经毒性风险（震颤、共济失调）。"],
+  "舒必利|QT延长药":["中等","舒必利可延长 QT，与西酞普兰/齐拉西酮/氟哌啶醇联用叠加风险。"],
+  "氟哌噻吨|左旋多巴":["中等","D2 拮抗对抗左旋多巴效果。"],
+  "氟哌噻吨|卡马西平":["中等","酶诱导降低氟哌噻吨血药浓度。"],
+  "氟哌噻吨|氟西汀":["中等","CYP2D6 抑制可能升高氟哌噻吨浓度。"],
+  /* ═══ 心境稳定剂 ═══ */
+  "碳酸锂|丙戊酸钠":["中等","联用常见但需监测神经毒性、甲状腺功能与肾功能。"],
+  "碳酸锂|卡马西平":["中等","均影响认知/肾脏，联用监测毒性。"],
+  "丙戊酸钠|卡马西平":["中等","酶诱导相互降低血药浓度，且叠加肝毒性，监测肝功能与浓度。"],
+  "卡马西平|奥氮平":["中等","卡马西平诱导肝酶，降低奥氮平血药浓度。"],
+  "卡马西平|氯氮平":["禁忌","卡马西平显著降低氯氮平浓度并增加粒细胞缺乏风险，避免联用。"],
+  "卡马西平|阿立哌唑":["中等","降低阿立哌唑血药浓度，需调整剂量。"],
+  "碳酸锂|NSAIDs":["严重","NSAIDs（布洛芬/吲哚美辛/双氯芬酸等）减少锂排泄，血锂升高至中毒水平。"],
+  "碳酸锂|噻嗪利尿剂":["严重","噻嗪类利尿剂显著升高血锂，避免联用或极密切监测。"],
+  "碳酸锂|ACEI/ARB":["严重","ACEI/ARB 可升高血锂，联用监测血锂浓度。"],
+  "托吡酯|丙戊酸钠":["中等","联用增加高氨血症风险（即使肝功能正常），注意意识改变。"],
+  "托吡酯|卡马西平":["中等","酶诱导降低托吡酯血药浓度 50%，需调整剂量。"],
+  "托吡酯|碳酸锂":["轻微","可联用，注意肾结石风险叠加。"],
+  /* ═══ 镇静/呼吸 ═══ */
+  "地西泮|奥氮平":["中等","叠加镇静、呼吸抑制与跌倒风险。"],
+  "地西泮|喹硫平":["中等","同上，镇静与呼吸抑制风险叠加。"],
+  "阿普唑仑|奥氮平":["中等","同上。"],
+  "阿普唑仑|喹硫平":["中等","同上。"],
+  "米氮平|地西泮":["中等","叠加镇静，注意跌倒。"],
+  "氯氮平|苯二氮䓬":["严重","氯氮平与苯二氮䓬类联用增加呼吸抑制/循环虚脱罕见但致命风险。"],
+  /* ═══ 抗痴呆药 ═══ */
+  "多奈哌齐|抗胆碱药":["中等","抗胆碱药（苯海索、TCA）对抗胆碱酯酶抑制效果，降低疗效。"],
+  "加兰他敏|抗胆碱药":["中等","同上，机制拮抗。"],
+  "多奈哌齐|NSAIDs":["中等","增加消化道出血风险（胃酸分泌增多 + 血小板抑制）。"],
+  "加兰他敏|NSAIDs":["中等","同上。"],
+  "美金刚|金刚烷胺":["中等","NMDA 拮抗叠加，增加头晕/精神错乱风险。"],
+  /* ═══ 纳曲酮 ═══ */
+  "纳曲酮|阿片类":["严重","纳曲酮阻断阿片受体，可诱发急性阿片戒断（危重），必须在阿片完全清除后方可启动。"],
+  "纳曲酮|肝毒性药":["中等","纳曲酮具肝毒性，与肝毒性药联用监测肝功能。"],
+  /* ═══ 其他交叉 ═══ */
+  "阿立哌唑|奥氮平":["轻微","可联用，注意叠加代谢风险。"],
+  "卡马西平|激素避孕":["严重","卡马西平诱导 CYP3A4 降低激素浓度，导致避孕失败，推荐非激素屏障法。"],
+  "卡马西平|华法林":["严重","酶诱导显著降低华法林抗凝效果，需监测 INR 并上调剂量。"],
+  "丙戊酸钠|阿司匹林":["中等","阿司匹林置换蛋白结合丙戊酸，升高游离丙戊酸浓度，监测毒性。"],
+  "文拉法辛|MAOI":["禁忌","SNRI 与 MAOI 联用可致致命性 5-羟色胺综合征，需 14 天洗脱期。"]
+};
+/* ===== 相互作用自动推导引擎（数据驱动）
+ * 依据 drugs.json 中每味药的 rx 药理标签（CYP 底物/抑制/诱导、5-HT 能强度、
+ * 镇静强度、QT 风险、癫痫阈值、抗胆碱、阿片、MAOI 等）按规则自动生成组合结论，
+ * 无需逐对硬编码，覆盖 62×61/2 全部组合。 */
+function getRx(name){ const d=DRUGS.find(x=>x.zh===name); return (d && d.rx) ? d.rx : null; }
+const CYP_NAME={"1A2":"CYP1A2","2C19":"CYP2C19","2C9":"CYP2C9","2D6":"CYP2D6","3A4":"CYP3A4","2B6":"CYP2B6","2E1":"CYP2E1"};
+/* 窄治疗窗底物：被 CYP 抑制时后果严重 */
+const NARROW=["氯氮平","碳酸锂","美沙酮","阿米替林","丙米嗪","氟哌啶醇","齐拉西酮","多奈哌齐","加兰他敏"];
+
+function deriveInteractions(a,b){
+  const A=getRx(a), B=getRx(b);
+  if(!A||!B) return [];
+  const out=[];
+  const add=(lvl,txt)=>out.push([lvl,txt]);
+  const sum=k=>(A[k]||0)+(B[k]||0);
+  const has=(o,t)=>(o.other||[]).includes(t);
+  const inter=(x,y)=>x.filter(v=>y.indexOf(v)>=0);
+  const es=en=>en.map(e=>CYP_NAME[e]||e).join('、');
+  const maoiSum=sum('maoi');
+
+  /* 1. 阿片拮抗剂 + 阿片类 → 急性戒断（绝对禁忌） */
+  if((has(A,'opioid_antagonist')&&(B.opio||0)>0)||(has(B,'opioid_antagonist')&&(A.opio||0)>0))
+    add("禁忌","纳曲酮为阿片受体拮抗剂，与阿片类（美沙酮/丁丙诺啡）合用会阻断其镇痛作用并诱发急性戒断反应；开始纳曲酮治疗前须完成 7–14 天阿片洗脱。");
+
+  /* 2. MAOI 组合 */
+  if(maoiSum>0){
+    const otherSerot = (A.maoi>0 ? B.serot : A.serot)||0;
+    const otherCns   = (A.maoi>0 ? B.cns   : A.cns  )||0;
+    if(otherSerot>=2)
+      add("禁忌","单胺氧化酶抑制剂（MAOI）与 5-HT 能药物合用可致危及生命的 5-羟色胺综合征或高血压危象，属绝对禁忌；两药转换须 2 周洗脱期。");
+    else if(otherCns>=3)
+      add("严重","MAOI 与强中枢抑制剂合用加重镇静与呼吸抑制，须严密监护生命体征。");
+    else
+      add("严重","含 MAOI 方案须严格低酪胺饮食（避免奶酪、腌制品、红酒），并避免与拟交感神经药、右美沙芬、曲马多、哌替啶合用。");
+  }
+
+  /* 3. 5-HT 综合征（非 MAOI 情形） */
+  if(maoiSum===0){
+    const ss=sum('serot');
+    if(ss>=4)
+      add("严重","两药均具显著 5-HT 能作用（叠加评分 "+ss+"），存在 5-羟色胺综合征风险：肌张力增高、高热、自主神经不稳；尽量避免联用，必须联用时从小剂量起始并密切观察。");
+    else if(ss===3)
+      add("中等","5-HT 能作用叠加（评分 3），联用需警惕 5-羟色胺综合征早期表现（震颤、腹泻、烦躁、心率加快）。");
+  }
+
+  /* 4. 中枢抑制 / 呼吸抑制 */
+  const cn=sum('cns');
+  const op=Math.max(A.opio||0,B.opio||0);
+  if(op>0 && cn>=4)
+    add("严重","阿片类与其他中枢抑制剂联用可致深度镇静、呼吸抑制甚至死亡；须减量并监测呼吸频率与意识水平，避免与苯二氮䓬、酒精同用。");
+  else if(cn>=5)
+    add("严重","中枢抑制作用强叠加（评分 "+cn+"），显著镇静、共济失调与跌倒风险，老年人尤须防范；用药期间避免驾驶与高空作业。");
+  else if(cn>=4)
+    add("中等","中枢抑制叠加（评分 "+cn+"），注意嗜睡、注意力下降与跌倒风险，初期避免驾车。");
+
+  /* 5. QT 间期延长 */
+  const qt=sum('qt');
+  if(qt>=3)
+    add("严重","两药均可延长 QT 间期（叠加评分 "+qt+"），尖端扭转型室速风险升高；联用前后查心电图并纠正低钾、低镁。");
+  else if(qt===2)
+    add("中等","两药均有轻度 QT 延长倾向，联用建议监测心电图，尤其合并心脏病、电解质紊乱或联用其他致 QT 延长药物时。");
+
+  /* 6. CYP 抑制 → 底物血药浓度升高 */
+  const inhAB=inter(A.inh||[],B.sub||[]), inhBA=inter(B.inh||[],A.sub||[]);
+  if(inhAB.length){
+    const sev=NARROW.indexOf(b)>=0;
+    add(sev?"严重":"中等","【"+a+"】抑制 "+es(inhAB)+"，可使【"+b+"】血药浓度升高"+(sev?"（该药治疗窗窄，中毒风险显著）":"")+"，建议减量并监测不良反应"+(sev?"与血药浓度":"")+"。");
+  }
+  if(inhBA.length){
+    const sev=NARROW.indexOf(a)>=0;
+    add(sev?"严重":"中等","【"+b+"】抑制 "+es(inhBA)+"，可使【"+a+"】血药浓度升高"+(sev?"（该药治疗窗窄，中毒风险显著）":"")+"，建议减量并监测不良反应"+(sev?"与血药浓度":"")+"。");
+  }
+
+  /* 7. CYP 诱导 → 底物血药浓度降低 */
+  const indAB=inter(A.ind||[],B.sub||[]), indBA=inter(B.ind||[],A.sub||[]);
+  if(indAB.length)
+    add("中等","【"+a+"】诱导 "+es(indAB)+"，可加速【"+b+"】代谢致血药浓度下降、疗效降低；必要时调整剂量或换用替代药。");
+  if(indBA.length)
+    add("中等","【"+b+"】诱导 "+es(indBA)+"，可加速【"+a+"】代谢致血药浓度下降、疗效降低；必要时调整剂量或换用替代药。");
+
+  /* 8. 癫痫阈值 */
+  if(sum('seiz')>=3)
+    add("中等","两药均可降低癫痫发作阈值，联用增加惊厥风险；有癫痫病史或脑损伤者慎用，避免与酒精同用。");
+
+  /* 9. 抗胆碱叠加 */
+  if(sum('ach')>=3)
+    add("中等","抗胆碱作用叠加，易出现口干、便秘、尿潴留、视物模糊；老年患者警惕谵妄、肠梗阻与青光眼加重。");
+
+  /* 10. 特殊：锂盐窄治疗窗 */
+  if(has(A,'lithium')||has(B,'lithium')){
+    const o=has(A,'lithium')?b:a;
+    add("中等","碳酸锂治疗窗窄（目标 0.6–1.2 mmol/L），与【"+o+"】联用须监测血锂浓度、肾功能与电解质；脱水、NSAID、利尿剂、ACEI/ARB 均可升高血锂至中毒。");
+  }
+
+  /* 11. 特殊：氯氮平血液学监测 */
+  if(has(A,'agranulocytosis')||has(B,'agranulocytosis'))
+    add("中等","含氯氮平方案须定期监测白细胞与中性粒细胞计数（前 18 周每周、之后每月），警惕粒细胞缺乏；同时监测心肌炎、癫痫与代谢指标。");
+
+  return out;
+}
+
+/* 严重度排序，用于合并人工条目与自动推导结果时取最高危 */
+const SEV_ORDER=["无明显","轻微","中等","严重","禁忌"];
+function sevRank(l){ const i=SEV_ORDER.indexOf(l); return i<0?0:i; }
+
+function getInteraction(a,b){
+  if(a===b) return ["轻微","选择了同一种药物，无需评估相互作用；但注意单药过量与停药反应。"];
+  const k=keyOf(a,b);
+  const manual=PAIRS[k];
+  const derived=deriveInteractions(a,b);
+
+  if(!derived.length){
+    if(manual) return manual;
+    // 无推导结果 → 回退 class-based 匹配
+    const ca=getClassKeys(a), cb=getClassKeys(b);
+    for(const caa of ca) for(const cbb of cb){
+      const ck=keyOf(caa,cbb);
+      if(PAIRS[ck] && ck!==k) return PAIRS[ck];
+    }
+    return ["无明显","按药理标签自动推导未发现显著相互作用；但联用仍须以说明书与指南为准，注意个体差异与酶诱导/抑制。"];
+  }
+
+  // 合并人工条目 + 自动推导：取最高严重度，文本全部呈现
+  let best=derived[0];
+  derived.forEach(x=>{ if(sevRank(x[0])>sevRank(best[0])) best=x; });
+  if(manual && sevRank(manual[0])>sevRank(best[0])) best=manual;
+  const texts=[];
+  if(manual) texts.push(manual[1]);
+  derived.forEach(x=>{ if(texts.indexOf(x[1])<0) texts.push(x[1]); });
+  return [best[0], texts.join('\n\n')];
+}
+function keyOf(a,b){return [a,b].sort().join('|');}
+function ensureInteractOptions(){
+  const ia=document.getElementById('ia'), ib=document.getElementById('ib');
+  if(ia.options.length) return;
+  DRUGS.forEach(d=>{
+    ia.add(new Option(d.zh,d.zh));
+    ib.add(new Option(d.zh,d.zh));
+  });
+  ia.value="舍曲林"; ib.value="碳酸锂";
+}
+function queryInteraction(){
+  ensureInteractOptions();
+  const a=document.getElementById('ia').value, b=document.getElementById('ib').value;
+  const [lvl,txt]=getInteraction(a,b);
+  const s=SEV[lvl];
+  const box=document.getElementById('interactResult');
+  box.innerHTML=`<div class="continue" style="margin-top:16px;">
+      <div class="ihead">
+        <span class="ibadge" style="background:${s.bg};color:${s.color}">${lvl}</span>
+        <span class="inames">${a} × ${b}</span>
+      </div>
+      <div class="ibody">${txt}</div>
+    </div>`;
+}
+function openInteract(zh){
+  ensureInteractOptions();
+  document.getElementById('ia').value = DRUGS.some(d=>d.zh===zh)?zh:"舍曲林";
+  document.getElementById('interactResult').innerHTML='';
+  showScreen('interact');
+}
+
+/* Study */
+let studyMode='cards';
+let cardIdx=0;
+let cardOrder; // shuffled index order
+function renderStudy(){
+  if(studyMode==='cards'){
+    // SRS 间隔重复：到期卡片优先，然后新卡，再复习少量已学卡片
+    cardOrder=(getSettings().srs?getSRSQueue():shuffle(DRUGS.map(function(_,i){return i;})));
+    cardIdx=0;
+  }
+  if(studyMode==='cards') renderCard();
+  else { if(quizQueue.length) renderQuiz(); else startQuiz(); }
+}
+function renderCard(){
+  document.getElementById('cardWrap').style.display='';
+  document.getElementById('quizWrap').style.display='none';
+  const sp=document.getElementById('studyProgress'); if(sp) sp.style.display='';
+  document.getElementById('studyModeLabel').textContent='记忆卡片';
+  const d=DRUGS[cardOrder[cardIdx]];
+  const fc=document.getElementById('flashcard');
+  fc.classList.remove('flip');
+  document.getElementById('fcZh').textContent=d.zh;
+  document.getElementById('fcEn').textContent=d.en;
+  document.getElementById('fcCls').textContent=`${d.cls} · ${d.sub}`;
+  document.getElementById('fcName').textContent=`${d.zh} ${d.en}`;
+  document.getElementById('fcMech').textContent=d.mech;
+  document.getElementById('fcInd').innerHTML=d.ind.map(x=>`<span class="chip">${x}</span>`).join('');
+  document.getElementById('fcSide').innerHTML=d.side.map(x=>`<span class="chip">${x}</span>`).join('');
+  document.getElementById('fcWarn').textContent=d.warn;
+  document.getElementById('fcDose').textContent=d.dose;
+  document.getElementById('fcCls2').textContent=`${d.cls} · ${d.sub}`;
+  // 进度以实际队列长度为准（SRS 队列含复习卡，长度可能不等于 DRUGS.length）
+  document.getElementById('studyProgress').textContent=`${cardIdx+1} / ${cardOrder.length}`;
+  // SRS 状态提示
+  const dIdx=cardOrder[cardIdx];
+  const sD=DRUGS[dIdx];
+  const sS=SRS[sD.zh];
+  const sHint=document.getElementById('srsStudyHint');
+  if(sHint && sS){
+    if(sS.reps===0) sHint.textContent='🆕 新卡片 · 首次学习';
+    else {
+      const next=new Date(sS.nextReview);
+      const d=Math.round((sS.nextReview-todayMS())/86400000);
+      sHint.textContent='📊 已学 '+sS.reps+' 次 · 下次 '+(d<=0?'今天':d+' 天后')+' ('+(next.getMonth()+1)+'/'+next.getDate()+')';
+    }
+  }
+  fitCardHeight();
+}
+function fitCardHeight(){
+  // Card height is now driven by the study screen's flex layout;
+  // just clear any stale inline heights so CSS (flex:1) takes over.
+  const fc=document.getElementById('flashcard'); if(!fc) return;
+  const inner=fc.querySelector('.card-inner');
+  const front=fc.querySelector('.face.front');
+  const back=fc.querySelector('.face.back');
+  if(inner) inner.style.height='';
+  if(front) front.style.height='';
+  if(back) back.style.height='';
+}
+function flipCard(){ document.getElementById('flashcard').classList.toggle('flip'); }
+function nextCard(remembered){
+  const jb=document.querySelectorAll('.judge button');
+  if(jb[0] && jb[0].dataset.locked) return;
+  jb.forEach(x=>x.dataset.locked='1');
+  const d=DRUGS[cardOrder[cardIdx]];
+  GAM.seen[d.zh]=true;
+  touchStreak();
+  recordSRS(d.zh,remembered);
+  if(remembered){ GAM.remembered=(GAM.remembered||0)+1; addPoints(10); showToast('记住了 · +10 🪙'); }
+  else { addPoints(3); showToast('再看看 · +3 🪙'); }
+  saveGam(); checkBadges(); updateGamUI();
+  cardIdx++;
+  // 队列耗尽时按最新 SRS 状态重新排队，避免 cardOrder[cardIdx] 越界导致 d.zh 抛错卡死
+  if(cardIdx>=cardOrder.length){
+    cardOrder=(getSettings().srs?getSRSQueue():shuffle(DRUGS.map(function(_,i){return i;}))); cardIdx=0;
+    showToast('🎉 本轮完成 · 已按掌握情况重新排队');
+  }
+  renderCard();
+  jb.forEach(x=>delete x.dataset.locked);
+}
+function setStudyMode(m){
+  studyMode=m;
+  document.querySelectorAll('#studySeg button').forEach(b=>b.classList.toggle('on', b.textContent===(m==='cards'?'闪卡':'自测')));
+  if(m==='quiz'){ startQuiz(); } else { renderStudy(); }
+}
+/* 自测小考：稳定题库 + 上一题/下一题 + 结果页 */
+let quizQueue=[], quizPos=0, quizResult=[];
+const QUIZ_SIZE=25;
+const CURATED=[
+  /* ——— 基础 / 跨类别 ——— */
+  {q:"下列哪种药物属于苯二氮䓬类抗焦虑药？",opts:["舍曲林","地西泮","奥氮平","碳酸锂"],ans:1},
+  {q:"舍曲林（Sertraline）的主要作用机制是？",opts:["阻断 D2 受体","抑制 5-HT 再摄取","增强 GABA 能","阻断钠通道"],ans:1},
+  {q:"需要定期监测血锂浓度的药物是？",opts:["丙戊酸钠","氟西汀","碳酸锂","哌甲酯"],ans:2},
+  {q:"下列哪种属于第一代（典型）抗精神病药？",opts:["氯丙嗪","利培酮","地西泮","舍曲林"],ans:0},
+  {q:"哌甲酯（Methylphenidate）主要用于？",opts:["抑郁症","ADHD","双相躁狂","强迫症"],ans:1},
+  {q:"氯氮平（Clozapine）最需警惕的严重不良反应是？",opts:["体重增加","粒细胞缺乏","流涎","镇静"],ans:1},
+  {q:"阿立哌唑的作用特点更接近？",opts:["D2 完全阻断","D2 部分激动","纯抗组胺","MAOI"],ans:1},
+
+  /* ——— 抗抑郁药 ——— */
+  {q:"具有双重 5-HT 和 NE 再摄取抑制作用的药物是？",opts:["氟西汀","文拉法辛","曲唑酮","米氮平"],ans:1},
+  {q:"度洛西汀除抗抑郁外，还获批用于哪种疼痛？",opts:["偏头痛","糖尿病周围神经痛","骨关节炎","纤维肌痛"],ans:1},
+  {q:"米氮平（Mirtazapine）的特点包括？",opts:["激活为主","镇静+食欲增加","纯 5-HT 再摄取抑制","D2 阻断"],ans:1},
+  {q:"阿戈美拉汀（Agomelatine）的独特机制是？",opts:["褪黑素受体激动","5-HT 再摄取抑制","NE 再摄取抑制","MAO 抑制"],ans:0},
+  {q:"曲唑酮（Trazodone）在低剂量（25-50 mg）时常用作？",opts:["抗抑郁","催眠","抗焦虑","抗强迫"],ans:1},
+  {q:"伏硫西汀（Vortioxetine）的作用特点包括？",opts:["纯 SSRI","5-HT 调质 + 多受体调节","D2 部分激动","GABA 增强"],ans:1},
+  {q:"SSRI 类药物最常见的初期不良反应是？",opts:["粒细胞缺乏","恶心/胃肠不适","体重急剧下降","锥体外系反应"],ans:1},
+
+  /* ——— 抗精神病药 ——— */
+  {q:"哪种非典型抗精神病药引起体重增加和代谢综合征风险最高？",opts:["利培酮","奥氮平","阿立哌唑","氨磺必利"],ans:1},
+  {q:"利培酮需要重点监测的不良反应是？",opts:["肝功能","泌乳素升高","粒细胞缺乏","甲状腺功能"],ans:1},
+  {q:"氟哌啶醇属于哪一类抗精神病药？",opts:["非典型","典型(第一代)","非典型(部分激动)","苯甲酰胺类"],ans:1},
+  {q:"FGA 的典型不良反应是？",opts:["体重增加","锥体外系反应(EPS)","镇静","高泌乳素"],ans:1},
+  {q:"喹硫平（Quetiapine）低剂量（25-100 mg）常用于？",opts:["抗精神病","助眠/焦虑","躁狂","强迫症"],ans:1},
+  {q:"氨磺必利（Amisulpride）低剂量时主要作用机制是？",opts:["D2 阻断","5-HT2A 阻断","突触前 D2/D3 阻断→前额叶多巴胺增加","H1 阻断"],ans:2},
+
+  /* ——— 心境稳定剂 ——— */
+  {q:"丙戊酸钠常见但需监控的副作用是？",opts:["肾毒性","肝功能异常+体重增加","QT 延长","甲状腺功能减退"],ans:1},
+  {q:"拉莫三嗪最需要关注的严重不良反应是？",opts:["肝功能衰竭","Stevens-Johnson 综合征","粒细胞缺乏","胰腺炎"],ans:1},
+  {q:"卡马西平因其酶诱导特性会影响？",opts:["其他药物代谢(降低血药浓度)","自身吸收","肾脏排泄","蛋白结合"],ans:0},
+  {q:"碳酸锂的中毒浓度参考值是？",opts:[">0.6 mmol/L",">1.2 mmol/L",">2.0 mmol/L",">0.3 mmol/L"],ans:1},
+
+  /* ——— 抗焦虑 / 催眠 ——— */
+  {q:"哪种 Z 类药物主要用于入睡困难？",opts:["艾司唑仑","思诺思(酒石酸唑吡坦)","地西泮","劳拉西泮"],ans:1},
+  {q:"莱博雷生（Lemborexant）的作用机制是？",opts:["GABA 增强","褪黑素受体激动","食欲素受体拮抗","5-HT 再摄取抑制"],ans:2},
+  {q:"长期使用苯二氮䓬类药物应警惕？",opts:["肝功能损害","依赖与戒断反应","肾毒性","粒细胞缺乏"],ans:1},
+
+  /* ——— 新增类别 ——— */
+  {q:"苯海索用于处理抗精神病药的哪种副作用？",opts:["体重增加","锥体外系反应(EPS)","便秘","流涎"],ans:1},
+  {q:"普萘洛尔在精神科常用于？",opts:["惊恐发作","静坐不能/表演性焦虑","抑郁","狂躁"],ans:1},
+  {q:"多奈哌齐和卡巴拉汀共同的作用机制是？",opts:["NMDA 拮抗","胆碱酯酶抑制","MAO-B 抑制","多巴胺激动"],ans:1},
+  {q:"美金刚（Memantine）在阿尔茨海默病中的定位是？",opts:["轻中度一线","中重度","预防","全部阶段"],ans:1}
+];
+
+/* ===== 场景病例题（临床推理） =====
+ * case: 虚拟病例  q: 提问  opts: 4 选项  ans: 正确索引  why: 解析
+ */
+const SCENARIOS=[
+  {case:"男，28 岁，病程 2 年。与人交往时紧张、心悸、脸红，回避当众发言；近半年入睡困难。无躁狂史，躯体检查正常。",
+  q:"首选的长期药物治疗方案是？",
+  opts:["锂盐单用","苯二氮䓬类长期单用","第一代抗精神病药","SSRIs（舍曲林 / 帕罗西汀）长期规范治疗"],
+  ans:3,
+  why:"社交焦虑障碍一线为 SSRI/SNRI；苯二氮䓬虽有速效抗焦虑作用，但有依赖与耐受，仅作短期桥接或按需，不宜长期单用。"},
+  {case:"女，32 岁，诊断重性抑郁发作。除情绪低落、迟滞外，存在与心境协调的幻听与自罪妄想。",
+  q:"最合适的药物策略是？",
+  opts:["SSRI 单药并加大剂量","抗抑郁药 + 抗精神病药联合","单用苯二氮䓬","单用锂盐"],
+  ans:1,
+  why:"精神病性抑郁需抗抑郁药联合抗精神病药（也可用奥氟合剂）；单用抗抑郁药对精神病性症状疗效不足，预后较差。"},
+  {case:"男，24 岁，双相 I 型。近 1 周睡眠需求减少、语速加快、挥霍钱财，坚信自己有特殊使命。",
+  q:"急性期首选治疗是？",
+  opts:["心境稳定剂（锂盐 / 丙戊酸）联合非典型抗精神病药","SSRI 单药","单用苯二氮䓬","MAOI 单药"],
+  ans:0,
+  why:"双相躁狂急性期以心境稳定剂 + 非典型抗精神病药为主；单用抗抑郁药可能诱发转躁或混合状态。"},
+  {case:"女，78 岁，阿尔茨海默病中重度。近两周出现激越、夜间徘徊与视幻觉，无急性躯体疾病。",
+  q:"处理原则是？",
+  opts:["大剂量氟哌啶醇长期维持","长期苯二氮䓬","小剂量非典型抗精神病药并权衡风险、短期使用","三环类抗抑郁药"],
+  ans:2,
+  why:"痴呆相关精神行为症状首选非药物干预；确需用药时用最低剂量、短疗程，并充分告知脑血管事件与死亡风险增加（黑框警告）。"},
+  {case:"男，45 岁，重性抑郁。已先后足量足疗程使用两种 SSRI，疗效不佳，目前有消极观念。",
+  q:"下一步最应考虑的是？",
+  opts:["继续换用第三种 SSRI","停用全部药物观察","单用苯二氮䓬","艾司氯胺酮（鼻喷）/ 氯胺酮，或增效策略"],
+  ans:3,
+  why:"难治性抑郁（≥2 种抗抑郁药失败）可考虑 NMDA 调制（艾司氯胺酮 / 氯胺酮）、锂盐或阿立哌唑增效，并加强自杀风险管理。"},
+  {case:"男，52 岁，酒精使用障碍。已完成脱毒 1 周，目前清醒，希望降低复饮风险。",
+  q:"可选择的防复饮药物是？",
+  opts:["苯二氮䓬长期维持","纳曲酮或阿坎酸（必要时联用双硫仑）","SSRI 单药","锂盐单药"],
+  ans:1,
+  why:"纳曲酮降低饮酒的奖赏与渴求，阿坎酸帮助维持戒断，双硫仑通过厌恶反应辅助；均需在脱毒后、配合心理社会干预使用。"},
+  {case:"男，30 岁，阿片类使用障碍，每日使用，末次使用 12 小时前，目前处于戒断早期。",
+  q:"此时最恰当的药物方案是？",
+  opts:["美沙酮或丁丙诺啡维持治疗","立即起始纳曲酮","单用苯二氮䓬","SSRI 单药"],
+  ans:0,
+  why:"美沙酮 / 丁丙诺啡是阿片维持治疗的一线；纳曲酮须在完全脱毒后（通常 7–10 天）起始，否则会诱发急性戒断。"},
+  {case:"女，35 岁，反复出现突发心悸、窒息感与濒死感，每次约 20 分钟，检查排除心源性原因。",
+  q:"一线药物治疗是？",
+  opts:["第一代抗精神病药","长期苯二氮䓬单用","SSRI 一线，必要时短期苯二氮䓬桥接","锂盐"],
+  ans:2,
+  why:"惊恐障碍一线为 SSRI/SNRI；苯二氮䓬起效快但影响暴露治疗的长期效果，仅短期桥接，之后逐步减停。"},
+  {case:"男，60 岁，主诉单纯入睡困难 3 个月，无其他精神症状，白天功能尚可。",
+  q:"较合适的选择是？",
+  opts:["长效苯二氮䓬（地西泮）","抗精神病药","大剂量三环类抗抑郁药","短效 Z 药（唑吡坦）或食欲素受体拮抗剂（莱博雷生）"],
+  ans:3,
+  why:"入睡困难宜选短效助眠药并短期使用；长效苯二氮䓬易致次日残留、跌倒与依赖，老年人尤应避免。"},
+  {case:"男，26 岁，反复洗涤与检查，每日耗时 3 小时以上，明知不合理但无法控制。",
+  q:"药物治疗要点是？",
+  opts:["抗精神病药单用","低剂量苯二氮䓬","锂盐单用","SSRI 高剂量、足疗程（氟伏沙明 / 舍曲林等）"],
+  ans:3,
+  why:"强迫症需 SSRI 较高剂量且疗程足够（通常 8–12 周才评估疗效），并可联合暴露与反应预防（ERP）。"},
+  {case:"男，22 岁，首次发病，评论性幻听与关系妄想 3 个月，既往未用药。",
+  q:"初始治疗原则是？",
+  opts:["非典型抗精神病药单药、最低有效剂量","第一代抗精神病药大剂量","抗抑郁药单药","首选电休克治疗"],
+  ans:0,
+  why:"首发精神病首选非典型抗精神病药单药、低起始量缓慢滴定，以减少 EPS 与代谢负担，提高依从性。"},
+  {case:"男，40 岁，精神分裂症。先后两种非典型抗精神病药足量足疗程治疗，症状仍显著，且曾有自杀企图。",
+  q:"下一步应考虑？",
+  opts:["换用氯氮平并规律监测血常规","继续加大现用药物剂量","换用 SSRI","停用抗精神病药"],
+  ans:0,
+  why:"氯氮平是难治性精神分裂症的金标准，且降低自杀风险；须监测粒细胞（前 18 周每周，其后定期）并警惕心肌炎、癫痫与便秘。"},
+  {case:"女，29 岁，孕 16 周，中重度抑郁，非药物干预效果不佳，需考虑用药。",
+  q:"相对更合适的选择与禁忌是？",
+  opts:["丙戊酸钠","舍曲林（在充分权衡利弊后较常用）","沙利度胺","卡马西平"],
+  ans:1,
+  why:"妊娠期用药须权衡母体疾病风险与胎儿暴露：丙戊酸、卡马西平有明确致畸风险应避免；SSRI（如舍曲林）数据相对较多，需与产科、精神科共同决策。"},
+  {case:"男，70 岁，抑郁发作。合并体位性低血压、良性前列腺增生与慢性便秘。",
+  q:"应避免的药物是？",
+  opts:["舍曲林","西酞普兰","阿米替林（三环类）","安非他酮"],
+  ans:2,
+  why:"三环类抗抑郁药抗胆碱作用强（加重排尿困难、便秘）、易致体位性低血压与心脏传导影响，老年人属高风险，应尽量避免。"},
+  {case:"男，50 岁，长期服用苯乙肼类 MAOI。因抑郁加重，门诊欲加用氟西汀。",
+  q:"正确的处理是？",
+  opts:["可直接联用","属禁忌：需足够洗脱期（约 2 周，氟西汀需更长）后再换药","两药各减半即可","换用另一种 MAOI 联用"],
+  ans:1,
+  why:"MAOI 与 5-HT 能药物联用可致 5-HT 综合征（高热、肌强直、意识改变），属禁忌；氟西汀半衰期长，洗脱期需 5 周以上。"},
+  {case:"男，48 岁，服碳酸锂（血锂 0.8 mmol/L）病情稳定 2 年。因关节痛自行长期服用布洛芬。",
+  q:"最需要提醒的是？",
+  opts:["无相互作用，可放心使用","会使血锂浓度下降需加量","NSAID 降低锂的肾清除，可使血锂升高甚至中毒，需监测","需改用利尿剂"],
+  ans:2,
+  why:"NSAID、ACEI/ARB 与噻嗪类利尿剂均可升高血锂浓度；锂治疗窗窄（0.6–1.2 mmol/L），联用时应监测血锂并观察震颤、恶心、共济失调等中毒征象。"}
+];
+function sampleExcept(pool, exclude, n){
+  const cand=[...new Set(pool.filter(x=>x!==exclude))];
+  shuffle(cand);
+  return cand.slice(0,n);
+}
+function makeQ(qText, correct, pool){
+  const opts=shuffle([correct, ...sampleExcept(pool, correct, 3)]);
+  return {q:qText, opts, ans:opts.indexOf(correct)};
+}
+function buildQuizBank(){
+  const bank=[];
+  const classLabels=[...new Set(DRUGS.map(d=>d.cls+(d.sub?'·'+d.sub:'')))];
+  const names=DRUGS.map(d=>d.zh);
+  const inds=DRUGS.flatMap(d=>d.ind||[]);
+  const sides=DRUGS.flatMap(d=>d.side||[]);
+  DRUGS.forEach(d=>{
+    const cls=d.cls+(d.sub?'·'+d.sub:'');
+    bank.push(makeQ(`「${d.zh}」属于哪一类精神药物？`, cls, classLabels));
+    if(d.ind && d.ind.length){ bank.push(makeQ(`「${d.zh}」常用于治疗下列哪种情况？`, d.ind[0], inds)); }
+    if(d.side && d.side.length){ bank.push(makeQ(`「${d.zh}」的常见不良反应包括？`, d.side[0], sides)); }
+    bank.push(makeQ(`下列哪种药物属于「${cls}」？`, d.zh, names));
+  });
+  CURATED.forEach(q=>bank.push(q));
+  SCENARIOS.forEach(s=>bank.push({q:s.q, opts:s.opts, ans:s.ans, scen:true, case:s.case, why:s.why}));
+  return bank;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t; } return a; }
+let quizFilter='all';
+function setQuizFilter(f){
+  quizFilter=f;
+  document.querySelectorAll('.qf').forEach(b=>b.classList.toggle('on', b.dataset.f===f));
+  startQuiz();
+}
+function startQuiz(){
+  let bank=buildQuizBank();
+  if(quizFilter==='scen') bank=bank.filter(q=>q.scen);
+  shuffle(bank);
+  quizQueue=bank.slice(0, Math.min(QUIZ_SIZE, bank.length));
+  quizPos=0; quizResult=new Array(quizQueue.length).fill(null);
+  const r=document.getElementById('quizResult'); if(r) r.style.display='none';
+  const opts=document.getElementById('quizOpts'); if(opts) opts.style.opacity='1';
+  renderQuiz();
+}
+function renderQuiz(){
+  document.getElementById('cardWrap').style.display='none';
+  document.getElementById('quizWrap').style.display='';
+  const sp=document.getElementById('studyProgress'); if(sp) sp.style.display='none';
+  document.getElementById('studyModeLabel').textContent='自测小考';
+  const optsBox=document.getElementById('quizOpts'); if(optsBox) optsBox.style.opacity='1';
+  const item=quizQueue[quizPos];
+  document.getElementById('quizQ').textContent=item.q;
+  const caseBox=document.getElementById('quizCase');
+  const whyBox=document.getElementById('quizWhy');
+  if(caseBox){
+    if(item.case){ caseBox.style.display='block'; caseBox.innerHTML='<span class="cl">临床场景</span>'+escHtml(item.case); }
+    else caseBox.style.display='none';
+  }
+  if(whyBox){ whyBox.style.display='none'; whyBox.innerHTML=''; }
+  const wrap=document.getElementById('quizOpts');
+  wrap.innerHTML='';
+  const rec=quizResult[quizPos];
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt';
+    b.textContent=o;
+    if(rec){
+      b.dataset.done='1';
+      if(i===item.ans){ b.style.borderColor='var(--accent)'; b.style.background='var(--accent-soft)'; }
+      else if(i===rec.picked){ b.style.borderColor='var(--warn)'; b.style.background='var(--warn-soft)'; }
+    }
+    b.onclick=()=>{
+      if(b.dataset.done) return;
+      Array.from(wrap.children).forEach(c=>c.dataset.done='1');
+      const correct=i===item.ans;
+      GAM.quizTotal=(GAM.quizTotal||0)+1;
+      if(correct){
+        GAM.quizCorrect=(GAM.quizCorrect||0)+1;
+        GAM.quizStreak=(GAM.quizStreak||0)+1;
+        GAM.quizMax=Math.max(GAM.quizMax||0,GAM.quizStreak);
+        b.style.borderColor='var(--accent)'; b.style.background='var(--accent-soft)';
+        addPoints(15); showToast('答对了 · +15 🪙');
+      } else {
+        GAM.quizStreak=0;
+        b.style.borderColor='var(--warn)'; b.style.background='var(--warn-soft)';
+        const cb=wrap.children[item.ans];
+        if(cb){ cb.style.borderColor='var(--accent)'; cb.style.background='var(--accent-soft)'; }
+        addPoints(5); showToast('再想想 · +5 🪙');
+      }
+      quizResult[quizPos]={picked:i,correct:correct,earned:correct?15:5};
+      saveGam(); checkBadges(); updateGamUI();
+      if(whyBox && item.why){ whyBox.style.display='block'; whyBox.innerHTML='<b>解析 · </b>'+escHtml(item.why); }
+    };
+    wrap.appendChild(b);
+  });
+  // 回看已答题目时保留解析
+  if(rec && whyBox && item.why){ whyBox.style.display='block'; whyBox.innerHTML='<b>解析 · </b>'+escHtml(item.why); }
+  const prev=document.getElementById('quizPrev');
+  const next=document.getElementById('quizNext');
+  const last=quizPos===quizQueue.length-1;
+  prev.classList.toggle('disabled', quizPos===0);
+  prev.disabled=quizPos===0;
+  next.textContent= last ? '查看结果 ›' : '下一题 ›';
+  next.classList.toggle('finish', last);
+  document.getElementById('quizProg').textContent=`第 ${quizPos+1} / ${quizQueue.length} 题`;
+  const res=document.getElementById('quizResult'); if(res) res.style.display='none';
+}
+function quizPrev(){ if(quizPos>0){ quizPos--; renderQuiz(); } }
+function quizNext(){
+  if(quizPos<quizQueue.length-1){ quizPos++; renderQuiz(); }
+  else { showQuizResult(); }
+}
+function showQuizResult(){
+  const total=quizQueue.length;
+  const answered=quizResult.filter(Boolean).length;
+  const correct=quizResult.filter(r=>r&&r.correct).length;
+  const earned=quizResult.reduce((s,r)=>s+(r?r.earned:0),0);
+  const acc= answered ? Math.round(correct/answered*100) : 0;
+  const opts=document.getElementById('quizOpts'); if(opts) opts.style.opacity='0.35';
+  const r=document.getElementById('quizResult'); if(r) r.style.display='block';
+  document.getElementById('qrEmoji').textContent= answered<total ? '📝' : (acc>=80?'🏆':acc>=60?'🎉':'💪');
+  document.getElementById('qrTitle').textContent= answered<total ? `已答 ${answered} / ${total} 题` : '自测完成';
+  document.getElementById('qrScore').textContent=`${correct} / ${total} 正确`;
+  document.getElementById('qrSub').textContent=`正确率 ${acc}% · 本次 +${earned} 🪙`;
+  if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ===== Gamification (参考「不背单词」) ===== */
+const LS_KEY='neuropharm_gam_v1';
+const LEVELS=[0,80,200,380,600,880,1200,1600,2100,2700,3400,4200,5100,6100,7200,8500,10000,12000,15000,20000];
+const LEVEL_NAMES=['萌新','学徒','药童','药师','药剂师','临床药师','药理专家','资深专家','主任医师','药枢大师',
+  '药王','药圣','太上药王','丹青妙手','百草通灵','万药归宗','药理宗师','药道天师','药帝','药神'];
+const BADGES=[
+  {id:'first',  icon:'🌱', name:'初出茅庐', desc:'完成第一次学习'},
+  {id:'rem10',  icon:'📖', name:'小有心得', desc:'累计记住 10 次'},
+  {id:'rem50',  icon:'🧠', name:'药理学徒', desc:'累计记住 50 次'},
+  {id:'rem100', icon:'🏆', name:'药理学徒毕业', desc:'累计记住 100 次'},
+  {id:'rem500', icon:'👑', name:'药理学霸', desc:'累计记住 500 次'},
+  {id:'streak3',icon:'🔥', name:'坚持不懈', desc:'连续学习 3 天'},
+  {id:'streak7',icon:'⚡', name:'一周不辍', desc:'连续学习 7 天'},
+  {id:'streak30',icon:'💎',name:'初心如磐', desc:'连续学习 30 天'},
+  {id:'streak100',icon:'🌟',name:'百日筑基', desc:'连续学习 100 天'},
+  {id:'quiz10', icon:'✅', name:'自测达人', desc:'完成 10 道自测'},
+  {id:'quiz5',  icon:'🎯', name:'满分学霸', desc:'自测连对 5 题'},
+  {id:'pts1000',icon:'💫',name:'千分俱乐部', desc:'累计积分达到 1000'},
+  {id:'pts5000',icon:'✨',name:'万分预备', desc:'累计积分达到 5000'},
+  {id:'allseen',icon:'📚',name:'药库通览', desc:'浏览过全部 62 味药'},
+  {id:'srs10',  icon:'🔄',name:'间隔达人', desc:'SRS 累计复习 10 张到期卡片'},
+  {id:'lib',    icon:'🗂️',name:'百宝箱', desc:'浏览全部药库'}
+];
+function defaultGam(){return{points:0,todayPts:0,streak:0,lastDate:'',remembered:0,seen:{},quizTotal:0,quizCorrect:0,quizStreak:0,quizMax:0,visitedLib:false,badges:{},lastLevel:1,srsReviewed:0,goalSetCards:30,goalSetPts:150,srs:{},settings:{remind:true,srs:true,genericOnly:false},notes:{}};}
+
+/* ===== 设置（存 GAM.settings，随账号云同步） ===== */
+const SETTING_DEFAULTS={remind:true,srs:true,genericOnly:false};
+function getSettings(){
+  if(!GAM.settings||typeof GAM.settings!=='object') GAM.settings={};
+  Object.keys(SETTING_DEFAULTS).forEach(k=>{
+    if(typeof GAM.settings[k]!=='boolean') GAM.settings[k]=SETTING_DEFAULTS[k];
+  });
+  return GAM.settings;
+}
+function toggleSetting(k){
+  const s=getSettings();
+  if(!(k in SETTING_DEFAULTS)) return;
+  s[k]=!s[k];
+  saveGam();
+  renderSettings();
+  applySettings();
+  if(k==='remind'&&s.remind&&'Notification' in window&&Notification.permission==='default'){
+    try{ Notification.requestPermission(); }catch(e){}
+  }
+  if(k==='srs') showToast(s.srs?'已开启间隔重复：优先复习到期卡片':'已关闭间隔重复：改为随机顺序');
+}
+function renderSettings(){
+  const s=getSettings();
+  Object.keys(SETTING_DEFAULTS).forEach(k=>{
+    const el=document.getElementById('set-'+k);
+    if(el) el.className='toggle'+(s[k]?'':' off');
+  });
+}
+function applySettings(){
+  const s=getSettings();
+  // 仅显示通用名：隐藏英文药名
+  document.body.classList.toggle('generic-only', !!s.genericOnly);
+}
+function exportData(){
+  const payload={
+    app:'药枢 NeuroPharm', version:1,
+    exportedAt:new Date().toISOString(),
+    drugCount: DRUGS.length,
+    progress: GAM,
+    notes: GAM.notes||{}
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='neuropharm-progress-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
+  showToast('已导出学习数据 JSON');
+}
+/* 每日提醒：当天未学习时首页提示 + 系统通知（需授权） */
+function checkDailyRemind(){
+  const s=getSettings();
+  const bar=document.getElementById('remindBar');
+  if(!bar) return;
+  if(!s.remind){ bar.style.display='none'; return; }
+  const today=new Date().toDateString();
+  const learnedToday=(GAM.todayPts||0)>0;
+  if(learnedToday||GAM.lastRemind===today){ bar.style.display='none'; return; }
+  const due=getDueCount();
+  bar.style.display='flex';
+  bar.innerHTML=`今天还没学习 · ${due>0?`有 <b>${due}</b> 张卡片待复习`:'来翻几张卡片保持手感'} <span class="go" onclick="showScreen('study')">开始 ›</span>`;
+  GAM.lastRemind=today;
+  if('Notification' in window && Notification.permission==='granted'){
+    try{ new Notification('药枢 · 今日学习提醒',{body: due>0?`有 ${due} 张卡片待复习`:'来翻几张卡片保持手感'}); }catch(e){}
+  }
+}
+function loadGam(){ try{const raw=localStorage.getItem(LS_KEY);if(raw){const o=JSON.parse(raw);return Object.assign(defaultGam(),o);}}catch(e){} return defaultGam(); }
+function saveGam(){ try{localStorage.setItem(LS_KEY,JSON.stringify(GAM));}catch(e){} }
+let GAM=loadGam();
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dayDiffFromLast(){ if(!GAM.lastDate) return null; const a=new Date(GAM.lastDate),b=new Date(todayStr()); return Math.round((b-a)/86400000); }
+function touchStreak(){
+  const t=todayStr();
+  if(GAM.lastDate===t) return;
+  if(GAM.lastDate){ GAM.streak = dayDiffFromLast()===1 ? (GAM.streak||0)+1 : 1; }
+  else { GAM.streak=1; }
+  GAM.lastDate=t; GAM.todayPts=0;
+}
+function levelInfo(){
+  let lv=1;
+  for(let i=0;i<LEVELS.length;i++){ if(GAM.points>=LEVELS[i]) lv=i+1; }
+  const cur=LEVELS[lv-1];
+  const next=LEVELS[lv]!==undefined?LEVELS[lv]:null;
+  const span=next!==null?next-cur:1;
+  const prog=next!==null?Math.min(100,Math.round((GAM.points-cur)/span*100)):100;
+  const name=LEVEL_NAMES[lv-1]||'药枢大师';
+  const need=next!==null?next-GAM.points:0;
+  return {lv,name,prog,need};
+}
+function addPoints(n){
+  GAM.points+=n; GAM.todayPts=(GAM.todayPts||0)+n;
+  const oldLv=GAM.lastLevel||1;
+  const newLv=levelInfo().lv;
+  if(newLv>oldLv){ GAM.lastLevel=newLv; showLevelUp(oldLv,newLv); saveGam(); }
+}
+function showLevelUp(oldLv,newLv){
+  const oldName=LEVEL_NAMES[oldLv-1]||'';
+  const newName=LEVEL_NAMES[newLv-1]||'';
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s ease;';
+  el.innerHTML='<div style="background:var(--surface);border-radius:28px;padding:32px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:scale(.7);transition:transform .4s cubic-bezier(.34,1.56,.64,1);"><div style="font-size:56px;line-height:1;">🎊</div><div style="font-size:20px;font-weight:800;margin-top:16px;">恭喜升级！</div><div style="font-size:15px;color:var(--text-2);margin-top:8px;">Lv.'+oldLv+' '+oldName+' → <b style="color:var(--accent);">Lv.'+newLv+' '+newName+'</b></div><div style="font-size:13px;color:var(--text-3);margin-top:4px;">升级奖励 +50 🪙</div><button onclick="this.closest(\'div[style]\').remove()" style="margin-top:18px;border:none;background:var(--accent);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;padding:11px 28px;border-radius:12px;cursor:pointer;">太棒了</button></div>';
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>{
+    el.style.opacity='1';
+    const card=el.firstElementChild;
+    if(card) requestAnimationFrame(()=>{ card.style.transform='scale(1)'; });
+  });
+  GAM.points+=50;
+  updateGamUI();
+}
+function checkGoal(){
+  const todayCards=Object.keys(GAM.seen||{}).filter(zh=>{
+    const s=SRS[zh]; return s&&s.reps>0;
+  }).length;
+  const todayPts=GAM.todayPts||0;
+  const cDone=todayCards>=GAM.goalSetCards;
+  const pDone=todayPts>=GAM.goalSetPts;
+  if(cDone && pDone && !GAM._goalDoneToday){
+    GAM._goalDoneToday=true;
+    const el=document.createElement('div');
+    el.style.cssText='position:fixed;z-index:9998;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);background:var(--surface);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.15);opacity:0;transition:all .3s ease;';
+    el.innerHTML='<div style="font-size:48px;">🏅</div><div style="font-size:18px;font-weight:800;margin-top:12px;">今日目标达成！</div><div style="font-size:13px;color:var(--text-2);margin-top:6px;">完成 '+GAM.goalSetCards+' 张卡片 · '+GAM.goalSetPts+' 积分</div><button onclick="this.parentElement.remove()" style="margin-top:16px;border:none;background:var(--accent);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;padding:10px 24px;border-radius:12px;cursor:pointer;">继续加油</button></div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>{ el.style.opacity='1'; el.style.transform='translate(-50%,-50%) scale(1)'; });
+  }
+}
+function checkBadges(){
+  const u=[];
+  const unlock=id=>{ if(!GAM.badges[id]){ GAM.badges[id]=true; u.push(id); } };
+  if((GAM.remembered||0)>=1||(GAM.quizTotal||0)>=1) unlock('first');
+  if((GAM.remembered||0)>=10) unlock('rem10');
+  if((GAM.remembered||0)>=50) unlock('rem50');
+  if((GAM.remembered||0)>=100) unlock('rem100');
+  if((GAM.remembered||0)>=500) unlock('rem500');
+  if((GAM.streak||0)>=3) unlock('streak3');
+  if((GAM.streak||0)>=7) unlock('streak7');
+  if((GAM.streak||0)>=30) unlock('streak30');
+  if((GAM.streak||0)>=100) unlock('streak100');
+  if((GAM.quizTotal||0)>=10) unlock('quiz10');
+  if((GAM.quizMax||0)>=5) unlock('quiz5');
+  if((GAM.points||0)>=1000) unlock('pts1000');
+  if((GAM.points||0)>=5000) unlock('pts5000');
+  if(Object.keys(GAM.seen||{}).length>=DRUGS.length) unlock('allseen');
+  if((GAM.srsReviewed||0)>=10) unlock('srs10');
+  if(GAM.visitedLib) unlock('lib');
+  if(u.length){
+    saveGam();
+    u.forEach((id,i)=>{ const b=BADGES.find(x=>x.id===id); if(b) setTimeout(()=>showToast('🎉 解锁徽章 · '+b.name),600+i*900); });
+  }
+}
+function showToast(msg){
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function renderBadges(){
+  const wrap=document.getElementById('pBadges'); if(!wrap) return;
+  wrap.innerHTML='';
+  BADGES.forEach(b=>{
+    const got=!!GAM.badges[b.id];
+    const el=document.createElement('div');
+    el.className='badge'+(got?'':' locked');
+    el.innerHTML='<div class="bi">'+(got?b.icon:'🔒')+'</div><div class="bn">'+b.name+'</div><div class="bd">'+b.desc+'</div>';
+    wrap.appendChild(el);
+  });
+  syncBadgeBtn();
+}
+function toggleBadges(){
+  const wrap=document.getElementById('pBadges');
+  const btn=document.getElementById('badgeExpand');
+  if(!wrap||!btn) return;
+  const expanded=wrap.classList.toggle('expanded');
+  btn.setAttribute('aria-expanded', expanded?'true':'false');
+  syncBadgeBtn();
+}
+function syncBadgeBtn(){
+  const wrap=document.getElementById('pBadges');
+  const btn=document.getElementById('badgeExpand');
+  if(!wrap||!btn) return;
+  const expanded=wrap.classList.contains('expanded');
+  btn.textContent=expanded?'收起 ‹':'展开 ›';
+  btn.setAttribute('aria-expanded', expanded?'true':'false');
+}
+function renderProfileGam(li){
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('pLvBadge','Lv.'+li.lv+' '+li.name);
+  const bar=document.getElementById('pLvBar'); if(bar) bar.style.width=li.prog+'%';
+  set('pLvTxt', li.need>0 ? '距离 Lv.'+(li.lv+1)+' 还需 '+li.need+' 积分' : '已达最高等级 · 药枢大师');
+  set('pPts', GAM.points||0);
+  set('pStreak',(GAM.streak||0)+' 天');
+  set('pLearned', Object.keys(GAM.seen||{}).length);
+  set('pRole',(GAM.points||0)>0 ? '已学习 · 累计 '+GAM.points+' 积分' : '刚注册 · 准备出发');
+  renderBadges();
+}
+function updateGamUI(){
+  const li=levelInfo();
+  const diff=dayDiffFromLast();
+  const big=document.getElementById('homeStreakBig');
+  const lab=document.getElementById('homeStreakLab');
+  const sub=document.getElementById('homeStreakSub');
+  const ptag=document.getElementById('homePtag');
+  const pts=document.getElementById('homePts');
+  const flame=document.getElementById('homeFlame');
+  if(GAM.streak>0){
+    big.textContent=GAM.streak+' 天';
+    lab.textContent='连续学习 · Lv.'+li.lv+' '+li.name;
+    if(diff===0){ sub.textContent=(GAM.todayPts>0?'今日已得 '+GAM.todayPts+' 积分 · 再翻一张':'今天已学习 · 翻一张卡巩固'); }
+    else if(diff===1){ sub.textContent='昨天坚持了 · 今天翻一张续上'; }
+    else { sub.textContent='休息了几天 · 翻一张卡重新连'; }
+    ptag.style.display='inline-flex'; pts.textContent=GAM.todayPts||0;
+    flame.textContent=GAM.streak>=7?'🔥':GAM.streak>=3?'⚡':'🌱';
+  } else {
+    big.textContent='开始';
+    lab.textContent='你的精神药理学习';
+    sub.textContent='还没有学习记录 · 从「今日药物」或药库起步';
+    ptag.style.display='none'; flame.textContent='🌱';
+  }
+  const cont=document.getElementById('contTtl');
+  if(cont){
+    const learned=Object.keys(GAM.seen||{}).length;
+    if(learned===0){ cont.textContent='还没有学习记录'; document.getElementById('contMeta').textContent='选一个药物类别，开始你的第一天'; document.getElementById('contBar').style.width='0%'; }
+    else { cont.textContent='已学 '+learned+' 种药'; document.getElementById('contMeta').textContent='累计记住 '+(GAM.remembered||0)+' 次 · 继续巩固'; document.getElementById('contBar').style.width=Math.min(100,learned/DRUGS.length*100)+'%'; }
+  }
+  renderProfileGam(li);
+  // render daily goal section
+  const goalRow=document.getElementById('goalRow');
+  const goalText=document.getElementById('goalText');
+  const goalBar=document.getElementById('goalBar');
+  const goalPct=document.getElementById('goalPct');
+  if(goalRow && goalText && goalBar && goalPct){
+    const todayCards=Object.keys(GAM.seen||{}).filter(zh=>{ const s=SRS[zh]; return s&&s.reps>0; }).length;
+    const todayPts=GAM.todayPts||0;
+    const cDone=todayCards>=GAM.goalSetCards;
+    const pDone=todayPts>=GAM.goalSetPts;
+    const cardPct=Math.min(100,Math.round(todayCards/GAM.goalSetCards*100));
+    const ptsPct=Math.min(100,Math.round(todayPts/GAM.goalSetPts*100));
+    const avgPct=Math.round((cardPct+ptsPct)/2);
+    if(avgPct>0){
+      goalRow.style.display='flex';
+      goalText.textContent='卡片 '+todayCards+'/'+GAM.goalSetCards+' · 积分 '+todayPts+'/'+GAM.goalSetPts;
+      goalBar.style.width=avgPct+'%';
+      goalPct.textContent=avgPct+'%';
+    } else { goalRow.style.display='none'; }
+    GAM._goalDoneToday=(cDone && pDone);
+  }
+}
+
+/* ===== SRS 间隔重复系统 (SM-2 简化版) ===== */
+const SRS_KEY='neuropharm_srs_v1';
+const SRS_DEFAULTS={interval:0,nextReview:0,reps:0,ease:2.5};
+function defaultSRS(){
+  const o={};
+  DRUGS.forEach(d=>{o[d.zh]={...SRS_DEFAULTS};});
+  return o;
+}
+function loadSRS(){
+  try{
+    const raw=localStorage.getItem(SRS_KEY);
+    if(raw){
+      const o=JSON.parse(raw);
+      DRUGS.forEach(d=>{if(!o[d.zh])o[d.zh]={...SRS_DEFAULTS};});
+      return o;
+    }
+  }catch(e){}
+  return defaultSRS();
+}
+/* SRS 并入 GAM 以实现云同步；兼容旧版独立 localStorage 数据（迁移后清除） */
+(function migrateSRS(){
+  try{
+    const raw=localStorage.getItem(SRS_KEY);
+    if(raw){
+      if(!GAM.srs||!Object.keys(GAM.srs).length){ GAM.srs=JSON.parse(raw); saveGam(); }
+      localStorage.removeItem(SRS_KEY);
+    }
+  }catch(e){}
+})();
+function ensureSRS(){
+  if(!GAM.srs||typeof GAM.srs!=='object')GAM.srs={};
+  DRUGS.forEach(d=>{if(!GAM.srs[d.zh])GAM.srs[d.zh]={...SRS_DEFAULTS};});
+  return GAM.srs;
+}
+let SRS=ensureSRS();
+/* 远程同步覆盖 GAM 后需重绑 SRS 引用 */
+function bindSRS(){ SRS=ensureSRS(); if(typeof updateSRSHomeUI==='function')updateSRSHomeUI(); }
+window.bindSRS=bindSRS;
+function saveSRS(){ GAM.srs=ensureSRS(); saveGam(); }
+function todayMS(){
+  const d=new Date();d.setHours(0,0,0,0);return d.getTime();
+}
+function getDueCount(){
+  const now=todayMS();
+  return DRUGS.reduce((s,d)=>s+(SRS[d.zh].nextReview<=now?1:0),0);
+}
+function getSRSQueue(){
+  const now=todayMS();
+  const due=[],newC=[],learnt=[];
+  DRUGS.forEach((d,i)=>{
+    const s=SRS[d.zh];
+    if(s.reps===0) newC.push(i);
+    else if(s.nextReview<=now) due.push({idx:i,next:s.nextReview});
+    else learnt.push({idx:i,next:s.nextReview});
+  });
+  due.sort((a,b)=>a.next-b.next);
+  const out=due.map(x=>x.idx);
+  shuffle(newC); out.push(...newC);
+  // learnt 存的是 {idx,next} 对象，必须映射为索引，否则队列混入对象导致取药为 undefined
+  shuffle(learnt); out.push(...learnt.slice(0,5).map(x=>x.idx));
+  return out;
+}
+function recordSRS(zh,remembered){
+  const s=SRS[zh];
+  if(!s) return;
+  if(s.reps>0){ GAM.srsReviewed=(GAM.srsReviewed||0)+1; }
+  if(remembered){
+    s.reps++;
+    s.ease=Math.min(3.0,Math.max(1.3,s.ease+0.15));
+    const intervals=[1,3,7,14,30,60,90,180];
+    s.interval=intervals[Math.min(s.reps-1,intervals.length-1)];
+    const d=new Date();d.setDate(d.getDate()+Math.round(s.interval));
+    s.nextReview=d.getTime();
+  } else {
+    s.reps=0;s.ease=Math.max(1.3,s.ease-0.3);s.interval=1;
+    const d=new Date();d.setDate(d.getDate()+1);
+    s.nextReview=d.getTime();
+  }
+  saveSRS();
+  updateSRSHomeUI();
+  checkGoal();
+}
+function updateSRSHomeUI(){
+  const due=getDueCount();
+  const el=document.getElementById('srsCount');
+  if(!el) return;
+  if(due>0){
+    el.innerHTML='<span style="color:var(--warn);font-weight:800;">'+due+'</span> 张卡片待复习';
+    el.style.display='';
+  } else {
+    el.style.display='none';
+  }
+}
+
+/* init */
+renderHomePills();
+renderChips();
+renderLibrary();
+renderStudy();
+ensureInteractOptions();
+updateGamUI();
+updateSRSHomeUI();
+renderSettings();
+applySettings();
+checkDailyRemind();
+// 初始化今日目标状态
+GAM._goalDoneToday=(()=>{
+  const todayCards=Object.keys(GAM.seen||{}).filter(zh=>{const s=SRS[zh];return s&&s.reps>0;}).length;
+  const todayPts=GAM.todayPts||0;
+  return todayCards>=GAM.goalSetCards && todayPts>=GAM.goalSetPts;
+})();
+</script>
+
+  <!-- 登录门（首次打开或退出后显示；可「先本地体验」跳过） -->
+  <div class="authgate" id="authGate" style="display:none;">
+    <div class="authcard">
+      <h2>欢迎来到药枢</h2>
+      <div class="asub">登录后，你的学习进度（积分 · 连续天数 · 徽章 · 已学药物）可在多台设备间同步。</div>
+      <div class="afield"><input id="authEmail" type="email" inputmode="email" placeholder="邮箱" autocomplete="email"></div>
+      <div class="afield"><input id="authPwd" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password"></div>
+      <div class="amsg" id="authMsg"></div>
+      <button class="abtn" id="authSubmit">登录</button>
+      <div class="aswitch" id="authSwitch">没有账号？注册一个</div>
+      <div class="amore" id="authLocal">先本地体验 ›</div>
+    </div>
+  </div>
+
+  <!-- 同步客户端：先 sync.js（包装 saveGam）再 auth.js（登录门 + 同步中心） -->
+  <script src="js/sync.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- PWA：注册 Service Worker（file:// 或不支持时静默跳过） -->
+  <script>
+  (function(){
+    if(!('serviceWorker' in navigator)) return;
+    if(location.protocol==='file:') return; // Android assets 内无需 SW
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('service-worker.js').catch(function(){});
+    });
+    // 「添加到主屏幕」：捕获安装提示，暴露给后续 UI 使用
+    window.__pwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      window.__pwaPrompt = e;
+      var b = document.getElementById('pwaInstall');
+      if(b) b.style.display = 'block';
+    });
+    window.installPWA = function(){
+      if(!window.__pwaPrompt) return false;
+      window.__pwaPrompt.prompt();
+      window.__pwaPrompt.userChoice.then(function(r){
+        if(r.outcome==='accepted'){ var b=document.getElementById('pwaInstall'); if(b) b.style.display='none'; }
+        window.__pwaPrompt = null;
+      });
+      return true;
+    };
+  })();
+  </script>
+<div class="dlqr" aria-label="下载 Android App 二维码">
+  <div class="t">下载 Android App</div>
+  <div class="s">扫码下载，离线也能学</div>
+  <img src="img/download-qr.png" alt="下载药枢 Android 调试版的二维码" width="196" height="196" />
+  <div class="c">Android 调试版</div>
+  <div class="rel"><a href="https://cochranek.github.io/neuropharm/downloads/app-debug.apk" download>直接下载 APK</a></div>
+  <button id="pwaInstall" class="pwabtn" style="display:none" onclick="installPWA()">添加到主屏幕 · 免安装离线用</button>
+</div>
+</body>
+</html>

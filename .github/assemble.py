@@ -5,6 +5,8 @@ import re
 import shutil
 import sys
 
+from project_files import FILES, validate
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "history-country"
@@ -34,6 +36,9 @@ def assemble(out, root=ROOT):
     out.mkdir(parents=True, exist_ok=False)
     for item in ("index.html", "compass.svg", "covers", "history-country-pages"):
         copy_entry(root / item, out / item)
+    for name in FILES:
+        validate(name, root / name)
+        copy_entry(root / name, out / name)
     books = out / PROJECT
     books.mkdir()
     links = []

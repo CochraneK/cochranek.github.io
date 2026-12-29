@@ -2,3 +2,8 @@
 *.pdf binary
 *.md text eol=lf
 *.svg text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.png binary
+*.apk binary
+cris/LICENSE text eol=lf
