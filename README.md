@@ -1,6 +1,6 @@
 # CochraneK · 项目集
 
-[打开项目集](https://cochranek.github.io/) · [各国近现代史](https://cochranek.github.io/history-country/countries/) · [药枢](https://cochranek.github.io/neuropharm/) · [CRIS](https://cochranek.github.io/cris/) · [微信读书](https://cochranek.github.io/we-read/)
+[打开项目集](https://cochranek.github.io/) · [滴球](https://cochranek.github.io/drop-universe/) · [各国近现代史](https://cochranek.github.io/history-country/countries/) · [药枢](https://cochranek.github.io/neuropharm/) · [CRIS](https://cochranek.github.io/cris/) · [微信读书](https://cochranek.github.io/we-read/)
 
 [![各国近现代史、药枢、性别角色探索和微信读书](covers/projects.jpg)](https://cochranek.github.io/)
 
@@ -14,11 +14,14 @@
 
 ## 更多作品
 
+- [滴球 · DIQIU](https://cochranek.github.io/drop-universe/) 从极光、森林到珊瑚海和星云，在浏览器里探索 42 个地点。[邀请海报](https://cochranek.github.io/drop-universe/share.html) · [四境对照](https://cochranek.github.io/drop-universe/realms.html)
 - [药枢 · NeuroPharm](https://cochranek.github.io/neuropharm/)提供精神药理学习卡片与情境练习。也可下载 [Android 调试版 APK](https://cochranek.github.io/neuropharm/downloads/app-debug.apk)。仅供学习。
 - [CRIS · 性别角色探索](https://cochranek.github.io/cris/)用 50 道题和四象限图呈现自我描述，供个人探索。
 - [微信读书档案](https://cochranek.github.io/we-read/)记录我的阅读节律、书架与兴趣变化，由原站独立发布。
 
 ## 作品怎样更新
+
+《滴球》单独维护[玩家成品目录](drop-universe/)，由本站统一发布。更新时核对清单、试玩入口、四境预览及公开海报。开发资料与私人邀请请另行保管。下表列出已接入跨仓库自动同步的作品。
 
 **在作品的源仓库完成修改。** 已接入自动发布的项目，在修改推送或合并到指定分支并通过检查后，会把可公开的成品同步到本仓库的专属目录。本站收到更新后由 [GitHub Actions](https://github.com/CochraneK/cochranek.github.io/actions/workflows/pages.yml) 从 `main` 构建并发布。
 
@@ -30,7 +33,7 @@
 
 成品没有变化时，工作流会跳过提交。请在源仓库修正内容，直接编辑同步目录的改动可能在下次发布时被覆盖。项目集首页、封面和公共导航在这里维护。微信读书只收录链接，无需复制网页或数据。
 
-四幅封面由 AI 生成。界面预览是公开页面的静态截图，数据以各项目当前页面为准。页面大改版时，请更新 [`covers/screens/`](covers/screens/) 中对应的截图。切勿使用登录信息、真实测验答卷或个人令牌。分享图 [`covers/projects.jpg`](covers/projects.jpg) 用于本页和社交平台。
+滴球封面采用游戏实拍，另外四幅封面由 AI 生成。界面预览是公开页面的静态截图，数据以各项目当前页面为准。页面大改版时，请更新 [`covers/screens/`](covers/screens/) 中对应的截图。切勿使用登录信息、真实测验答卷或个人令牌。分享图 [`covers/projects.jpg`](covers/projects.jpg) 用于本页和社交平台。
 
 ## 分享和引用
 

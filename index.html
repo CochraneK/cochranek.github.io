@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfcfb">
-  <meta name="description" content="读越南近现代史原文，用药枢学精神药理，体验 CRIS 性别角色测验，或翻翻我的微信读书档案。">
+  <meta name="description" content="读越南近现代史原文，用药枢学精神药理，体验 CRIS 性别角色测验，翻翻我的微信读书档案，或在滴球里穿过极光。">
   <link rel="canonical" href="https://cochranek.github.io/">
   <link rel="icon" href="./compass.svg" type="image/svg+xml">
   <meta property="og:title" content="CochraneK · 项目集">
-  <meta property="og:description" content="各国近现代史、药枢、CRIS 性别角色探索与微信读书档案。">
+  <meta property="og:description" content="各国近现代史、药枢、CRIS 性别角色探索、微信读书档案与滴球。">
   <meta property="og:image" content="https://cochranek.github.io/covers/projects.jpg">
   <meta property="og:image:alt" content="各国近现代史、药枢、性别角色探索与微信读书四幅封面">
   <meta property="og:url" content="https://cochranek.github.io/">
@@ -44,6 +44,13 @@
     #pharm {--accent:#05776b}
     #cris {--accent:#9e3778}
     #books {--accent:#985025}
+    #diqiu {--accent:#086554}
+    @media(min-width:761px) {
+      #diqiu {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px)}
+      #diqiu .cover {position:relative;grid-row:1/3;aspect-ratio:1200/630}
+      #diqiu h2 {align-self:end;margin-top:0}
+      #diqiu p {margin-top:7px}
+    }
     .cover {aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#eef1f1}
     .cover img {display:block;object-fit:cover;width:100%;height:100%}
     #history .cover img {object-position:88% 50%}
@@ -148,6 +155,7 @@
       <a href="./neuropharm/">药枢</a>
       <a href="./cris/">CRIS</a>
       <a href="./we-read/">微信读书</a>
+      <a href="./drop-universe/">滴球</a>
     </nav>
     <a class="github" href="https://github.com/CochraneK">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </header>
@@ -204,6 +212,19 @@
       </h2>
       <p>翻翻我的书架和阅读日历，看看哪一年读得最多。</p>
     </article>
+    <article id="diqiu" aria-labelledby="diqiu-name">
+      <div class="cover">
+        <img src="./drop-universe/cover.jpg" width="1200" height="630" alt="极光照亮特罗姆瑟的夜港，CK 飞行器停在木栈道旁。" loading="lazy">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览滴球四境"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./drop-universe/">
+          <span id="diqiu-name">滴球</span> <small>DIQIU · Earth in a Drop</small>
+          <span class="action">进入世界<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>从挪威的夜港起飞，穿过一滴水，去森林、珊瑚海和星云。四境共 42 站，浏览器里可以一起玩。</p>
+    </article>
   </main>
   <footer>
     <nav aria-label="各国近现代史常用入口">
@@ -215,7 +236,7 @@
       <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>
       <a href="./history-country/countries/">国家目录 →</a>
     </nav>
-    <small>封面由 AI 生成 · 界面为项目截图</small>
+    <small>滴球封面取自游戏，其余封面由 AI 生成 · 界面为项目截图</small>
   </footer>
   <dialog id="viewer" aria-labelledby="title">
     <div class="bar">
@@ -228,6 +249,10 @@
   </dialog>
   <script>
     const gallery = {
+      diqiu: {
+        title: "滴球", landscape: true,
+        shots: [["极光","panels-home"],["森林","panels-treehello"],["海洋","ocean"],["星云","nebula"]]
+      },
       history: {
         title: "越南近现代史", responsive: true,
         shots: [["叙事阅读", "vn-read"], ["地图探索", "vn-map"], ["连续年表", "vn-timeline"]]
@@ -258,7 +283,7 @@
       const image = new Image();
       image.alt = current.title + " · " + label + "截图";
       picture.append(image);
-      image.src = "./covers/screens/" + file + ".webp";
+      image.src = current.landscape ? "./drop-universe/guide/" + file + ".jpg" : "./covers/screens/" + file + ".webp";
       stage.replaceChildren(picture);
       Array.from(switcher.children).forEach((b, j) => b.setAttribute("aria-pressed", j === index));
     }
@@ -266,7 +291,7 @@
     function openPreview(article) {
       current = gallery[article.id];
       viewer.querySelector("#title").textContent = current.title;
-      viewer.classList.toggle("portrait", !current.responsive);
+      viewer.classList.toggle("portrait", !current.responsive && !current.landscape);
       const link = article.querySelector(".project");
       visit.href = link.href;
       visit.querySelector("span").textContent = link.querySelector(".action").textContent;

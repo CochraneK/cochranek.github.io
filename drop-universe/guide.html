@@ -1,0 +1,402 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>滴球 · 追光与驾驶</title><style>:root{color-scheme:dark;--ink:#eefbfa;--ice:#b4f8e2;--fade:#a8c2d1;--line:#c1edf52e;--serif:"Noto Serif CJK SC","Songti SC",STSong,serif;--sans:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#061321;color:var(--ink);font:16px/1.75 var(--sans)}
+button,a{font:inherit;text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:none;background:none;padding:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff9bb;outline-offset:3px}
+img{display:block;width:100%;height:auto}h1,h2,p,figure,figcaption{margin:0}h1,h2{font:500 clamp(28px,3.1vw,44px)/1.34 var(--serif);letter-spacing:.055em;text-wrap:balance}
+main{max-width:1510px;margin:auto}header,section{position:relative;border-bottom:1px solid var(--line)}
+header{isolation:isolate;background:#07192b}header .art{position:relative}header .art:after{content:"";position:absolute;inset:75% 0 -1px;background:linear-gradient(transparent,#07192b)}
+.head{position:relative;margin-top:-7%;padding:0 5% 44px;display:flex;gap:24px;align-items:center}
+.head small,.tag,.eyebrow,.foot a{color:var(--ice);font-weight:500;font-size:14px;letter-spacing:.16em}
+.head small{display:block;margin-bottom:12px}
+.head p{color:var(--fade);margin-top:14px;max-width:51em}
+.invite{margin-left:auto;flex:none;display:flex;gap:18px;align-items:center}
+.qr{width:124px;background:white;border-radius:9px;padding:4px}
+.kick,.act{font-size:16px;letter-spacing:.04em;padding:10px 20px;border:1px solid var(--line);border-radius:100px;line-height:1.5;white-space:nowrap}
+.kick{background:var(--ice);color:#062327;font-weight:600}.kick:hover{background:#fff}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:0 2.5%;justify-content:space-around;overflow:auto;scrollbar-width:thin;background:#061524f2;border-bottom:1px solid var(--line);backdrop-filter:blur(20px);gap:20px}
+nav a{font-size:15px;padding:15px 1px;color:var(--fade);white-space:nowrap;border-bottom:2px solid transparent;flex:none}nav a span{font:13px ui-monospace,monospace;opacity:.77;margin-right:.55em}
+nav a:hover,nav a.here{color:var(--ice);border-bottom-color:var(--ice)}
+section{padding:60px 4.4% 49px;scroll-margin-top:60px;background:radial-gradient(ellipse at 12% 0,#0d2c423d,transparent 68%)}
+section:nth-child(odd){background:#091a2b}
+.bar,.foot,.actions,.bar .group{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.eyebrow{font:14px/1.1 var(--sans);letter-spacing:.15em;color:#a9e8d6}
+.eyebrow b{font:15px ui-monospace,monospace;margin-right:1em}
+.eyebrow span{color:var(--fade);letter-spacing:.09em}
+.bar{align-items:end;margin:17px 0 32px}
+.act{font-size:14px;color:var(--ice);border-color:#99fbd54a}.act:hover,.act[aria-pressed=true]{background:#c4ffed19;border-color:#94d7c4}
+.pair{display:grid;gap:2.2%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.still{position:relative;display:block;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#06121f;cursor:zoom-in}
+.still:hover{border-color:var(--ice)}
+.still:after{content:"⤢";position:absolute;right:10px;bottom:10px;line-height:32px;width:32px;border-radius:11px;background:#001221cd;color:var(--ice);font-size:21px;opacity:0}
+.still:hover:after,.still:focus-visible:after{opacity:1}
+figcaption{padding-top:20px}figcaption b{font-size:19px;font-weight:500;color:var(--ice);letter-spacing:.04em}
+figcaption p{color:#d5e4ea;font-size:16px;max-width:38em;margin-top:5px}
+.foot{border-top:1px solid var(--line);margin-top:32px;padding-top:23px;color:var(--fade);font-size:15px;line-height:1.65}
+.foot p{max-width:88%}.foot a{white-space:nowrap;font-size:13px}
+.foot p:before{content:"✧";margin-right:.7em;color:var(--ice)}
+.tall figure{display:grid;grid-template-columns:45% auto;align-items:center;gap:5%}
+.tall .pair{gap:5%}.tall figcaption{padding:0}
+.fleet .pair{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 1.5%}
+.fleet figcaption{text-align:center;padding-top:9px}
+.fleet figcaption b{font:600 22px var(--serif);letter-spacing:.17em}
+.fleet figcaption p{margin-top:0;font-size:15px}
+.fleet .extra{margin-top:19px;text-align:center;color:#d5e4ea}
+.fleet:not(.jets) img.jet,.fleet.jets img.bot{display:none}
+footer{padding:35px 4.4% 60px;display:flex;gap:24px;align-items:center;justify-content:space-between;font-size:14px;color:var(--fade)}
+dialog{margin:auto;padding:16px 24px;background:#061621;border:1px solid var(--line);color:var(--ink);border-radius:18px;width:max-content;max-width:97vw;max-height:98dvh;overflow:auto}
+dialog::backdrop{background:#00101af2;backdrop-filter:blur(14px)}
+#screen{position:relative;max-width:88vw;margin:auto;overflow:hidden;border-radius:7px;--pct:50%}
+#screen img{max-height:calc(96dvh - 140px);object-fit:contain;width:auto;max-width:100%;margin:auto}
+#screen #second{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pct))}
+#divider{position:absolute;left:var(--pct);background:white;box-shadow:0 0 14px #02172e;inset-block:0;width:2px;transform:translateX(-50%)}
+#caption{font-size:16px;margin:0;color:var(--ice)}.actions{margin:0 auto 11px}.actions .act{font-size:14px;padding:6px 16px}
+#blend{display:flex;align-items:center;justify-content:center;gap:16px;margin:13px 0 0}#blend input{min-width:50px;flex:1;accent-color:var(--ice);cursor:ew-resize;padding:8px}
+#blend button{font-size:14px;color:var(--ice);max-width:32%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#blend[hidden],[hidden]{display:none!important}
+@media screen and (max-width:1020px){.qr{width:98px}.head{gap:16px}.head p{font-size:15px}.invite{gap:14px}.tall figure{display:block}.tall .still{width:65%;margin:auto}.tall figcaption{padding-top:18px}.fleet figcaption p{font-size:14px}}
+@media screen and (max-width:800px){.head{display:block;margin-top:-3%;padding:0 5% 30px}.head small{font-size:12px}.head p{font-size:14px}.invite{margin:20px 0 0}.qr{display:none}.kick{display:inline-block;font-size:15px;padding:10px 19px}
+nav{justify-content:flex-start;padding:0 5%}nav a{font-size:14px;padding:12px 0}
+section{padding:38px 5%;scroll-margin-top:46px}.bar{align-items:start;flex-direction:column;margin:14px 0 22px;gap:14px}.bar h2{font-size:26px}.bar .act{padding:7px 16px}
+.eyebrow,.eyebrow b{font-size:12px;letter-spacing:.07em}
+.pair{grid-template-columns:1fr;gap:25px}.still{border-radius:9px}figcaption{padding-top:12px}figcaption b{font-size:18px}figcaption p,.foot p{font-size:15px}
+.foot{display:block;margin-top:23px;padding-top:18px}.foot p{max-width:100%}.foot a{display:none}
+.tall .pair{gap:30px}.tall figure{display:grid;grid-template-columns:43% auto}.tall .still{width:100%}.tall figcaption{padding:0}
+.fleet .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.fleet .extra{text-align:left;font-size:15px}
+.fleet figcaption b{font-size:18px}.fleet figcaption{padding-top:6px}.fleet figcaption p{font-size:14px}
+dialog{padding:12px;border-radius:12px}#screen{max-width:89vw}#blend{gap:6px}#blend button{font-size:12px}#caption{font-size:14px}footer{display:block}footer .kick{margin-top:16px}}
+@page{size:1200px 760px;margin:0}
+@media print{
+html{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:1200px;max-width:none}
+nav,footer,dialog,.act,.foot a,.still:after,.head p .interactive{display:none!important}
+header,section{height:759px;overflow:hidden;break-inside:avoid;break-after:page;background-color:#061321}
+section:last-of-type{break-after:auto}
+.head{margin-top:-95px;padding-bottom:0}.head small{margin:0 0 8px}.head p{max-width:42em;margin-top:9px}.qr{width:138px}
+section{padding:47px 52px 44px;display:flex;flex-direction:column}
+.bar{margin:14px 0 32px}.bar h2{font-size:36px}.eyebrow{font-size:15px}
+.pair{gap:26px}figcaption p{max-width:none}figcaption{padding-top:16px}
+.foot{margin-top:auto;padding-top:18px;min-height:58px;align-items:start}.foot p{max-width:100%}
+.foot:after{content:attr(data-count);font:14px ui-monospace,monospace;color:var(--ice);white-space:nowrap;line-height:1.65}
+.tall .pair{gap:56px}.tall figure{grid-template-columns:214px auto}
+.fleet .pair{gap:18px}.fleet figcaption b{font-size:21px}.fleet .extra{margin-top:21px}
+.fleet.jets img.bot{display:block}.fleet.jets img.jet{display:none}
+.wide .pair{padding-top:27px}.wide figcaption{padding-top:24px}
+}
+
+@media print{
+ .fleet .pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+ .fleet figure{display:grid;grid-template-columns:153px auto;align-items:center;column-gap:9px}
+ .fleet figcaption{padding-top:0}
+ .fleet figcaption p{font-size:14px;white-space:nowrap}
+ .fleet .extra{margin-top:30px}
+}
+@media screen and (min-width:801px){nav{gap:21px}nav a{font-size:14px}}
+@media screen{
+.shelf{position:sticky;top:0;display:flex;z-index:5;background:#061524ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.shelf nav{position:relative;flex:1;padding-inline:20px;border:none;background:transparent;justify-content:flex-start}
+#index{display:flex;flex:none;gap:10px;align-items:center;justify-content:center;background:#0d2533;color:var(--ice);font-size:14px;padding-inline:1.1em;border-right:1px solid var(--line)}
+#index svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+#index:hover{background:#154052}
+#directory{width:min(910px,94vw);border-radius:16px;padding:0;max-height:min(86dvh,804px)}
+#directory .actions{position:sticky;top:0;z-index:1;background:#0b2533fa;border-bottom:1px solid var(--line);padding:15px 4%;margin:0}
+#directoryTitle{letter-spacing:.08em;font-weight:500}
+#paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 5.2%;padding:18px 4% 28px}
+#paths strong{display:block;letter-spacing:.12em;color:var(--ice);font-size:14px;font-weight:500;padding:5px 0 8px}
+#paths a{color:#e1eff4;display:flex;gap:13px;align-items:baseline;line-height:1.55;font-size:15px;padding:10px 0;border-top:1px solid #d3eeff18}
+#paths a:hover,#paths a[aria-current]{color:var(--ice);background:#a9fff00c}
+#paths a span{color:var(--fade);font:13px ui-monospace,monospace}
+#screen.split{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#screen.split img,#screen.split i{pointer-events:none}
+#screen.split #divider:after{content:'‹  ›';white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:19px/1 system-ui;background:#021220af;color:white;box-shadow:0 0 18px #001e;border:1px solid #ebfffcc0;border-radius:22px;padding:4px 8px 6px}
+}
+@media screen and (max-width:760px){
+  #paths{grid-template-columns:1fr;padding:16px 5%}
+  #paths a{font-size:14px;min-height:44px}
+  #index{padding-inline:11px;font-size:13px;gap:7px}
+  .shelf nav{padding-inline:13px}
+}
+@media print{.shelf{display:none!important}}
+img[width][height]{height:auto}
+@media print{img{content-visibility:visible}}
+</style></head><body><main>
+<header id="home"><div class="art"><img decoding="async" src="guide/panels-cover.jpg" width="1200" height="630" alt="滴球 · 极光十八境。特罗姆瑟港湾的极光与 CK 飞行器"></div>
+<div class="head"><div><small>滴球　 /　 逐屏对照　 01 — 28</small>
+<h1>追光与驾驶</h1><p>从地球上挑一处夜色，再找一架能带你飞过半球的机甲。<span class="interactive">点图放大，或拖动滑杆对照两幅画面。</span></p></div>
+<div class="invite"><a class="kick" href="./" target="_blank" rel="noopener">进入公开试玩 ↗</a>
+<a href="./" target="_blank" rel="noopener"><img class="qr" decoding="async" src="guide/play.png" width="810" height="810" alt="扫码进入公开试玩"></a></div></div></header>
+<div class="shelf"><button id="index" aria-haspopup="dialog" aria-controls="directory"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>目录</button><nav aria-label="跳到图解"><a href="#p1"><span>01</span>初到</a><a href="#p2"><span>02</span>选点</a><a href="#p3"><span>03</span>追光</a><a href="#p4"><span>04</span>横屏</a><a href="#p5"><span>05</span>竖屏</a><a href="#p6"><span>06</span>铭牌</a><a href="#p7"><span>07</span>问答</a><a href="#p8"><span>08</span>化身</a><a href="#p9"><span>09</span>驻留</a><a href="#p10"><span>10</span>相遇</a><a href="#p11"><span>11</span>同行</a><a href="#p12"><span>12</span>足迹</a><a href="#p13"><span>13</span>房间</a><a href="#p14"><span>14</span>电台</a><a href="#p15"><span>15</span>航向</a><a href="#p16"><span>16</span>扫描</a><a href="#p17"><span>17</span>穿滴</a><a href="#p18"><span>18</span>日照</a><a href="#p19"><span>19</span>林地</a><a href="#p20"><span>20</span>昼夜</a><a href="#p21"><span>21</span>转向</a><a href="#p22"><span>22</span>下潜</a><a href="#p23"><span>23</span>深潜</a><a href="#p24"><span>24</span>宇宙</a><a href="#p25"><span>25</span>手记</a><a href="#p26"><span>26</span>光冠</a><a href="#p27"><span>27</span>寻车</a><a href="#p28"><span>28</span>留影</a></nav></div>
+<section class="" id="p1" aria-labelledby="title1"><div class="eyebrow"><b>01</b>初到　<span> /　美国 · 费尔班克斯</span></div>
+ <div class="bar"><h2 id="title1">沿着极光，以一滴水出发</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看早期　从时间找模式"><img loading="lazy" decoding="async" src="guide/panels-previous-arrival.jpg" width="1280" height="762" alt="早期　从时间找模式"></button><figcaption><b>早期　从时间找模式</b><p>旧画面在地名下显示时间。切换预报、自由模拟和机位，需要打开设置。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看现在　点「追光模式」"><img loading="lazy" decoding="async" src="guide/panels-home.jpg" width="1280" height="762" alt="现在　点「追光模式」"></button><figcaption><b>现在　点「追光模式」</b><p>地名下方可以直接调极光强度。顶端水滴会带你随机前往另一片风景，右侧能召唤驾驶员。</p></figcaption></figure></div><div class="foot" data-count="01 / 28"><p>自由模拟的极光强度可以调到 0 至 100，默认 78。按 H 收起按钮，专心看光幕掠过针叶林。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p2" aria-labelledby="title2"><div class="eyebrow"><b>02</b>选点　<span> /　地球 · 自由模拟</span></div>
+ <div class="bar"><h2 id="title2">从地球上挑一处极光</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看早期　依次浏览十张卡片"><img loading="lazy" decoding="async" src="guide/panels-previous-map.jpg" width="1280" height="762" alt="早期　依次浏览十张卡片"></button><figcaption><b>早期　依次浏览十张卡片</b><p>北半球六站，南半球四站。看得出每站风景，很难判断它们相隔多远。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看现在　转动地球选目的地"><img loading="lazy" decoding="async" src="guide/panels-earth.jpg" width="1280" height="762" alt="现在　转动地球选目的地"></button><figcaption><b>现在　转动地球选目的地</b><p>拖动、双指缩放，点光点查看位置，再点「前往此处」。点一张风景卡也能直接抵达。</p></figcaption></figure></div><div class="foot" data-count="02 / 28"><p>点「图集」看十八站。卡片取自游戏里的模拟夜景。十八站以外的手选坐标提供网格示意。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p3" aria-labelledby="title3"><div class="eyebrow"><b>03</b>追光　<span> /　NOAA · 预报回看</span></div>
+ <div class="bar"><h2 id="title3">换一个半球，看同一刻的光</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看北极光　看地球上的色带"><img loading="lazy" decoding="async" src="guide/panels-north.jpg" width="1280" height="762" alt="北极光　看地球上的色带"></button><figcaption><b>北极光　看地球上的色带</b><p>点「实时极光」可联网查短时预报。这里演示「预报回看」，地球色带和卡片数字来自同一时次。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看南极光　从澳洲到火地岛"><img loading="lazy" decoding="async" src="guide/panels-south.jpg" width="1280" height="762" alt="南极光　从澳洲到火地岛"></button><figcaption><b>南极光　从澳洲到火地岛</b><p>切换到南极光，点不同地点查看网格值。想比较光带位置，可以切换上方两个存档时间。</p></figcaption></figure></div><div class="foot" data-count="03 / 28"><p>示例使用带时间的存档。网格值不能换算成肉眼可见概率。实时数据过期或缺失时会有提示。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="wide" id="p4" aria-labelledby="title4"><div class="eyebrow"><b>04</b>横屏　<span> /　挪威 · 特罗姆瑟</span></div>
+ <div class="bar"><h2 id="title4">左手行走，右手追着极光看</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看横屏　两根手指同时滑动"><img loading="lazy" decoding="async" src="guide/panels-wide.jpg" width="844" height="390" alt="横屏　两根手指同时滑动"></button><figcaption><b>横屏　两根手指同时滑动</b><p>向外推左侧摇杆，推得越远走得越快。右手滑动画面转向，左右划过地名换站。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看调光　从暗夜到满天光"><img loading="lazy" decoding="async" src="guide/panels-light.jpg" width="844" height="390" alt="调光　从暗夜到满天光"></button><figcaption><b>调光　从暗夜到满天光</b><p>在「自由模拟」里点「强度」，拖动滑杆立即预览。想让城市灯火更明显，可以把亮度调低。</p></figcaption></figure></div><div class="foot" data-count="04 / 28"><p>竖屏时点右上角「横屏」。如果浏览器无法自动旋转，请关闭系统竖屏锁定，手动横过手机。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="tall" id="p5" aria-labelledby="title5"><div class="eyebrow"><b>05</b>竖屏　<span> /　美国 · 费尔班克斯</span></div>
+ <div class="bar"><h2 id="title5">把一片星空装进口袋</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看地面　靠近停机坪"><img loading="lazy" decoding="async" src="guide/panels-phone.jpg" width="390" height="844" alt="地面　靠近停机坪"></button><figcaption><b>地面　靠近停机坪</b><p>右下角「近看」能旋转机体。旁边的「机库」可以换座驾。点机身唤醒机甲。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看空中　飞到林梢上"><img loading="lazy" decoding="async" src="guide/panels-air.jpg" width="390" height="844" alt="空中　飞到林梢上"></button><figcaption><b>空中　飞到林梢上</b><p>左手控制飞行，右手转向。点「上升」「下降」调整高度。顶部可换视角。</p></figcaption></figure></div><div class="foot" data-count="05 / 28"><p>也可以在「体验设置 → 手机操控」切换到方向按键。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="fleet" id="p6" aria-labelledby="title6"><div class="eyebrow"><b>06</b>铭牌　<span> /　机库 · 公开视角</span></div>
+ <div class="bar"><h2 id="title6">七位旅人，和一架隐藏座驾</h2><button class="act swap" aria-pressed="false">看飞行器</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看 CK，隐藏座驾">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-CK-robot.jpg" width="560" height="624" alt="隐藏座驾 · CK 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-CK-craft.jpg" width="560" height="624" alt="隐藏座驾 · CK 飞行器">
+    </button><figcaption><b>CK</b><p>隐藏座驾</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 MK，罗瓦涅米">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-MK-robot.jpg" width="560" height="624" alt="罗瓦涅米 · MK 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-MK-craft.jpg" width="560" height="624" alt="罗瓦涅米 · MK 飞行器">
+    </button><figcaption><b>MK</b><p>罗瓦涅米</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 XY，特罗姆瑟">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-XY-robot.jpg" width="560" height="624" alt="特罗姆瑟 · XY 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-XY-craft.jpg" width="560" height="624" alt="特罗姆瑟 · XY 飞行器">
+    </button><figcaption><b>XY</b><p>特罗姆瑟</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 AL，阿比斯库">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-AL-robot.jpg" width="560" height="624" alt="阿比斯库 · AL 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-AL-craft.jpg" width="560" height="624" alt="阿比斯库 · AL 飞行器">
+    </button><figcaption><b>AL</b><p>阿比斯库</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 SL，漠河">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-SL-robot.jpg" width="560" height="624" alt="漠河 · SL 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-SL-craft.jpg" width="560" height="624" alt="漠河 · SL 飞行器">
+    </button><figcaption><b>SL</b><p>漠河</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 SZ，黄刀镇">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-SZ-robot.jpg" width="560" height="624" alt="黄刀镇 · SZ 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-SZ-craft.jpg" width="560" height="624" alt="黄刀镇 · SZ 飞行器">
+    </button><figcaption><b>SZ</b><p>黄刀镇</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 NW，蒂卡波湖">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-NW-robot.jpg" width="560" height="624" alt="蒂卡波湖 · NW 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-NW-craft.jpg" width="560" height="624" alt="蒂卡波湖 · NW 飞行器">
+    </button><figcaption><b>NW</b><p>蒂卡波湖</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看 CM，伊卢利萨特">
+    <img class="bot" loading="lazy" decoding="async" src="guide/panels-CM-robot.jpg" width="560" height="624" alt="伊卢利萨特 · CM 机甲">
+    <img class="jet" loading="lazy" decoding="async" src="guide/panels-CM-craft.jpg" width="560" height="624" alt="伊卢利萨特 · CM 飞行器">
+    </button><figcaption><b>CM</b><p>伊卢利萨特</p></figcaption></figure></div><p class="extra">个人邀请仅供本人使用。其他玩家只看到两个字母的缩写。</p><div class="foot" data-count="06 / 28"><p>CK 藏在一处北极光站点。访客可以步行找到它，向它招手，看看它的回应。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p7" aria-labelledby="title7"><div class="eyebrow"><b>07</b>问答　<span> /　芬兰 · 罗瓦涅米</span></div>
+ <div class="bar"><h2 id="title7">别人的问题，可以跳过</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看其他玩家　MK"><img loading="lazy" decoding="async" src="guide/panels-mk.jpg" width="1280" height="762" alt="其他玩家　MK"></button><figcaption><b>其他玩家　MK</b><p>铜金色的双翼展开，铭牌和问题里只显示 MK。如果还不熟悉这位旅人，点「改玩城市挑战」。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看城市挑战　烛火"><img loading="lazy" decoding="async" src="guide/panels-city.jpg" width="1280" height="762" alt="城市挑战　烛火"></button><figcaption><b>城市挑战　烛火</b><p>看看这座桥，再点「看线索」了解那条河。答对后可以选择「驾驶机甲」或「验证并起飞」。</p></figcaption></figure></div><div class="foot" data-count="07 / 28"><p>十八处观景地都有城市挑战。同一浏览器会记住解锁的机体。清除站点数据后需再次解锁。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p8" aria-labelledby="title8"><div class="eyebrow"><b>08</b>化身　<span> /　挪威 · 特罗姆瑟</span></div>
+ <div class="bar"><h2 id="title8">先彼此认识，再一起出发</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看P　穿上驾驶服"><img loading="lazy" decoding="async" src="guide/panels-pilot.jpg" width="1280" height="762" alt="P　穿上驾驶服"></button><figcaption><b>P　穿上驾驶服</b><p>点「化身」看自己的驾驶员，按 C 转到正面。点「招手」或按 T 向同站的朋友挥手。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看G　换成机甲步行"><img loading="lazy" decoding="async" src="guide/panels-mech.jpg" width="1280" height="762" alt="G　换成机甲步行"></button><figcaption><b>G　换成机甲步行</b><p>点「驾驶」进入机甲。用 WASD 或摇杆前进，按 C 看正面，按 F 在飞行器和机甲之间变形。</p></figcaption></figure></div><div class="foot" data-count="08 / 28"><p>机甲和飞机共用同一台座驾。驾驶员有自己的外观和行走姿态，离舱后仍能和朋友打招呼。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p9" aria-labelledby="title9"><div class="eyebrow"><b>09</b>驻留　<span> /　挪威 · 特罗姆瑟</span></div>
+ <div class="bar"><h2 id="title9">把座驾留在港口，自己去散步</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看F　展开机翼，停在原地"><img loading="lazy" decoding="async" src="guide/panels-park.jpg" width="1280" height="762" alt="F　展开机翼，停在原地"></button><figcaption><b>F　展开机翼，停在原地</b><p>驾驶机甲时按 F 变成飞行器。飞机停泊时不会沿地面滑行。按 E 起飞，按 F 可以切回机甲行走。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看G　离舱，留下座驾"><img loading="lazy" decoding="async" src="guide/panels-exit.jpg" width="1280" height="762" alt="G　离舱，留下座驾"></button><figcaption><b>G　离舱，留下座驾</b><p>按 G 走出座驾，仍能看到它停在身旁。点画面上方的「望向座驾」找到它，或按 G 直接回舱。</p></figcaption></figure></div><div class="foot" data-count="09 / 28"><p>离舱时保留停泊形态。换站和刷新后优先停放最近驾驶的机体。在机库里可以召回已解锁的座驾。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p10" aria-labelledby="title10"><div class="eyebrow"><b>10</b>相遇　<span> /　芬兰 · 双浏览器联机实测</span></div>
+ <div class="bar"><h2 id="title10">桥下有人朝你挥手</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看有人靠近　点「望向」"><img loading="lazy" decoding="async" src="guide/panels-meeting.jpg" width="936" height="586" alt="有人靠近　点「望向」"></button><figcaption><b>有人靠近　点「望向」</b><p>同站有伙伴抵达时，短暂提示他在附近。可以选择转头看一眼，也可以继续沿河前行。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看转过身　看见他在招手"><img loading="lazy" decoding="async" src="guide/panels-hello.jpg" width="936" height="586" alt="转过身　看见他在招手"></button><figcaption><b>转过身　看见他在招手</b><p>驾驶员和机甲在地面可以挥手。点「招手」或按 T 回应，在飞行途中会发出灯光。</p></figcaption></figure></div><div class="foot" data-count="10 / 28"><p>图中两位玩家来自独立浏览器，使用本地信令和中继实测。连接服务不可用时可以继续独自观景。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p11" aria-labelledby="title11"><div class="eyebrow"><b>11</b>同行　<span> /　芬兰 · 双浏览器联机实测</span></div>
+ <div class="bar"><h2 id="title11">看见伙伴驾驶机甲，再走出座舱</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看对方登机　装甲站了起来"><img loading="lazy" decoding="async" src="guide/panels-standing.jpg" width="936" height="586" alt="对方登机　装甲站了起来"></button><figcaption><b>对方登机　装甲站了起来</b><p>同站的朋友可以看到变形、机甲迈步、升空和飞行。近距离相遇时，座驾会尽量错开停放。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看对方离舱　人和飞机都在"><img loading="lazy" decoding="async" src="guide/panels-separate.jpg" width="936" height="586" alt="对方离舱　人和飞机都在"></button><figcaption><b>对方离舱　人和飞机都在</b><p>画面左边的飞行器属于刚才的机甲。右边是自己停机坪上的座驾。朋友可以在两者之间走动。</p></figcaption></figure></div><div class="foot" data-count="11 / 28"><p>全球和私人房间都只同步游戏动作、机型、游戏内位置和天空参数。其他玩家看到的个人铭牌只显示缩写。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p12" aria-labelledby="title12"><div class="eyebrow"><b>12</b>足迹　<span> /　地球 · 双浏览器联机实测</span></div>
+ <div class="bar"><h2 id="title12">下一站，有谁来过</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看青色数字　此刻在这里"><img loading="lazy" decoding="async" src="guide/panels-globe.jpg" width="936" height="586" alt="青色数字　此刻在这里"></button><figcaption><b>青色数字　此刻在这里</b><p>打开「观景地」时，星球上的光点和地点卡片会显示同组其他在线旅人的位置。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看琥珀色标记　有人到访"><img loading="lazy" decoding="async" src="guide/panels-trace.jpg" width="936" height="586" alt="琥珀色标记　有人到访"></button><figcaption><b>琥珀色标记　有人到访</b><p>旅人离开后，最近一次到访可以留在地图上。若对方有座驾，还能在站点发现一架停泊的飞机。</p></figcaption></figure></div><div class="foot" data-count="12 / 28"><p>每站一条，最长 24 小时。公共试玩由在线浏览器交换足迹，站点无人在线时不保证新访客能看到旧记录。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p13" aria-labelledby="title13"><div class="eyebrow"><b>13</b>房间　<span> /　芬兰 · 双浏览器联机实测</span></div>
+ <div class="bar"><h2 id="title13">一起探索，也能安静独处</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看全球同场　打开就能相遇"><img loading="lazy" decoding="async" src="guide/panels-room.jpg" width="936" height="586" alt="全球同场　打开就能相遇"></button><figcaption><b>全球同场　打开就能相遇</b><p>点「全球」或双人图标查看名单。可关闭全球同场，或者在自由模拟里新建四人私人房间。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看离线停泊　朋友留下的痕迹"><img loading="lazy" decoding="async" src="guide/panels-anchorage.jpg" width="936" height="586" alt="离线停泊　朋友留下的痕迹"></button><figcaption><b>离线停泊　朋友留下的痕迹</b><p>伙伴离开，原来的在线标记消失。左边标明「离线停泊」的飞机不会驾驶、移动或向你招手。</p></figcaption></figure></div><div class="foot" data-count="13 / 28"><p>默认每组最多 24 人。私人房间可跟随航线、同步天空。只把房间链接发给熟人，退出后按自己的设置返回。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p14" aria-labelledby="title14"><div class="eyebrow"><b>14</b>电台　<span> /　新西兰 · 蒂卡波湖</span></div>
+ <div class="bar"><h2 id="title14">让海浪轻一点，听见当地的夜晚</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看断流后　重试当地台"><img loading="lazy" decoding="async" src="guide/panels-desk-error.jpg" width="1280" height="762" alt="断流后　重试当地台"></button><figcaption><b>断流后　重试当地台</b><p>优先连当地和所在地区的电台，断流后自动尝试下一条。默认最多尝试五条，全部失败时点「重试」。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看按 M　调好两路声音"><img loading="lazy" decoding="async" src="guide/panels-desk-tune.jpg" width="1280" height="762" alt="按 M　调好两路声音"></button><figcaption><b>按 M　调好两路声音</b><p>「电台音量」调节目响度，「直播时环境音」调保留多少风声、海浪、脚步和引擎，默认 30%。</p></figcaption></figure></div><div class="foot" data-count="14 / 28"><p>只有直播真正播出，环境音才会降低。缓冲、静音或停止时自动恢复。两路设置分别记忆，点停止也会关闭自动播放。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p15" aria-labelledby="title15"><div class="eyebrow"><b>15</b>航向　<span> /　挪威 · 特罗姆瑟</span></div>
+ <div class="bar"><h2 id="title15">在空中选下一片夜色</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看正面　看着飞船迎面而来"><img loading="lazy" decoding="async" src="guide/panels-front.jpg" width="1280" height="762" alt="正面　看着飞船迎面而来"></button><figcaption><b>正面　看着飞船迎面而来</b><p>按 C 在跟随和正面之间切换，V 还可以切进座舱。两种机体都能升空，在空中按 F 随时变形。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看航线　点水滴打开目的地"><img loading="lazy" decoding="async" src="guide/panels-target.jpg" width="1280" height="762" alt="航线　点水滴打开目的地"></button><figcaption><b>航线　点水滴打开目的地</b><p>按风景、国家和航程选一站。选好后点「加速穿越」或按空格。想留点惊喜就用「随机观景地」。</p></figcaption></figure></div><div class="foot" data-count="15 / 28"><p>地面按 R 随机切换景观，飞行中按 R 扫描。向四周飞到边界，穿滴前往航向范围内最近的一站。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p16" aria-labelledby="title16"><div class="eyebrow"><b>16</b>扫描　<span> /　格陵兰 · 伊卢利萨特</span></div>
+ <div class="bar"><h2 id="title16">让飞船沿地标巡航</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看扫描　点亮当地地标"><img loading="lazy" decoding="async" src="guide/scan.jpg" width="1280" height="766" alt="扫描　点亮当地地标"></button><figcaption><b>扫描　点亮当地地标</b><p>起飞后按 R 或点「扫描」，地标上出现菱形和距离。选「环绕 · 冰山群」靠近它。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看星际　走近一颗带环行星"><img loading="lazy" decoding="async" src="guide/nebula.jpg" width="1280" height="766" alt="星际　走近一颗带环行星"></button><figcaption><b>星际　走近一颗带环行星</b><p>进入星云后，再次扫描，选靠近星环或环绕碎冰带。随时拨摇杆或按方向键接管。</p></figcaption></figure></div><div class="foot" data-count="16 / 28"><p>地球上每站都有不同的观景航线。自由模拟会保存自己的足迹，扫描过的地点会在地图卡片上显示星标。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p17" aria-labelledby="title17"><div class="eyebrow"><b>17</b>穿滴　<span> /　特罗姆瑟 → 潮汐星云</span></div>
+ <div class="bar"><h2 id="title17">一滴水里，藏着整片星云</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看天顶　持续向上飞"><img loading="lazy" decoding="async" src="guide/panels-sky.jpg" width="1280" height="762" alt="天顶　持续向上飞"></button><figcaption><b>天顶　持续向上飞</b><p>按住 E 或「上升」。接近天顶时出现一滴映着星云的水。松手可以停下观察，继续上升就能穿过去。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看座舱　贴近巨大的星环"><img loading="lazy" decoding="async" src="guide/cockpit.jpg" width="1280" height="766" alt="座舱　贴近巨大的星环"></button><figcaption><b>座舱　贴近巨大的星环</b><p>按 V 看座舱，用 Q 持续下降，穿过水滴回到出发地。点「返航」也可以回到熟悉的港口。</p></figcaption></figure></div><div class="foot" data-count="17 / 28"><p>游戏里的天体、地貌和飞行速度经过艺术处理。想听见飞过星环的声音，打开自然声，试一试太空里的加速。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p18" aria-labelledby="title18"><div class="eyebrow"><b>18</b>日照　<span> /　挪威 · 朗伊尔城 · 日照测试</span></div>
+ <div class="bar"><h2 id="title18">午夜有太阳，正午也有极夜</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看夏至　午夜太阳"><img loading="lazy" decoding="async" src="guide/polar-day.jpg" width="1040" height="640" alt="夏至　午夜太阳"></button><figcaption><b>夏至　午夜太阳</b><p>同一处矿道，六月的太阳彻夜留在地平线上方。即使预报网格有数值，明亮的天光也会淹没极光。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看冬至　极夜的正午"><img loading="lazy" decoding="async" src="guide/polar-night.jpg" width="1040" height="640" alt="冬至　极夜的正午"></button><figcaption><b>冬至　极夜的正午</b><p>十二月，正午的太阳仍在地平线下。天色随太阳高度变化，透出一层蓝光。</p></figcaption></figure></div><div class="foot" data-count="18 / 28"><p>两图使用相同的测试网格，展示日照差异。实时模式按预报时刻和经纬度现场计算，网格值不会随天色改写。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p19" aria-labelledby="title19"><div class="eyebrow"><b>19</b>林地　<span> /　地球 · 八片林地</span></div>
+ <div class="bar"><h2 id="title19">从地球走进一座森林</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看点「森林」　看此刻的昼夜"><img loading="lazy" decoding="async" src="guide/wood-map.jpg" width="1230" height="755" alt="点「森林」　看此刻的昼夜"></button><figcaption><b>点「森林」　看此刻的昼夜</b><p>打开「观景地」，切到森林。林地卡片标出当地时间。时差很大时，地球两侧会带你走进不同的天色。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看穿戴机甲　唤出穿梭水滴"><img loading="lazy" decoding="async" src="guide/panels-treehello.jpg" width="1160" height="690" alt="穿戴机甲　唤出穿梭水滴"></button><figcaption><b>穿戴机甲　唤出穿梭水滴</b><p>按 G 穿戴机甲。林中只能步行。点「穿梭」或按 X 唤出水滴，走进水滴就能抵达海洋。</p></figcaption></figure></div><div class="foot" data-count="19 / 28"><p>电脑支持 WASD 或方向键行走，Shift 加速，鼠标拖动环顾。手机左手滑动，右手控制视线。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p20" aria-labelledby="title20"><div class="eyebrow"><b>20</b>昼夜　<span> /　中国 · 九寨沟 · 时段模拟</span></div>
+ <div class="bar"><h2 id="title20">在同一条小径上等天黑</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看白天　树影落在浅溪上"><img loading="lazy" decoding="async" src="guide/wood-day.jpg" width="1040" height="640" alt="白天　树影落在浅溪上"></button><figcaption><b>白天　树影落在浅溪上</b><p>森林默认跟随当地太阳。点左下角的时钟，预览日间的光束。坐下后可以抬头看树冠。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看夜晚　沿流萤找水声"><img loading="lazy" decoding="async" src="guide/wood-night.jpg" width="1040" height="640" alt="夜晚　沿流萤找水声"></button><figcaption><b>夜晚　沿流萤找水声</b><p>再点一次时钟，入夜之后，萤火虫会在溪面和树根间亮起。第三次点击回到当地此刻。</p></figcaption></figure></div><div class="foot" data-count="20 / 28"><p>本地时间和日照由所选地点决定。树木、溪流和季节为艺术演绎。分享森林机位时，朋友会看到打开链接时的当地光线。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p21" aria-labelledby="title21"><div class="eyebrow"><b>21</b>转向　<span> /　挪威 · 特罗姆瑟 · 飞行扫描</span></div>
+ <div class="bar"><h2 id="title21">同一座港口，两条穿滴航线</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看朝北　飞向朗伊尔城"><img loading="lazy" decoding="async" src="guide/northbound.jpg" width="1280" height="766" alt="朝北　飞向朗伊尔城"></button><figcaption><b>朝北　飞向朗伊尔城</b><p>起飞后按 R 打开扫描仪。看罗盘，转向正北，读出下一站和航程。按 J 就能沿着当前方向巡航。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看朝南　飞向阿比斯库"><img loading="lazy" decoding="async" src="guide/southbound.jpg" width="1280" height="766" alt="朝南　飞向阿比斯库"></button><figcaption><b>朝南　飞向阿比斯库</b><p>原地调转机头朝南，水滴就会改去另一站。也可以自己按 W 飞到尽头，松手停在水滴前。</p></figcaption></figure></div><div class="foot" data-count="21 / 28"><p>同一航向内先去距离最近的站。穿过去后保持航向，继续直飞会绕开刚离开的城市。想原路返回就掉头。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p22" aria-labelledby="title22"><div class="eyebrow"><b>22</b>下潜　<span> /　新西兰 · 蒂卡波湖 → 微光海</span></div>
+ <div class="bar"><h2 id="title22">飞到湖面，把机头压低</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看水面　按住 Q 下降"><img loading="lazy" decoding="async" src="guide/water-gate.jpg" width="1040" height="640" alt="水面　按住 Q 下降"></button><figcaption><b>水面　按住 Q 下降</b><p>飞到湖面或可下潜的冰面，按住 Q 靠近水滴。点「扫描 → 潜入微光海」会自动飞到合适的位置。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看浅海　等鲸鱼从上方游过"><img loading="lazy" decoding="async" src="guide/ocean.jpg" width="1040" height="640" alt="浅海　等鲸鱼从上方游过"></button><figcaption><b>浅海　等鲸鱼从上方游过</b><p>穿滴后，座驾留在身边。抬头能看见海面，一头座头鲸从光里游过，鱼群在机翼旁分开。</p></figcaption></figure></div><div class="foot" data-count="22 / 28"><p>十五个站点有下潜航线。阿比斯库、费尔班克斯、朗伊尔城的当前场景没有合适的水面。愿意的话，从蒂卡波湖开始。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p23" aria-labelledby="title23"><div class="eyebrow"><b>23</b>深潜　<span> /　微光海 · 深海巡游</span></div>
+ <div class="bar"><h2 id="title23">把引擎放慢，靠近水母</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看深处　看水母亮起"><img loading="lazy" decoding="async" src="guide/jellyfish.jpg" width="1040" height="640" alt="深处　看水母亮起"></button><figcaption><b>深处　看水母亮起</b><p>继续下降，阳光越来越弱，留意仪表上的深度。按 J 或在扫描面板里选「水母花园」，慢慢绕行。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看座舱　跟着蓝光前进"><img loading="lazy" decoding="async" src="guide/garden.jpg" width="1040" height="640" alt="座舱　跟着蓝光前进"></button><figcaption><b>座舱　跟着蓝光前进</b><p>按 V 坐进驾驶舱。在水下也能按 F 变形，按 T 闪灯。按住 E 上浮或点「浮出」重回入水的位置。</p></figcaption></figure></div><div class="foot" data-count="23 / 28"><p>微光海是水滴连接的海洋幻境。摄影章节里的「海洋」仍然保留，可以静赏海面，也能一键前往下潜起点。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p24" aria-labelledby="title24"><div class="eyebrow"><b>24</b>宇宙　<span> /　中国 · 漠河 · 本地满员实测</span></div>
+ <div class="bar"><h2 id="title24">你的加入时间，决定下一次相遇</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看第一次满员　4 号宇宙"><img loading="lazy" decoding="async" src="guide/realm4.jpg" width="1080" height="766" alt="第一次满员　4 号宇宙"></button><figcaption><b>第一次满员　4 号宇宙</b><p>10:39 加入。1 + 0 + 3 + 9 = 13，再算 1 + 3 = 4。公共宇宙迎来第 25 人时，逐位相加至个位，进入 4 号。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看再次满员　13 号宇宙"><img loading="lazy" decoding="async" src="guide/realm13.jpg" width="1080" height="766" alt="再次满员　13 号宇宙"></button><figcaption><b>再次满员　13 号宇宙</b><p>当 4 号也迎来第 25 人时，按第一次相加的和分组。10:39 进入 13 号，10:49 的两次编号则是 5 和 14。</p></figcaption></figure></div><div class="foot" data-count="24 / 28"><p>仅显示同宇宙的旅人与短期足迹。同一页面重连沿用最初的时分。想和特定的朋友相遇，无论各自在哪个宇宙，都能邀请到私人房间。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p25" aria-labelledby="title25"><div class="eyebrow"><b>25</b>手记　<span> /　挪威 · 特罗姆瑟</span></div>
+ <div class="bar"><h2 id="title25">第一次来，从哪架机甲起飞</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看认出缩写　改玩城市挑战"><img loading="lazy" decoding="async" src="guide/panels-choose-city.jpg" width="1260" height="790" alt="认出缩写　改玩城市挑战"></button><figcaption><b>认出缩写　改玩城市挑战</b><p>XY 是其他旅人的座驾。点右侧的「改玩城市挑战」，请当地的机甲带你出发。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看读一页手记　认识棱镜"><img loading="lazy" decoding="async" src="guide/panels-travel-notes.jpg" width="1260" height="790" alt="读一页手记　认识棱镜"></button><figcaption><b>读一页手记　认识棱镜</b><p>海湾对岸那座教堂建于哪一年？先看线索，再翻开手记。输入年份后，选「验证并起飞」或「驾驶机甲」。</p></figcaption></figure></div><div class="foot" data-count="25 / 28"><p>十八站各有一道城市题。手记保存在游戏里，离线也能翻看。想知道更多，可以点「搜索」。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p26" aria-labelledby="title26"><div class="eyebrow"><b>26</b>光冠　<span> /　挪威 · 特罗姆瑟 · 自由模拟</span></div>
+ <div class="bar"><h2 id="title26">从港湾抬头，看极光汇向天顶</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看站在码头　打开极光强度"><img loading="lazy" decoding="async" src="guide/panels-crown-finder.jpg" width="1260" height="790" alt="站在码头　打开极光强度"></button><figcaption><b>站在码头　打开极光强度</b><p>点地名下方的「强度」。如果光太弱，按钮会先提示调至 78，点一下再抬头。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看仰望极光冠　按 U 回到原处"><img loading="lazy" decoding="async" src="guide/panels-aurora-crown.jpg" width="1260" height="790" alt="仰望极光冠　按 U 回到原处"></button><figcaption><b>仰望极光冠　按 U 回到原处</b><p>三层光幕在头顶交叠，光柱看起来像是汇在一点。点「返回原视角」就能望向刚才的港湾。</p></figcaption></figure></div><div class="foot" data-count="26 / 28"><p>十八站的汇聚方向随经纬度变化。这里用简化的地磁场模拟极光冠，仅用于自由模拟。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p27" aria-labelledby="title27"><div class="eyebrow"><b>27</b>寻车　<span> /　挪威 · 特罗姆瑟 · CK</span></div>
+ <div class="bar"><h2 id="title27">回头看，座驾还在原地</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看离舱散步　看距离和箭头"><img loading="lazy" decoding="async" src="guide/panels-look-away-third.jpg" width="1260" height="790" alt="离舱散步　看距离和箭头"></button><figcaption><b>离舱散步　看距离和箭头</b><p>座驾已经在身后。画面上方显示方位与距离。第一人称下，随行座驾离开视野时也会出现提示。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看按 L　望向座驾"><img loading="lazy" decoding="async" src="guide/panels-look-home-third.jpg" width="1260" height="790" alt="按 L　望向座驾"></button><figcaption><b>按 L　望向座驾</b><p>镜头绕到驾驶员身侧。想回到舱内就按 G，想再走一段，拖动画面换方向即可。</p></figcaption></figure></div><div class="foot" data-count="27 / 28"><p>打开地球再关闭，驾驶员和座驾各自留在原处。换到另一站时，随行座驾会停在当地的停机位。</p><a href="#home">回到开头 ↑</a></div></section>
+
+<section class="" id="p28" aria-labelledby="title28"><div class="eyebrow"><b>28</b>留影　<span> /　潮汐星云 · CK</span></div>
+ <div class="bar"><h2 id="title28">把这片星云寄给朋友</h2><button class="act compare">滑动对照</button></div><div class="pair">
+<figure><button class="still" aria-label="放大看按 K　拍下旅程"><img loading="lazy" decoding="async" src="guide/panels-ck-stars.jpg" width="1830" height="1147" alt="按 K　拍下旅程"></button><figcaption><b>按 K　拍下旅程</b><p>切到正面视角，点「拍照」。保存的 PNG 不带操作按钮，个人铭牌只显示缩写。</p></figcaption></figure>
+<figure><button class="still" aria-label="放大看只留风景　让飞船离开画面"><img loading="lazy" decoding="async" src="guide/panels-quiet-stars.jpg" width="1830" height="1147" alt="只留风景　让飞船离开画面"></button><figcaption><b>只留风景　让飞船离开画面</b><p>看看刚才被机翼遮住的碎冰。还可以关掉地名题签，保留一张没有文字的星空。</p></figcaption></figure></div><div class="foot" data-count="28 / 28"><p>地面、森林、飞行、下潜和星云都能拍照。图片在本机生成，保存或分享由你决定。</p><a href="#home">回到开头 ↑</a></div></section>
+<footer><span>滴球　 /　 游戏内实拍 · 公开图解</span><a class="kick" target="_blank" rel="noopener" href="./">现在出发 ↗</a></footer>
+<dialog id="loupe" aria-labelledby="caption">
+<div class="actions"><p id="caption"></p><button class="act" id="close" autofocus>关闭 ×</button></div>
+<div id="screen"><img id="first" alt=""><img id="second" alt=""><i id="divider"></i></div>
+<div id="blend"><button id="left"></button><input type="range" min="0" max="100" value="50" id="line" aria-label="调整两幅画面的分界线"><button id="right"></button></div></dialog>
+<dialog id="directory" aria-labelledby="directoryTitle">
+ <div class="actions"><strong id="directoryTitle">逐屏对照　/　目录</strong><button class="act" id="dismiss" autofocus>关闭 ×</button></div>
+ <div id="paths"></div>
+</dialog>
+</main><script>const by=id=>document.getElementById(id),modal=by('loupe'),screenBox=by('screen'),range=by('line');
+function setSplit(v){range.value=v;screenBox.style.setProperty('--pct',v+'%')}
+function display(node,imgs){
+ const compare=imgs.length>1;
+ const label=compare?node.closest('section').querySelector('h2').innerText:imgs[0].alt;
+ by('caption').textContent=label;
+ by('second').hidden=by('divider').hidden=by('blend').hidden=!compare;
+ by('first').src=imgs[0].src;
+ by('first').alt=imgs[0].alt;
+ if(compare){
+  by('second').src=imgs[1].src;
+  by('second').alt=imgs[1].alt;
+  by('left').textContent=imgs[0].alt.split('　')[0];
+  by('right').textContent=imgs[1].alt.split('　')[0];
+  setSplit(50);
+ }
+ screenBox.classList.toggle('split',compare);modal.showModal();
+ if(compare)range.focus({preventScroll:true});
+}
+for(const b of document.querySelectorAll('.still'))b.onclick=()=>{
+ const visible=Array.from(b.querySelectorAll('img')).filter(img=>img.offsetWidth>0);
+ display(b,visible);
+};
+for(const b of document.querySelectorAll('.compare'))b.onclick=()=>display(b,b.closest('section').querySelectorAll('.still img'));
+document.querySelector('.swap').onclick=function(){
+ const jets=this.closest('section').classList.toggle('jets');
+ this.textContent=jets?'看机甲':'看飞行器';
+ this.setAttribute('aria-pressed',jets);
+};
+range.oninput=()=>setSplit(range.value);
+by('left').onclick=()=>setSplit(100);
+by('right').onclick=()=>setSplit(0);
+by('close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclose=()=>{by('first').removeAttribute('src');by('second').removeAttribute('src')};
+const nav=document.querySelector('nav');
+function anchor(){
+ const current=Array.from(document.querySelectorAll('section')).filter(el=>el.getBoundingClientRect().top<innerHeight*.4).pop();
+ for(const a of nav.querySelectorAll('a')){
+  const active=current&&a.hash==='#'+current.id;
+  if(active&&!a.classList.contains('here')&&nav.scrollWidth>nav.clientWidth){
+    nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;
+  }
+  a.classList.toggle('here',!!active);
+  if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('scroll',anchor,{passive:true});
+window.addEventListener('load',anchor);
+// A short path to the last panels even on a narrow phone.
+const directory=by('directory');
+const routes=[
+  ['出发与操控',[1,2,3,4,5,19,20]],
+  ['驾驶与变形',[6,7,25,8,9,27,15]],
+  ['追光与穿越',[26,18,21,16,17,22,23]],
+  ['同行与留影',[10,11,12,13,24,14,28]]
+];
+for(const [label,ids] of routes){
+  const list=document.createElement('div'),heading=document.createElement('strong');
+  heading.textContent=label;list.append(heading);
+  for(const id of ids){
+    const a=document.createElement('a'),number=document.createElement('span');
+    a.href='#p'+id;
+    number.textContent=String(id).padStart(2,'0');
+    a.append(number,by('title'+id).textContent);
+    a.onclick=()=>{
+      directory.close();
+      if(location.hash===a.hash)by('p'+id).scrollIntoView();
+    };
+    list.append(a);
+  }
+  by('paths').append(list);
+}
+by('index').onclick=()=>{
+  const active=nav.querySelector('.here')?.hash;
+  for(const a of by('paths').querySelectorAll('a')){
+    if(active===a.hash)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  directory.showModal();
+  directory.scrollTop=0;
+};
+by('dismiss').onclick=()=>directory.close();
+directory.addEventListener('click',e=>{if(e.target===directory)directory.close()});
+let dragId=null;
+function dragSplit(e){
+  if(dragId!==e.pointerId)return;
+  const box=screenBox.getBoundingClientRect();
+  setSplit(Math.max(0,Math.min(100,Math.round(100*(e.clientX-box.x)/box.width))));
+}
+screenBox.onpointerdown=e=>{
+ if(!screenBox.classList.contains('split')||e.button!==0||!e.isPrimary)return;
+ dragId=e.pointerId;
+ screenBox.setPointerCapture(dragId);dragSplit(e);
+};
+screenBox.onpointermove=dragSplit;
+screenBox.onlostpointercapture=()=>{dragId=null};
+</script></body></html>
