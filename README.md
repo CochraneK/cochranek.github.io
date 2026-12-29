@@ -2,7 +2,11 @@
 
 [打开项目集](https://cochranek.github.io/) · [各国近现代史](https://cochranek.github.io/history-country/countries/) · [药枢](https://cochranek.github.io/neuropharm/) · [CRIS](https://cochranek.github.io/cris/) · [微信读书](https://cochranek.github.io/we-read/)
 
-[![越南近现代史 · 奠边府运粮途中，AI 插画](covers/vietnam.webp)](https://cochranek.github.io/history-country/)
+[![各国近现代史、药枢、性别角色探索和微信读书](covers/projects.jpg)](https://cochranek.github.io/)
+
+在[项目集](https://cochranek.github.io/)点封面进入作品，点右上角的「预览」查看真实界面。可用左右方向键或在手机上横滑切换截图。
+
+## 各国近现代史
 
 《越南近现代史》收录 11 章、468 条原文。可以从 1954 年的奠边府读起，也可以[返回序章](https://cochranek.github.io/history-country/#view=read&id=e6819097dbe3e4)。
 
@@ -25,6 +29,8 @@
 | CRIS | `main` | [`cris/`](cris/) | [性别角色探索测验](https://cochranek.github.io/cris/) |
 
 成品没有变化时，工作流会跳过提交。请在源仓库修正内容，直接编辑同步目录的改动可能在下次发布时被覆盖。项目集首页、封面和公共导航在这里维护。微信读书只收录链接，无需复制网页或数据。
+
+四幅封面由 AI 生成。界面预览是公开页面的静态截图，数据以各项目当前页面为准。页面大改版时，请更新 [`covers/screens/`](covers/screens/) 中对应的截图。切勿使用登录信息、真实测验答卷或个人令牌。分享图 [`covers/projects.jpg`](covers/projects.jpg) 用于本页和社交平台。
 
 ## 分享和引用
 

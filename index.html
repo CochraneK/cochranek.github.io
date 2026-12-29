@@ -3,123 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ed">
-  <meta name="description" content="从各国近现代史读到个人阅读档案，体验药枢学习工具和 CRIS 性别角色探索测验。">
+  <meta name="theme-color" content="#fcfcfb">
+  <meta name="description" content="读越南近现代史原文，用药枢学精神药理，体验 CRIS 性别角色测验，或翻翻我的微信读书档案。">
   <link rel="canonical" href="https://cochranek.github.io/">
   <link rel="icon" href="./compass.svg" type="image/svg+xml">
   <meta property="og:title" content="CochraneK · 项目集">
-  <meta property="og:image" content="https://cochranek.github.io/history-country/preview.jpg">
+  <meta property="og:description" content="各国近现代史、药枢、CRIS 性别角色探索与微信读书档案。">
+  <meta property="og:image" content="https://cochranek.github.io/covers/projects.jpg">
+  <meta property="og:image:alt" content="各国近现代史、药枢、性别角色探索与微信读书四幅封面">
   <meta property="og:url" content="https://cochranek.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
   <title>CochraneK · 项目集</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper:#f8f5ed; --ink:#102e34; --muted:#565e58; --red:#983726; --rule:#c8c6b9;
-      --serif:Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;
+      color-scheme:light;
+      --ink:#171e24; --subtle:#565f67; --rule:#dde0e1; --accent:#096661;
       font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
-      background:var(--paper); color:var(--ink)
+      color:var(--ink); background:#fcfcfb;
     }
     * {box-sizing:border-box}
-    body {width:min(1160px,90%);margin:0 auto}
-    h1,h2,p,figure {margin:0}
-    a {color:inherit;text-decoration:none}
-    a:focus-visible {outline:3px solid var(--red);outline-offset:4px}
-    a:hover {color:var(--red)}
-    header,footer,.brand,.heading,.primary,.quick,.quick a,.downloads {display:flex;align-items:center}
-    header,footer,.heading,.quick a {justify-content:space-between}
-    header {border-bottom:1px solid var(--ink);padding:18px 0 16px;gap:10px}
+    body {max-width:1184px;width:90%;margin:auto}
+    h1,h2,p {margin:0}
+    a,button {color:inherit;text-decoration:none}
+    button {border:0;padding:0;cursor:pointer;font:inherit}
+    a:hover {color:var(--accent)}
+    :focus-visible {outline:3px solid #0079bd;outline-offset:4px}
+    svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    header,.brand,.index,.github,.project,.action,.extra,footer,footer nav {display:flex;align-items:center}
+    header {gap:clamp(24px,4.2vw,70px);padding:20px 0;border-bottom:1px solid var(--rule)}
     .brand {gap:10px}
-    .brand strong {font:700 24px/1.2 Georgia,serif;letter-spacing:-.5px}
-    h1 {font:500 15px/1.5 var(--serif);padding-left:14px;margin-left:4px;border-left:1px solid var(--rule);letter-spacing:.1em}
-    header a {font-size:14px;padding:10px 0}
-    .index {display:flex;align-items:center;gap:clamp(18px,3vw,46px);margin-left:auto;margin-right:3vw}
-    .index a {display:inline-flex;align-items:center;min-height:44px}
-    .index a:hover,.project:hover h2 {color:var(--red)}
-    .heading {font-size:14px;color:var(--muted);padding:18px 0 8px;gap:8px}
-    .catalog {display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink)}
-    .section {color:var(--red);font-weight:600;letter-spacing:.1em}
-    .section b {font:italic 18px Georgia,serif;margin-right:13px}
-    .hero {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(342px,31vw,410px);background:#f9eddc;overflow:hidden}
-    .hero img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% center;z-index:-2}
-    .hero:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbefdc 0%,#fbefdcfa 25%,#fbefdcdf 32%,transparent 49%)}
-    .copy {padding:42px 0 42px clamp(28px,4.4vw,64px)}
-    .label {font:600 14px/1.5 var(--serif);letter-spacing:.16em;color:var(--red);display:flex;align-items:center;gap:12px}
-    .label:before {content:"";width:28px;height:1px;background:currentColor}
-    h2 {font:700 clamp(36px,4.55vw,61px)/1.3 var(--serif);color:#142f33;margin:16px 0}
-    .intro {font:500 clamp(16px,1.4vw,19px)/1.9 var(--serif);color:#313b37}
-    .primary {width:fit-content;gap:26px;font-weight:600;letter-spacing:.04em;background:#144a51;color:#fffaf1;padding:12px 23px;margin-top:30px;border-radius:3px}
-    .primary:hover {background:var(--red);color:#fffaf1}
-    .arrow {font:22px Georgia,serif}
-    figcaption {position:absolute;right:14px;bottom:12px;font-size:12px;padding:3px 9px;color:#fffaf3;background:#163537df}
-    .quick {padding:21px 0;border-bottom:1px solid var(--rule);gap:0}
-    .quick a {flex:1;gap:12px;padding:6px clamp(18px,3.15vw,50px);border-left:1px solid var(--rule)}
-    .quick a:first-child {padding-left:0;border:0}
-    .quick a:last-child {padding-right:0}
-    .quick svg {width:29px;height:29px;flex:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
-    .quick strong {display:block;font:700 20px/1.5 var(--serif)}
-    .quick small {display:block;font-size:14px;color:var(--muted);margin-top:4px}
-    .quick .arrow {margin-left:auto}
-    footer {font-size:14px;color:var(--muted);gap:12px;flex-wrap:wrap;padding:7px 0 17px}
-    .downloads {flex-wrap:wrap;gap:22px}
-    .downloads a {padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--rule)}
-    .downloads a:hover {color:var(--red);text-decoration-color:currentColor}
-    .projects {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);padding:0 0 44px}
-    .project {border-top:2px solid var(--ink);padding:16px 2px 22px;display:flex;flex-direction:column;align-items:stretch;transition:border-color .18s}
-    .project:hover {border-color:var(--red)}
-    .project .section {font-size:13px}
-    .project h2 {font-size:clamp(23px,2.5vw,30px);margin:11px 0 8px}
-    .project h2 small {font:italic 17px/1.2 Georgia,serif;color:var(--muted)}
-    .project p {font:16px/1.8 var(--serif);margin-bottom:18px}
-    .project .go {display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin-top:auto}
-    .project .arrow {color:var(--red);transition:transform .18s}
-    .project:hover .arrow {transform:translateX(4px)}
-    .project .motif {width:100%;height:auto;display:block;margin-bottom:18px}
-    @media(prefers-reduced-motion:reduce){.project,.project .arrow{transition:none}}
-    @media(max-width:920px) {
-      .hero:before {background:linear-gradient(90deg,#fbefdc 0%,#fbefdcee 38%,transparent 65%)}
-      .hero img {object-position:42% center}
-      .quick a {padding:2px 15px;gap:9px}
-      .quick small {font-size:12px}
-      .quick svg {width:23px}
+    .brand strong {font:bold 25px/1.2 Georgia,serif;letter-spacing:-.6px}
+    h1 {font-size:15px;line-height:1.3;letter-spacing:.06em;font-weight:500;padding-left:14px;margin-left:5px;border-left:1px solid #c1c6c7}
+    .index {gap:clamp(18px,2.9vw,44px);margin-left:auto}
+    .index a,.github,footer a {font-size:14px;font-weight:500;line-height:24px;padding-block:10px}
+    .github {gap:6px}
+    .github svg {width:15px}
+    .projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px);margin:32px auto 52px}
+    article {position:relative}
+    #history {--accent:#15536b}
+    #pharm {--accent:#05776b}
+    #cris {--accent:#9e3778}
+    #books {--accent:#985025}
+    .cover {aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#eef1f1}
+    .cover img {display:block;object-fit:cover;width:100%;height:100%}
+    #history .cover img {object-position:88% 50%}
+    .preview {
+      display:none;align-items:center;gap:6px;position:absolute;z-index:1;right:14px;top:14px;
+      font-size:13px;font-weight:600;line-height:1;background:rgba(255,255,255,.92);color:#222a31;
+      padding:10px 14px;border-radius:24px;box-shadow:0 1px 8px #1f252916;backdrop-filter:blur(10px);
     }
-    @media(max-width:740px) {
-      body {width:90%}
-      header {padding:12px 0 0;flex-wrap:wrap;gap:0}
-      .index {order:3;margin:0;width:100%;justify-content:space-between;gap:6px;border-top:1px solid var(--rule);margin-top:7px}
-      .index a {font-size:13px}
+    .can-preview .preview {display:inline-flex}
+    .preview svg {width:17px;height:17px}
+    .preview:is(:focus-visible,:hover) {background:#fff;color:var(--accent)}
+    .preview:before {content:"";position:absolute;inset:-4px}
+    h2 {font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.35;margin:17px 0 7px}
+    .project {gap:10px;flex-wrap:wrap}
+    .project:after {content:"";position:absolute;inset:0;border-radius:14px}
+    .project:focus-visible {outline:none}
+    .project:focus-visible:after {outline:3px solid #0079bd;outline-offset:6px}
+    .project small {font:500 15px/1.3 system-ui,sans-serif;color:var(--subtle);letter-spacing:0}
+    .action {margin-left:auto;gap:6px;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:0}
+    article p {color:var(--subtle);font-size:15px;line-height:1.7;text-wrap:pretty}
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .cover img {transition:transform .42s cubic-bezier(.2,.68,.18,1)}
+      .action svg,.preview {transition:transform .2s ease}
+      article:hover .cover img {transform:scale(1.028)}
+      .project:hover svg {transform:translateX(3px)}
+      .preview:hover {transform:translateY(-2px)}
+    }
+    footer {border-top:1px solid var(--rule);justify-content:space-between;padding:20px 0 30px;gap:14px;flex-wrap:wrap;color:var(--subtle)}
+    footer nav {gap:0 24px;flex-wrap:wrap}
+    footer strong {font-size:14px;color:var(--ink)}
+    footer small {font-size:12px}
+    /* 预览只在用户打开时加载，按屏幕宽度切换真实的桌面版和手机版截图。 */
+    body:has(dialog[open]) {overflow:hidden}
+    dialog {padding:0;border:0;background:transparent;color:white;margin:auto;width:min(1080px,94vw);max-width:none;max-height:96vh;max-height:96dvh}
+    dialog.portrait {width:min(438px,94vw)}
+    dialog::backdrop {background:rgba(10,14,19,.9);backdrop-filter:blur(12px)}
+    .bar,.bar button,.bar a,.switcher {display:flex;align-items:center}
+    .bar {gap:16px;height:58px;padding-left:5px}
+    .bar h2 {font-size:17px;margin:0}
+    .bar a {margin-left:auto;font-size:14px;gap:6px;min-height:44px}
+    .bar a:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .bar button {justify-content:center;width:44px;height:44px;border-radius:50%;background:#ffffff1c}
+    .bar button:hover,.switcher button:hover {background:#ffffff36}
+    .bar svg {width:20px;height:20px}
+    dialog :focus-visible {outline-color:white;outline-offset:1px}
+    .stage {display:grid;place-items:center;height:min(74vw,calc(96vh - 132px));height:min(74vw,calc(96dvh - 132px));min-height:100px;touch-action:pan-y pinch-zoom}
+    .portrait .stage {height:min(900px,calc(96vh - 132px));height:min(900px,calc(96dvh - 132px))}
+    .stage picture {display:contents}
+    .stage img {max-width:100%;max-height:100%;border-radius:10px;min-height:0;min-width:0;object-fit:contain}
+    .switcher {height:68px;gap:6px;justify-content:center}
+    .switcher button {font-size:14px;padding:9px 16px;color:white;background:transparent;border-radius:24px;min-height:42px}
+    .switcher [aria-pressed="true"],.switcher [aria-pressed="true"]:hover {color:var(--ink);background:white}
+    @media(max-width:900px) {
+      header {gap:18px}
+      .brand strong {font-size:22px}
+      .index {gap:16px}
+      .action {font-size:13px;gap:4px}
+      .project {gap:7px}
+      .project small {font-size:13px}
+      .projects {margin-top:24px;row-gap:30px}
+      article p {font-size:14px}
+      .preview {top:10px;right:10px;padding:9px 12px}
+      footer nav {gap:0 18px}
+    }
+    @media(max-width:760px) {
+      body {width:min(91%,570px)}
+      header {justify-content:space-between;flex-wrap:wrap;gap:7px;padding:16px 0 0}
+      .brand img {width:29px;height:29px}
       .brand {gap:7px}
-      .brand img {width:28px;height:28px}
-      .brand strong {font-size:20px}
-      h1 {font-size:14px;margin:0;padding-left:8px}
-      .heading {padding:8px 0 5px;font-size:13px}
-      .hero {display:block;min-height:0;padding-bottom:clamp(185px,51vw,300px)}
-      .hero img {top:auto;height:clamp(217px,58vw,340px);object-position:77% bottom}
-      .hero:before {background:linear-gradient(180deg,#fbefdc 0%,#fbefdc 44%,transparent 70%)}
-      .copy {padding:25px clamp(18px,6vw,39px) 0}
-      .label {font-size:13px}
-      h2 {margin:10px 0;font-size:clamp(31px,8.3vw,47px)}
-      .intro {font-size:16px;line-height:1.7}
-      .primary {gap:17px;margin-top:17px;padding:10px 17px;font-size:15px}
-      figcaption {right:7px;bottom:7px}
-      .quick {display:block;padding:5px 0}
-      .quick a {border:0;border-top:1px solid var(--rule);gap:14px}
-      .quick a,.quick a:first-child,.quick a:last-child {padding:15px 3px}
-      .quick strong {font-size:18px}
-      .quick small {margin-top:1px;font-size:13px}
-      .quick svg {width:26px}
-      footer {padding:10px 0 20px;gap:6px}
-      .downloads {gap:15px}
-      .projects {grid-template-columns:1fr;gap:0;padding-bottom:14px}
-      .project {display:block;position:relative;padding:18px 0 21px}
-      .project h2 {font-size:24px;margin:8px 0}
-      .project p {font-size:15px;margin-bottom:8px;max-width:31em}
-      .project .motif {width:35%;max-width:155px;float:right;margin:0 0 6px 8px}
-      .project h2 small {display:none}
+      h1 {font-size:14px;padding-left:10px}
+      .index {width:100%;order:3;justify-content:space-between;gap:4px}
+      .index a {font-size:13px}
+      .projects {grid-template-columns:1fr;margin:20px auto 32px}
+      .cover {border-radius:12px}
+      h2 {font-size:22px;margin:13px 0 5px}
+      .project small {font-size:14px}
+      footer {padding-top:14px}
+      footer nav {gap:0 16px}
+      .stage {height:min(900px,calc(96vh - 132px));height:min(900px,calc(96dvh - 132px))}
     }
-    @media(max-width:360px) {header a{font-size:13px}.brand strong{font-size:18px}.heading{font-size:12px}.section b{margin-right:6px}.intro{font-size:14px}}
+    @media(max-width:360px) {
+      .brand strong {font-size:19px}
+      .github,.index a {font-size:12px}
+      h2 {font-size:20px}
+      .project small {font-size:12px}
+      .action {font-size:12px;gap:2px}
+      .switcher button {padding:8px 10px;font-size:13px}
+      .bar {gap:7px}
+      .bar h2 {font-size:15px}
+    }
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
   <header>
     <div class="brand"><img src="./compass.svg" width="34" height="34" alt=""><strong>CochraneK</strong><h1>项目集</h1></div>
     <nav class="index" aria-label="作品直达">
@@ -128,95 +149,162 @@
       <a href="./cris/">CRIS</a>
       <a href="./we-read/">微信读书</a>
     </nav>
-    <a href="https://github.com/CochraneK">GitHub ↗</a>
+    <a class="github" href="https://github.com/CochraneK">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </header>
-  <main>
-    <article aria-labelledby="vietnam">
-      <div class="heading"><span class="section"><b>01</b>各国近现代史</span><a class="catalog" href="./history-country/countries/">国家目录 <span aria-hidden="true">→</span></a></div>
-      <figure class="hero">
-        <img src="./covers/vietnam.webp" alt="群山环绕的稻田间，几位运粮人推着满载的自行车。" width="2172" height="724" fetchpriority="high">
-        <div class="copy">
-          <p class="label">越南卷 · 11 章 · 468 条原文</p>
-          <h2 id="vietnam">越南近现代史</h2>
-          <p class="intro">1954 年的奠边府，<br>粮食是怎样运进山谷的？</p>
-          <a class="primary" href="./history-country/">开始阅读 <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <figcaption>奠边府 · AI 插画</figcaption>
-      </figure>
-      <nav class="quick" aria-label="越南近现代史阅读入口">
-        <a href="./history-country/#view=timeline">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 3v22m5-19h14m-14 8h10m-10 8h14"/><path stroke-width="4" d="M5 6h0m0 8h0m0 8h0"/></svg>
-          <span><strong>连续年表</strong><small>按原书顺序通读全卷</small></span><span class="arrow" aria-hidden="true">→</span>
+  <main class="projects">
+    <article id="history" aria-labelledby="history-name">
+      <div class="cover">
+        <img src="./covers/vietnam.webp" width="2172" height="724" alt="奠边府山谷里，运粮人推着装满粮食的自行车穿过稻田。" fetchpriority="high">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览各国近现代史界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./history-country/">
+          <span id="history-name">各国近现代史</span> <small>越南卷</small>
+          <span class="action">开始阅读<svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
-        <a href="./history-country/#view=map&amp;place=奠边府">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m2 6 8-3 8 3 8-3v19l-8 3-8-3-8 3zM10 3v19m8-16v19"/></svg>
-          <span><strong>地图探索</strong><small>定位奠边府，查看相关原文</small></span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="./history-country/#person=胡志明">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="9" r="5"/><path d="M2 24c0-5 3-8 9-8s9 3 9 8m-1-19a5 5 0 0 1 0 9m2 3c3 1 5 3 5 7"/></svg>
-          <span><strong>人物索引</strong><small>从胡志明读起</small></span><span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
-      <footer>
-        <a href="./history-country/vn/">越南卷 · 独立入口 ↗</a>
-        <div class="downloads">
-          <a href="./history-country/downloads/vietnam.html" download>离线阅读器 ↓</a>
-          <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>
-        </div>
-      </footer>
+      </h2>
+      <p>沿地图和连续年表，读越南卷 11 章、468 条原文。</p>
     </article>
-    <section class="projects" aria-label="更多作品">
-      <a class="project" href="./neuropharm/">
-        <svg class="motif" viewBox="0 0 340 112" aria-hidden="true">
-          <rect width="340" height="112" fill="#d9e9df"/>
-          <g fill="none" stroke="#77a799" stroke-width="1.3">
-            <path d="M8 74L50 50l38 22 0 40M50 50V8M87 72l37-21m96 18 43-25 39 22 37-21M263 44V0M302 66v46"/>
-            <circle cx="50" cy="50" r="6" fill="#f8f5ed"/><circle cx="87" cy="72" r="5" fill="#367368"/>
-            <circle cx="263" cy="44" r="6" fill="#367368"/><circle cx="302" cy="66" r="7" fill="#f8f5ed"/>
-          </g>
-          <g transform="translate(170 56) rotate(-30)">
-            <rect x="-57" y="-21" width="114" height="42" rx="21" fill="#f8f5ed" stroke="#194e49" stroke-width="2"/>
-            <path d="M0-21h36a21 21 0 0 1 0 42H0Z" fill="#245f55"/>
-            <path d="M10-12h24q9 0 12 6" stroke="#a8d3bf" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <path d="M-30-8v16m-8-8h16" stroke="#a33d27" stroke-width="4" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <span class="section"><b>02</b>学习工具</span>
-        <h2>药枢 <small>NeuroPharm</small></h2>
-        <p>查阅精神药理知识，用闪卡安排复习，再通过情境题检查掌握程度。</p>
-        <span class="go">进入学习 <span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-      <a class="project" href="./cris/">
-        <svg class="motif" viewBox="0 0 340 112" aria-hidden="true">
-          <rect width="340" height="112" fill="#e4e3f0"/>
-          <ellipse cx="141" cy="60" rx="66" ry="35" transform="rotate(-21 141 60)" fill="#7393a6" opacity=".45"/>
-          <ellipse cx="199" cy="49" rx="66" ry="35" transform="rotate(22 199 49)" fill="#cc6e61" opacity=".43"/>
-          <path d="M10 56h320M170 7v98" stroke="#625979" stroke-dasharray="4 4"/>
-          <g fill="#244e63"><circle cx="115" cy="68" r="5"/><circle cx="127" cy="39" r="3"/><circle cx="66" cy="66" r="3"/><circle cx="193" cy="61" r="4"/><circle cx="147" cy="79" r="3"/><circle cx="211" cy="80" r="3"/></g>
-          <g fill="#a23d32"><circle cx="222" cy="45" r="5"/><circle cx="247" cy="63" r="3"/><circle cx="179" cy="30" r="3"/><circle cx="143" cy="49" r="3"/><circle cx="261" cy="34" r="3"/></g>
-          <circle cx="191" cy="43" r="10" fill="#fffaf1" stroke="#573c63" stroke-width="2"/><circle cx="191" cy="43" r="4" fill="#573c63"/>
-        </svg>
-        <span class="section"><b>03</b>自我探索</span>
-        <h2>性别角色探索 <small>CRIS</small></h2>
-        <p>回答 50 道题，在四象限图中看看自己怎样描述果断与共情。</p>
-        <span class="go">开始测验 <span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-      <a class="project" href="./we-read/">
-        <svg class="motif" viewBox="0 0 340 112" aria-hidden="true">
-          <rect width="340" height="112" fill="#f3dfc0"/>
-          <circle cx="199" cy="46" r="33" fill="#cf6942"/>
-          <path d="M33 95h274" stroke="#bd9365" stroke-width="1.5"/>
-          <path d="M79 48q46-5 91 18 45-23 91-18v43q-46-5-91 5-45-10-91-5Z" fill="#244c48"/>
-          <path d="M90 30q44 1 80 28 36-27 80-28v51q-45-1-80 12-35-13-80-12Z" fill="#fff8df" stroke="#594538" stroke-width="1.8"/>
-          <path d="M170 58v35M103 45q26 3 53 18m-53-7q26 2 53 16m-53-5q23 1 33 6m48-10q26-15 53-18m-53 27q26-14 53-16m-37 19q15-6 37-8" fill="none" stroke="#ab825a" stroke-width="1.6"/>
-          <path d="M214 39l12-4v38l-6-4-6 8Z" fill="#ac482c"/>
-        </svg>
-        <span class="section"><b>04</b>个人档案</span>
-        <h2>微信读书 <small>WeRead</small></h2>
-        <p>翻看我的书架、阅读日历与投入时间，看看这些年兴趣怎样变化。</p>
-        <span class="go">浏览阅读档案 <span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-    </section>
+    <article id="pharm" aria-labelledby="pharm-name">
+      <div class="cover">
+        <img src="./covers/neuropharm.webp" width="1280" height="720" alt="青绿色透明胶囊里，一枚金色神经元伸出细密的枝杈。" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览药枢界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./neuropharm/">
+          <span id="pharm-name">药枢</span> <small>NeuroPharm</small>
+          <span class="action">进入学习<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>查精神药理知识，用闪卡复习，再做几道情境题。</p>
+    </article>
+    <article id="cris" aria-labelledby="cris-name">
+      <div class="cover">
+        <img src="./covers/cris.webp" width="1280" height="720" alt="粉紫色夜空下，两道侧影彼此交叠，发间有花朵和火焰。" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览性别角色探索界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./cris/">
+          <span id="cris-name">性别角色探索</span> <small>CRIS</small>
+          <span class="action">开始测验<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>回答 50 道题，在四象限图上看看自己的果断与共情。</p>
+    </article>
+    <article id="books" aria-labelledby="books-name">
+      <div class="cover">
+        <img src="./covers/we-read.webp" width="1280" height="720" alt="窗边的书脊像一列柱状图，摊开的书后挂着阅读热力日历。" decoding="async">
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="预览微信读书界面"><svg aria-hidden="true"><use href="#eye"/></svg>预览</button>
+      </div>
+      <h2>
+        <a class="project" href="./we-read/">
+          <span id="books-name">微信读书</span> <small>个人阅读档案</small>
+          <span class="action">翻阅档案<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </h2>
+      <p>翻翻我的书架和阅读日历，看看哪一年读得最多。</p>
+    </article>
   </main>
+  <footer>
+    <nav aria-label="各国近现代史常用入口">
+      <strong><a href="./history-country/vn/">越南卷</a></strong>
+      <a href="./history-country/#view=timeline">连续年表</a>
+      <a href="./history-country/#view=map&amp;place=奠边府">地图探索</a>
+      <a href="./history-country/#person=胡志明">人物索引</a>
+      <a href="./history-country/downloads/vietnam.html" download>离线阅读器 ↓</a>
+      <a href="./history-country/downloads/timeline.pdf">年表 PDF ↗</a>
+      <a href="./history-country/countries/">国家目录 →</a>
+    </nav>
+    <small>封面由 AI 生成 · 界面为项目截图</small>
+  </footer>
+  <dialog id="viewer" aria-labelledby="title">
+    <div class="bar">
+      <h2 id="title"></h2>
+      <a id="visit"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" aria-label="关闭预览" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="stage" aria-live="polite"></div>
+    <div class="switcher" role="group" aria-label="切换界面"></div>
+  </dialog>
+  <script>
+    const gallery = {
+      history: {
+        title: "越南近现代史", responsive: true,
+        shots: [["叙事阅读", "vn-read"], ["地图探索", "vn-map"], ["连续年表", "vn-timeline"]]
+      },
+      pharm: { title: "药枢", shots: [["药物检索", "neuro-library"], ["记忆闪卡", "neuro-study"]] },
+      cris: { title: "性别角色探索", shots: [["测验介绍", "cris-welcome"], ["答题界面", "cris-questions"]] },
+      books: {
+        title: "微信读书档案", responsive: true,
+        shots: [["阅读热力图", "wr-calendar"], ["阅读时钟", "wr-clock"]]
+      }
+    };
+    const viewer = document.querySelector("#viewer");
+    const visit = document.querySelector("#visit");
+    const stage = viewer.querySelector(".stage");
+    const switcher = viewer.querySelector(".switcher");
+    let current, index, touch;
+
+    function showShot(i) {
+      index = (i + current.shots.length) % current.shots.length;
+      const [label, file] = current.shots[index];
+      const picture = document.createElement("picture");
+      if (current.responsive) {
+        const mobile = document.createElement("source");
+        mobile.media = "(max-width:760px) and (orientation:portrait)";
+        mobile.srcset = "./covers/screens/" + file + "-mobile.webp";
+        picture.append(mobile);
+      }
+      const image = new Image();
+      image.alt = current.title + " · " + label + "截图";
+      picture.append(image);
+      image.src = "./covers/screens/" + file + ".webp";
+      stage.replaceChildren(picture);
+      Array.from(switcher.children).forEach((b, j) => b.setAttribute("aria-pressed", j === index));
+    }
+
+    function openPreview(article) {
+      current = gallery[article.id];
+      viewer.querySelector("#title").textContent = current.title;
+      viewer.classList.toggle("portrait", !current.responsive);
+      const link = article.querySelector(".project");
+      visit.href = link.href;
+      visit.querySelector("span").textContent = link.querySelector(".action").textContent;
+      switcher.replaceChildren(...current.shots.map(([label], i) => {
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.onclick = () => showShot(i);
+        return button;
+      }));
+      showShot(0);
+      viewer.showModal();
+    }
+
+    if (typeof viewer.showModal === "function") {
+      document.querySelectorAll(".preview").forEach(button => {
+        button.onclick = () => openPreview(button.closest("article"));
+      });
+      viewer.querySelector(".bar button").onclick = () => viewer.close();
+      viewer.onclick = event => {
+        if (event.target === viewer || event.target === stage) viewer.close();
+      };
+      viewer.onkeydown = event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        showShot(index + (event.key === "ArrowLeft" ? -1 : 1));
+        if (switcher.contains(document.activeElement)) switcher.children[index].focus();
+      };
+      stage.ontouchstart = e => { touch = e.touches.length === 1 ? e.touches[0] : null; };
+      stage.ontouchend = e => {
+        if (!touch) return;
+        const dx = e.changedTouches[0].clientX - touch.clientX;
+        const dy = e.changedTouches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) showShot(index + (dx < 0 ? 1 : -1));
+        touch = null;
+      };
+      viewer.onclose = () => stage.replaceChildren();
+      document.body.classList.add("can-preview");
+    }
+  </script>
 </body>
 </html>
