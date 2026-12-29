@@ -46,7 +46,9 @@ def assemble(out, root=ROOT):
     catalog = books / "countries"
     catalog.mkdir()
     template = (root / ".github/catalog.html").read_text(encoding="utf-8")
-    (catalog / "index.html").write_text(template.replace("<!--volumes-->", "".join(links)), encoding="utf-8")
+    (catalog / "index.html").write_text(
+        template.replace("<!--volumes-->", "".join(links)), encoding="utf-8", newline="\n"
+    )
     # The old entry point must serve the book at the same URL, including hash routes.
     # Only the deployment contains these aliases. Each volume is tracked exactly once.
     legacy = books / LEGACY_VOLUME
