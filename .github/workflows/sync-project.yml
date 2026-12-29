@@ -11,7 +11,8 @@ permissions: {}
 jobs:
   sync:
     if: >-
-      (github.repository == 'CochraneK/cris' || github.repository == 'CochraneK/neuropharm') &&
+      (github.repository == 'CochraneK/cris' || github.repository == 'CochraneK/neuropharm' ||
+       github.repository == 'CochraneK/drop-universe') &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
@@ -41,6 +42,7 @@ jobs:
           case "$GITHUB_REPOSITORY" in
             CochraneK/cris) dest=cris ;;
             CochraneK/neuropharm) dest=neuropharm ;;
+            CochraneK/drop-universe) dest=drop-universe ;;
             *) exit 1 ;;
           esac
           src="$RUNNER_TEMP/public-site"
