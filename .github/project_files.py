@@ -1,9 +1,14 @@
 """Files accepted from each independent website, checked before commit and deploy."""
 from pathlib import Path
+import re
 import sys
 
 
 FILES = {
+    "diqiu-admin": {
+        "index.html", "desk.js", "desk.css", "harbour.jpg", "store/index.bin", "store/owner.bin",
+        *(f"store/{i:02}-{kind}.bin" for i in range(1, 8) for kind in ("p", "g")),
+    },
     "drop-universe": {
         "aurora.html", "aurora.jpg", "community.html",
         "cover.jpg", "fleet-poster.png", "forest.jpg",
@@ -62,6 +67,13 @@ def validate(project, folder):
         actual.add(path.relative_to(folder).as_posix())
     if actual != expected:
         raise ValueError(f"{project}: unexpected files or missing public assets")
+    if project == "diqiu-admin":
+        for name in expected:
+            data = (folder / name).read_bytes()
+            if name.startswith("store/") and (not data.startswith(b"DQIV1\0") or len(data) <= 34):
+                raise ValueError("Unsealed invitation file")
+            if re.search(rb"DQ1-[A-Za-z0-9_-]{43}|#invite/[a-f0-9]{32}", data):
+                raise ValueError("Private invitation material in public files")
     if project == "neuropharm":
         page = (folder / "index.html").read_bytes()
         if page != (folder / "psychopharm.html").read_bytes():

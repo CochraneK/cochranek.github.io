@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041422">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'">
+  <title>滴球 · 私人邀请簿</title>
+  <link rel="icon" href="../compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./desk.css">
+  <script src="./desk.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m8 16 8-8M8 8l3-3a5.66 5.66 0 0 1 8 8l-3 3m0 0-3 3a5.66 5.66 0 0 1-8-8l3-3"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+  </svg>
+  <header>
+    <a href="../drop-universe/" id="brand" aria-label="进入滴球游戏">
+      <svg viewBox="0 0 30 39" aria-hidden="true"><path d="M15 1C12 10 2 15 2 24a13 13 0 0 0 26 0C28 15 18 10 15 1Z"/><ellipse cx="15" cy="23" rx="12.2" ry="4.9" transform="rotate(-29 15 23)" stroke-width="1"/><path d="m17 14 1.2 5.7L23 21l-4.8 1.2L17 28l-1.2-5.8L11 21l4.8-1.3Z" fill="currentColor" stroke="none"/><circle cx="11" cy="30" r=".9" fill="currentColor"/></svg>
+      滴球 <small lang="en">DIQIU</small>
+    </a>
+    <nav>
+      <a href="../drop-universe/share.html">公开海报</a>
+      <a id="home" href="../#diqiu"><svg aria-hidden="true"><use href="#back"/></svg>项目集</a>
+      <button id="exit" hidden><svg aria-hidden="true"><use href="#lock"/></svg>锁定</button>
+    </nav>
+  </header>
+  <main>
+    <section id="gate" aria-labelledby="gate-title">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#lock"/></svg>管理员入口</div>
+      <h1 id="gate-title">私人邀请簿</h1>
+      <p class="intro">为七位朋友下载专属海报和变形动图，<br>也可以复制各自的邀请链接。</p>
+      <a class="pill primary" id="github" href="https://github.com/CochraneK/drop-universe/releases/tag/untagged-8ad6253672d21109c9b4" target="_blank" rel="noopener noreferrer">去 GitHub 复制管理码<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="entry">
+        <input type="password" id="secret" placeholder="在这里粘贴管理码" aria-label="粘贴管理码" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="100" aria-describedby="feedback">
+        <button id="enter">解锁</button>
+      </div>
+      <p id="feedback" role="status">管理码仅在本页使用。离开时请锁定并清理剪贴板。</p>
+      <details>
+        <summary>在 GitHub 看到 404？</summary>
+        <p>请先登录有仓库写权限的账号，在<a href="https://github.com/CochraneK/drop-universe/releases" target="_blank" rel="noopener noreferrer">发布列表</a>找到「邀请簿管理钥匙」草稿。复制代码框中的整行文字，保留草稿。请勿输入 GitHub 密码或令牌。</p>
+      </details>
+      <noscript>需要启用 JavaScript 才能打开邀请簿。</noscript>
+    </section>
+    <aside id="location"><span lang="en">TROMSØ</span>挪威 · 特罗姆瑟</aside>
+    <section id="desk" hidden aria-label="管理七位朋友的邀请卡">
+      <div id="viewer">
+        <div id="frame">
+          <img id="preview" alt="" hidden>
+          <p id="loading" role="status"></p>
+          <button id="retry" hidden>重新加载</button>
+        </div>
+        <div id="switch" role="group" aria-label="预览类型">
+          <button id="still" aria-pressed="true">静态海报</button>
+          <button id="motion" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg>变形动图</button>
+        </div>
+      </div>
+      <div id="manage">
+        <div class="eyebrow">私人邀请簿 <span id="count"></span></div>
+        <div id="identity" aria-live="polite"><h1 id="person" tabindex="-1"></h1><span id="call"></span></div>
+        <div id="pilots" role="group" aria-label="选择朋友"></div>
+        <div id="saves">
+          <button id="png" class="pill primary"><svg aria-hidden="true"><use href="#get"/></svg>下载 PNG</button>
+          <button id="gif" class="pill"><svg aria-hidden="true"><use href="#get"/></svg>下载 GIF</button>
+        </div>
+        <button id="copy" class="pill"><svg aria-hidden="true"><use href="#link"/></svg>复制专属链接</button>
+        <input id="manual" aria-label="请手动复制这位朋友的专属链接" type="text" readonly hidden>
+        <p id="status" role="status"></p>
+        <div class="extra">
+          <button id="all"><svg aria-hidden="true"><use href="#get"/></svg>打包七人卡片</button>
+          <button id="owner"><svg aria-hidden="true"><use href="#lock"/></svg>CK 机主凭证</button>
+        </div>
+        <p class="hint">只把单张卡片发给本人。闲置 5 分钟或切到后台 30 秒后自动锁定。</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="warning">
+    <h2 id="warning"></h2><p id="warning-text"></p>
+    <div><button id="cancel" class="pill" autofocus>取消</button><button id="ready" class="pill primary">确认下载</button></div>
+  </dialog>
+</body>
+</html>

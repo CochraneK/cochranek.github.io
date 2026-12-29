@@ -329,6 +329,7 @@ dialog h2{font:500 27px var(--book);letter-spacing:.1em;margin:0}
   <p class="groundHelp">自由探索时按 X 唤出穿梭水滴。走进去或再按 X 跨境，用「换一境」改目的地，Esc 收起。森林中按 G 穿戴或收起机甲，林间只能步行。</p>
   <p class="groundHelp">在十八站自由模拟里按 U 仰望极光冠，再按返回。K 拍照，R 随机穿梭。</p>
   <p class="groundHelp">点飞行器或按 E 登机，按 F 变形，I 近看机体。B 打开机库，召回座驾或挑战城市问题。G 驾驶机甲或离舱，L 望向座驾。</p>
+  <p class="groundHelp">飞行中持续按 W、J 或「前进」，也可以把摇杆向前推住。满 5 秒后松手，飞船会继续前进并穿越水滴。点「停止」、按 S 或后拉摇杆可悬停。</p>
   <p class="groundHelp">起飞后按 R 扫描，选「环绕」从空中欣赏地标，也可选择水滴航线开启脉冲巡航。推动摇杆或按方向键接管。持续上升穿过水滴到达星云，水平飞到边界，会前往航向上最近的观景地。按 Q 下降或点「返航」飞回地球。</p>
   <p class="groundHelp">地貌、建筑与季节按当地特征模拟。实时预报仅影响地球的天空和天气，星云为虚构场景。</p>
 <a id="edition" href="aurora.html">打开独立极光页 ↗</a>
@@ -543,6 +544,17 @@ body:is(.piloting,.docking) :is(header,footer,#pad,#hide,#hint,#flow,#timeline,#
   background:repeating-linear-gradient(90deg,#cbfffaa3 0 1px,transparent 1px 11px);border-top:1px solid #a5fcec77}
 #speed{font-size:clamp(36px,4.2vw,66px);font-weight:300;letter-spacing:.04em;line-height:1.2;font-variant-numeric:tabular-nums}
 #telemetry{white-space:nowrap;font-size:14px;color:var(--mint)}
+#holdMount{height:0;position:relative}
+#flightHUD #cruiseHold{position:absolute;left:0;bottom:7px;min-height:39px;gap:7px;padding:7px 13px;
+  border:1px solid #bafdeb91;background:#051f30ea;color:#cffff2;letter-spacing:.02em;
+  font:500 13px/1.2 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px #010c1c4d}
+#flightHUD #cruiseHold::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+#flightHUD #cruiseHold.engaged{background:var(--mint);border-color:#c7fff0;color:#062b33}
+#flightHUD #cruiseHold.engaged::before{border-radius:2px;background:currentColor;border:0}
+#flightHUD #cruiseHold[hidden]{display:none}
+@media(max-width:640px),(max-height:560px){
+  #flightHUD #cruiseHold{font-size:12px;padding:6px 10px;bottom:5px;min-height:34px}
+}
 #altitude{font-variant-numeric:tabular-nums}
 #readout{font-size:13px;margin:4px 0}
 #throttle{width:min(230px,28vw);height:5px;background:#c7fff32e;margin:6px 0}
@@ -888,7 +900,9 @@ body:is(.piloting,.docking) :is(header,footer,#pad,#hide,#hint,#flow,#timeline,#
 
   <div id="pilotStatus" role="status"><span></span><small></small></div>
   <div class="instrument">
-    <div id="telemetry"><strong id="speed">0</strong> KM/H
+    <div id="telemetry">
+      <div id="holdMount"><button type="button" id="cruiseHold" title="取消自动巡航 · S" aria-keyshortcuts="S" hidden><span></span></button></div>
+      <strong id="speed">0</strong> KM/H
       <div id="throttle"><div></div></div>
       <div id="readout"><span id="verticalUnit">高度</span> <span id="altitude">0</span> m</div>
     </div>
@@ -896,7 +910,7 @@ body:is(.piloting,.docking) :is(header,footer,#pad,#hide,#hint,#flow,#timeline,#
       <div id="flightPad">
         <button data-fly="q" aria-label="降低高度">下降</button>
         <button data-fly="e" aria-label="提升高度">上升</button>
-        <button data-fly="w" aria-label="前进，长按加速" title="长按加速">前进</button>
+        <button data-fly="w" aria-label="前进，长按加速，按满 5 秒自动巡航" title="长按加速，按满 5 秒自动巡航">前进</button>
       </div>
       <div class="course">
         <button type="button" id="scanToggle" aria-controls="scanPanel" aria-keyshortcuts="R J" aria-pressed="false" title="扫描周边 · R">
@@ -910,7 +924,7 @@ body:is(.piloting,.docking) :is(header,footer,#pad,#hide,#hint,#flow,#timeline,#
           加速穿越
         </button>
       </div>
-      <div id="flightHelp">WASD 飞行　<span id="verticalKeys">Q / E 升降</span>　Shift 加速　R 扫描　J 巡航　空格穿越　F 变形　V 视角　C 正面　H 净屏</div>
+      <div id="flightHelp">WASD 飞行　<span id="verticalKeys">Q / E 升降</span>　Shift 加速　R 扫描　J 巡航　长按 W / J 5 秒自动巡航　空格穿越　F 变形　V 视角　C 正面　H 净屏</div>
     </div>
   </div>
 </section>
@@ -1487,6 +1501,7 @@ body:is(.docking,.clean,:not(.polar)) #fmAlert,body:has(#atlas:not([hidden]),dia
 body.sliding{--dial:clamp(86px,min(24vw,25dvh),111px)}
 body.sliding #pad,body.sliding #flightPad [data-fly="w"]{display:none}
 .sliding.polar:not(.clean,.docking):not(:has(#atlas:not([hidden]),#flightHUD.quiet,#flightHUD.inGate)) #stick{display:grid}
+.sliding.polar:has(#flightHUD.inGate) #stick.moving{display:grid}
 #stick svg{width:100%;height:100%;position:absolute;stroke:#e8fffbab;stroke-width:1.6}
 #stick span{display:grid;place-items:center;position:absolute;inset:30%;border:1px solid #c2ffe4a6;border-radius:50%;
   font:500 clamp(10px,2vw,12px) system-ui;white-space:nowrap;
@@ -8086,6 +8101,81 @@ function footprintShadow(parent,width,length){
   parent.add(m);return m;
 }
 
+// The duration belongs to an uninterrupted physical press, not the capped
+// simulation clock. A water crossing can take place before five seconds elapse.
+const autoCruise=(()=>{
+  const button=$('cruiseHold'),label=button.querySelector('span');
+  const duration=5000;
+  let input='',since=0,locked=false,fast=false,throttle=1;
+  function clear(){
+    input='';locked=fast=false;throttle=1;
+    button.hidden=true;
+    button.classList.remove('engaged');
+  }
+  function stop(){
+    const brake=locked;
+    clear();
+    if(brake&&run){
+      scanner.cancel();
+      delete run.buttons.w;
+      delete run.buttons.touch;
+      if(flightMode==='air')run.speed=run.thrust=run.reported=0;
+    }
+    return brake;
+  }
+  function press(source){
+    if(locked)return stop();
+    if(flightMode!=='air'||!run||input===source)return false;
+    clear();
+    input=source;
+    since=performance.now();
+    return false;
+  }
+  function tick(){
+    if(!input||locked||!run)return;
+    const left=duration-(performance.now()-since);
+    if(left>duration-800)return;
+    button.hidden=false;
+    if(left>0){
+      const text='自动巡航 '+Math.ceil(left/1000)+' s';
+      if(label.textContent!==text)label.textContent=text;
+      return;
+    }
+    locked=true;
+    throttle=input==='stick'?limit(slide.forward,.55,1):1;
+    fast=input==='pad'||input==='j'||!!run.buttons.shift||input==='stick'&&slide.fast;
+    button.classList.add('engaged');
+    label.textContent='自动巡航 · 停止';
+    window.chapters.sfx('signal');
+  }
+  function release(source,aborted=false){
+    if(input!==source)return;
+    // Release may be delivered before the next animation frame on slow devices.
+    if(aborted){stop();return}
+    tick();
+    if(!locked)clear();
+    else input='';
+  }
+  function stick(value){
+    if(value<-.2){stop();return}
+    if(locked)return;
+    if(value>=.55&&input!=='stick')press('stick');
+    else if(value<.3&&input==='stick')release('stick');
+  }
+  button.onclick=()=>{
+    releaseControls();
+    cv.focus({preventScroll:true});
+  };
+  return {press,release,stick,tick,stop,clear,
+    get carry(){return locked||!!input},
+    get holdingStick(){return input==='stick'},
+    get holdingPad(){return input==='pad'},
+    get active(){return locked},
+    get thrust(){return locked?throttle:input==='j'?1:0},
+    get boost(){return locked?fast:input==='j'}
+  };
+})();
+
 // Machines use world coordinates while the landing sites are rebuilt in
 // local coordinates. An airborne machine can therefore cross site changes.
 let parked=null,craft=null,machinesOn=true;
@@ -8661,10 +8751,12 @@ function pilotView(){
   $('land').disabled=flightMode==='landing';
   $('airPhoto').disabled=flightMode!=='air';
   $('destination').disabled=flightMode==='warp'||flightMode==='arrival';
-  $('flightPad').querySelectorAll('button').forEach(b=>b.disabled=flightMode!=='air');
+  $('flightPad').querySelectorAll('button').forEach(b=>{
+    b.disabled=flightMode!=='air'&&!(b.dataset.fly==='w'&&autoCruise.holdingPad);
+  });
 }
 function setFlightMode(next){
-  slide.stop();
+  if(!autoCruise.holdingStick)slide.stop();
   clearPassage(next==='warp'&&run.physical);
   run.liftPitch=null;
   flightMode=next;
@@ -8726,6 +8818,7 @@ function abortFlight(){
   setOceanFlight(false);
   setCosmicFlight(false);
   broadcast.locate(currentSite);
+  autoCruise.clear();
   releaseRig(craft);craft=run=null;
   steering=tapping=null;
   flightMode='walk';
@@ -8751,6 +8844,7 @@ function abortFlight(){
 }
 function landCraft(){
   if(!craft||flightMode==='landing')return;
+  autoCruise.clear();
   if(run.space||run.sea){
     if(flightMode==='air'&&craft.folding){run.returnQueued=true;return}
     if(flightMode!=='air')startPiloting();
@@ -8797,7 +8891,7 @@ function jump(to,incidence=null){
   run.physical=!!incidence;
   if(run.physical)run.pitch=run.startPitch;
   run.boom=false;
-  releaseControls();
+  releaseControls(run.physical);
   setFlightMode('warp');
   const label=siteLabel(site||locations[target]);
   const depart=(run.remote||currentSite).name;
@@ -8889,9 +8983,10 @@ function freeFlight(dt){
   run.heading+=turn*dt*1.41;
   run.bank=lerp(run.bank,turn*.42,1-Math.exp(-dt*5.6));
   run.pitch=limit(run.pitch+.92*dt*axis('arrowup','arrowdown'),-.89,1.17);
-  const throttle=limit(axis('w','s')+slide.forward,-1,1);
-  const touchBoost=held.touch&&run.age-held.touch>.86;
-  const fast=held.shift||touchBoost||slide.fast;
+  const manual=limit(axis('w','s')+slide.forward,-1,1);
+  const throttle=autoCruise.thrust>0?Math.max(manual,autoCruise.thrust):manual;
+  const touchBoost=held.touch!==undefined&&run.age-held.touch>.86;
+  const fast=held.shift||touchBoost||slide.fast||autoCruise.boost;
   const target=throttle*(run.sea?(fast?18:6.2):run.space?(fast?73:22):(fast?29:8.34));
   run.speed=lerp(run.speed,target,1-Math.exp(-dt*(throttle?2.3:4.2)));
   if(Math.abs(run.speed)<.018)run.speed=0;
@@ -8904,6 +8999,7 @@ function updateFlight(dt){
   if(!run)return;
   trail.tickSignal(dt);
   const a=run,rig=craft.structure;
+  autoCruise.tick();
   a.t+=dt;a.age+=dt;
   if(flightMode!=='air'&&a.offset)a.offset*=Math.exp(-dt*4.4);
   const reduced=motionPreference.matches;
@@ -9093,6 +9189,9 @@ function toggleFlightUI(){
 }
 function pilotKey(e,k){
   if(!craft||!run)return;
+  if((k==='w'||k==='s'||k==='j')&&!e.repeat&&autoCruise.active){
+    e.preventDefault();releaseControls();return;
+  }
   if(k==='escape'){
     e.preventDefault();
     if(e.repeat)return;
@@ -9103,7 +9202,12 @@ function pilotKey(e,k){
   if(e.target===$('destination')&&k===' ')return;
   if(['w','a','s','d','q','e','shift','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){
     e.preventDefault();
-    if(flightMode==='air')run.buttons[k]=1;
+    if(flightMode==='air'){
+      if(k==='w'&&!e.repeat)autoCruise.press('w');
+      if(k==='w'&&run.buttons.s)autoCruise.clear();
+      if(k!=='w'||!e.repeat||run.buttons.w)run.buttons[k]=1;
+    }
+    if(k==='s')autoCruise.clear();
     return;
   }
   if(k==='t'&&!e.repeat){trail.signal();return}
@@ -9111,20 +9215,41 @@ function pilotKey(e,k){
   e.preventDefault();
   if(e.repeat)return;
   if(k==='r')scanner.toggle();
-  if(k==='j')scanner.begin(run.sea?'local':'side');
+  if(k==='j'){
+    scanner.begin(run.sea?'local':'side');
+    if(scanner.active)autoCruise.press('j');
+  }
   if(k===' ')jump();
   if(k==='v')switchCamera();
   if(k==='c')setCamera(run.front?'follow':'front');
   if(k==='f')flipFlightForm();
   if(k==='h')toggleFlightUI();
 }
-addEventListener('keyup',e=>{if(run)delete run.buttons[e.key.toLowerCase()]});
-function releaseControls(){
+addEventListener('keyup',e=>{
+  if(!run)return;
+  const key=e.key.toLowerCase();
+  if(key==='w'||key==='j')autoCruise.release(key);
+  delete run.buttons[key];
+});
+function releaseControls(throughGate=false){
+  // Blur/visibility handlers also call this function with a DOM event.
+  const carry=throughGate===true&&autoCruise.carry;
+  if(!carry)autoCruise.stop();
   scanner.cancel();
-  slide.stop();
-  if(run)run.buttons={};
+  if(!autoCruise.holdingStick)slide.stop();
+  if(run){
+    const {w,touch,shift}=run.buttons;
+    run.buttons={};
+    if(carry&&w){
+      run.buttons.w=1;
+      if(touch!==undefined)run.buttons.touch=touch;
+      if(shift)run.buttons.shift=1;
+    }
+  }
   steering=tapping=null;
-  $('flightPad').querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  $('flightPad').querySelectorAll('button').forEach(b=>{
+    if(b.dataset.fly!=='w'||!autoCruise.holdingPad)b.classList.remove('active');
+  });
 }
 addEventListener('blur',releaseControls);
 document.addEventListener('visibilitychange',releaseControls);
@@ -9165,14 +9290,19 @@ for(const b of $('flightPad').querySelectorAll('[data-fly]')){
       run.pos.y=limit(run.pos.y+(key==='q'?-.44:.44),floor,ceiling);
     }
   }
+  let pointer=null;
   b.onpointerdown=e=>{
-    if(e.button!==0||flightMode!=='air')return;
-    b.setPointerCapture(e.pointerId);
+    if(e.button!==0||flightMode!=='air'||pointer!==null)return;
+    if(key==='w'&&autoCruise.press('pad'))return;
+    b.setPointerCapture(pointer=e.pointerId);
     run.buttons[key]=1;
     if(key==='w')run.buttons.touch=run.age;
     b.classList.add('active');nudge();
   };
-  b.onpointercancel=b.onlostpointercapture=()=>{
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
+    if(e.pointerId!==pointer)return;
+    pointer=null;
+    if(key==='w')autoCruise.release('pad',e.type!=='pointerup');
     b.classList.remove('active');
     if(run){
       delete run.buttons[key];
@@ -12013,6 +12143,7 @@ const scanner=(()=>{
   }
   function toggleScan(){
     if(!run||flightMode!=='air')return;
+    if(autoCruise.carry)releaseControls();
     if(pulse){cancel();return}
     if(!panel.hidden){stop();return}
     prepare();panel.hidden=false;
@@ -12080,6 +12211,7 @@ const scanner=(()=>{
     if(!pulse)return false;
     const a=run;
     if(slide.held||steering||Object.keys(a.buttons).length){
+      autoCruise.release('j',true);
       cancel();return false;
     }
     const weight=1-Math.exp(-dt*5.61);
@@ -12373,6 +12505,7 @@ const slide=(()=>{
   let id=null,x0=0,y0=0,reach=0,swipe=null;
   function release(e){
     if(e&&e.pointerId!==id)return;
+    if(id!==null)autoCruise.release('stick',e?.type!=='pointerup');
     axis.fast=axis.held=false;
     axis.forward=axis.side=0;
     stick.style.removeProperty('--dx');
@@ -12387,8 +12520,8 @@ const slide=(()=>{
     body.classList.toggle('sliding',touch&&mode.value==='slide');
     if(body.classList.contains('onTrail'))trail.sync();
     $('mobileGuide').textContent=mode.value==='slide'?
-      '左手滑动摇杆，推远加速。右手拖动画面转向。左右滑动地名可以换站。':
-      '按住方向键行走，拖动画面转向。飞行中长按前进加速。';
+      '左手推远加速，飞行中前推 5 秒自动巡航，向后拉停止。右手转向，左右滑动地名换站。':
+      '按住方向键行走，拖动画面转向。飞行中长按前进加速，按满 5 秒自动巡航，再点前进停止。';
   }
   mode.value=safeRead(storeKey)==='buttons'?'buttons':'slide';
   mode.onchange=()=>{safeSave(storeKey,mode.value);apply()};
@@ -12441,6 +12574,7 @@ const slide=(()=>{
     axis.side=drive*dx*unit;
     axis.forward=-drive*dy*unit;
     axis.fast=d>reach*1.34;
+    if(flightMode==='air'||autoCruise.holdingStick)autoCruise.stick(axis.forward);
     stick.classList.toggle('fast',axis.fast);
   }
   stick.onpointermove=steer;
@@ -13551,7 +13685,8 @@ function setLens(ratio){
 function resetView() {
   crossing.close();
   if(model)model.crownView=null;
-  trail.reset();slide.stop();
+  trail.reset();
+  if(!autoCruise.holdingStick)slide.stop();
   alternate=false;
   setLens(1);
   if($('vantage'))updateVantage();
@@ -16535,7 +16670,12 @@ body:has(dialog[open],#atlas:not([hidden]),#flightHUD.quiet,#fmAlert:not([hidden
  #crewPing{top:57%;font-size:12px;padding:4px 5px 4px 10px;column-gap:6px}
 }
 @media(max-width:420px){#crewPing{left:calc(50% - 22px);top:52%}}
-@media(max-height:480px){#crewPing{top:50%}}
+@media(max-height:480px){
+  #crewPing{top:50%}
+  body.piloting:has(#cruiseHold:not([hidden])) #crewPing{
+    left:auto;right:var(--edge);transform:translateY(-50%);
+  }
+}
 #wingNames{pointer-events:none;position:fixed;inset:0;z-index:3;overflow:hidden}
 body:not(.polar) #wingNames,body:is(.docking,.clean) #wingNames,body:has(#atlas:not([hidden]),#flightHUD.quiet) #wingNames{display:none}
 .wingLabel{position:absolute;transform:translate(-50%,-100%);font-size:12px;background:#00142296;border:1px solid #d5faff30;

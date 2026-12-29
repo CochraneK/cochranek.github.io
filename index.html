@@ -51,6 +51,10 @@
     #yihot {--accent:#b23b17}
     #voicemod {--accent:#7043ad}
     #diqiu {--accent:#086554}
+    #diqiu .admin {position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;
+      font-size:14px;min-height:44px;margin:5px 0 -8px;color:var(--accent);font-weight:550}
+    #diqiu .admin:hover {text-decoration:underline;text-underline-offset:4px}
+    #diqiu .admin svg {width:16px;height:16px}
     @media (min-width:761px) and (max-width:1023px) {
       #diqiu {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:inherit}
       #diqiu .cover {position:relative;grid-row:1/3;aspect-ratio:1200/630}
@@ -292,7 +296,10 @@
           <span class="action">进入世界<svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </h2>
-      <p>从挪威的夜港起飞，穿过一滴水，去森林、珊瑚海和星云。四境共 42 站，浏览器里可以一起玩。</p>
+      <div>
+        <p>从挪威的夜港起飞，穿过一滴水，去森林、珊瑚海和星云。四境共 42 站，浏览器里可以一起玩。</p>
+        <a class="admin" href="./diqiu-admin/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>管理邀请卡</a>
+      </div>
     </article>
   </main>
   <footer>

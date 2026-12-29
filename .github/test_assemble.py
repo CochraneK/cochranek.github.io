@@ -24,7 +24,8 @@ class CatalogTests(unittest.TestCase):
             for name in names:
                 path = self.root / project / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(project.encode())
+                sample = b"DQIV1\0" + bytes(40) if name.endswith(".bin") else project.encode()
+                path.write_bytes(sample)
 
     def add_volume(self, code, title):
         folder = self.root / "history-country" / code
@@ -56,7 +57,19 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse((self.out / "we-read").exists())
         for project, names in FILES.items():
             for name in names:
-                self.assertEqual((self.out / project / name).read_bytes(), project.encode())
+                self.assertEqual((self.out / project / name).read_bytes(), (self.root / project / name).read_bytes())
+
+    def test_requires_sealed_invitation_assets(self):
+        self.add_volume("vn", "Test")
+        (self.root / "diqiu-admin/store/04-p.bin").write_bytes(b"plain image")
+        with self.assertRaisesRegex(ValueError, "Unsealed"):
+            assemble(self.out, self.root)
+
+    def test_rejects_invitation_secrets_in_scripts(self):
+        self.add_volume("vn", "Test")
+        (self.root / "diqiu-admin/desk.js").write_bytes(b"DQ1-" + 43*b"x")
+        with self.assertRaisesRegex(ValueError, "Private"):
+            assemble(self.out, self.root)
 
     def test_rejects_extra_research_data(self):
         self.add_volume("vn", "Test")
