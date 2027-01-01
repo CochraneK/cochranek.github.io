@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#071623">
 <title>滴球 · DIQIU · Earth in a Drop</title>
-<meta name="diqiu-release" content="62834f788d4d76b5">
+<meta name="diqiu-release" content="2f03c3e3b50a74d7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2042%22%3E%0A%3Crect%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2211%22%20fill%3D%22%23062031%22/%3E%0A%3Cg%20stroke%3D%22%23bafce4%22%20stroke-width%3D%222.1%22%20fill%3D%22none%22%3E%0A%3Cpath%20d%3D%22M21%205C17%2014%209%2018%209%2025a12%2012%200%200%200%2024%200C33%2018%2025%2014%2021%205Z%22/%3E%0A%3Cellipse%20cx%3D%2222%22%20cy%3D%2224%22%20rx%3D%2210%22%20ry%3D%223.5%22%20transform%3D%22rotate%28-30%2022%2024%29%22/%3E%0A%3C/g%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2222%22%20r%3D%222.5%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <meta name="description" content="在森林中穿上机甲，潜入大堡礁，飞越极光与星云。用一滴水串起 42 处可自由探索的三维世界。">
 <meta property="og:type" content="website">
@@ -10765,7 +10765,25 @@ function whaleVoices(ctx,output){
       v.gain.gain.setTargetAtTime(v.level/(1+distance*.025),now,.19);
     }
   }
-  return {listen,stop};
+  // A single voice at the gate. Its level follows the same environmental
+  // bus as the free-swimming pod, including ducking beneath local radio.
+  function echo(){
+    const src=ctx.createBufferSource(),gain=ctx.createGain(),ear=ctx.createStereoPanner();
+    const t=ctx.currentTime;
+    src.buffer=voice(0);
+    src.playbackRate.value=1.074;
+    src.connect(gain).connect(ear).connect(output);
+    gain.gain.value=.038;
+    ear.pan.setValueAtTime(-.31,t);
+    ear.pan.linearRampToValueAtTime(.34,t+2.86);
+    src.onended=()=>{src.disconnect();gain.disconnect();ear.disconnect()};
+    src.start(t+.294);
+    return ()=>{
+      gain.gain.setTargetAtTime(0,ctx.currentTime,.04);
+      src.stop(ctx.currentTime+.18);
+    };
+  }
+  return {listen,stop,echo};
 }
 
 // Six schools share a single small fish mesh.
@@ -13104,16 +13122,18 @@ function dropGeometry(){
   return geo;
 }
 
-function makeDroplet(thumb,above=false,below=false){
+function makeDroplet(thumb,above=false,below=false,returning=false){
   const body=new T.Group(),preview=thumb?new T.Texture(thumb):null;
   if(preview&&thumb.complete&&thumb.naturalWidth)preview.needsUpdate=true;
   const poolView=below&&!live&&!historical?whaleWindow():null;
   const glass=dropGlass(),strength={value:1},approach={value:0};
+  const reprise=returning&&poolView?{value:0}:null;
   const uniforms={t:time,portrait:{value:poolView?.target.texture||preview},strength,approach,prism:waterTone,prismShift:waterTone.shift,prismSpeed:waterTone.speed,
     locality:glass.locality,centre:glass.centre,extent:glass.extent};
+  if(reprise)uniforms.returnPhase=reprise;
   const surface=new T.Mesh(dropGeometry(),new T.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms,
-    defines:{...(above?{COSMIC:1}:below?{PELAGIC:1}:{}),...(preview||poolView?{PREVIEW:1}:{})},
+    defines:{...(reprise?{REPRISE:1}:{}),...(above?{COSMIC:1}:below?{PELAGIC:1}:{}),...(preview||poolView?{PREVIEW:1}:{})},
     vertexShader:`
       attribute vec4 bead;
       uniform float t;
@@ -13155,6 +13175,9 @@ function makeDroplet(thumb,above=false,below=false){
       }`,
     fragmentShader:`
       uniform float t,strength,approach;
+      #ifdef REPRISE
+        uniform float returnPhase;
+      #endif
       uniform float prism,prismShift,prismSpeed;
       vec3 opal(float h){
         float p=fract(h+prismShift);
@@ -13170,7 +13193,7 @@ function makeDroplet(thumb,above=false,below=false){
       uniform vec2 centre,extent;
       varying vec3 viewPos,normalV,q;
       varying float radius,proximity;
-      `+noise+(above?cosmicClouds+tidalOrbit.lighting:'')+`
+      `+noise+(above?cosmicClouds+tidalOrbit.lighting:reprise?cosmicClouds:'')+`
       float soft(float x){return exp(-x*x);}
       vec3 localLight(vec2 v){
         vec2 uv=centre+v*extent;
@@ -13193,6 +13216,28 @@ function makeDroplet(thumb,above=false,below=false){
             vec2 sea=uv+.002*sin(12.*uv.yx+vec2(1.14,1.8)*t);
             c=texture2D(portrait,clamp(sea,.001,.999)).rgb;
             shafts*=.13;
+          #endif
+          #ifdef REPRISE
+            // The same distant clouds as the sky beyond the crossing.
+            // Only the refracting surface carries this view. No planet,
+            // second framebuffer, or stored screenshot on the fjord.
+            if(returnPhase<1.){
+              vec2 p=(uv-vec2(.5,.482))*vec2(3.79,2.68);
+              float tide=.56*length(p)+.063*sin(6.*p.x-4.*p.y+3.*returnPhase);
+              float opening=smoothstep(-.12,.25,returnPhase-tide-.125);
+              if(opening<1.){
+                vec2 a=p*(1.16+.19*returnPhase)+vec2(.31,-.1);
+                vec3 ray=normalize(vec3(a,-1.));
+                vec3 cloud=nebulaColour(ray);
+                vec2 s=uv*97.;
+                cloud+=vec3(.84,.88,1.)*smoothstep(.941,1.,hash(floor(s)))
+                           *(1.-smoothstep(.006,.17,length(fract(s)-.5)));
+                vec2 star=a-vec2(.531,.017);
+                cloud+=vec3(.56,.83,1.)*(.55*exp(-length(star)*10.)+
+                  1.32*exp(-length(star)*53.)+soft(149.*star.y)*exp(-7.*abs(star.x)));
+                c=mix(cloud,c,opening)+vec3(.16,.37,.49)*opening*(1.-opening);
+              }
+            }
           #endif
           return c+vec3(.32,.53,.54)*shafts*uv.y;
         #elif defined(PREVIEW)
@@ -13323,7 +13368,7 @@ function makeDroplet(thumb,above=false,below=false){
   surface.renderOrder=6;
   surface.onBeforeRender=glass.capture;
   body.add(surface);
-  return {body,preview,strength,approach,glass,poolView};
+  return {body,preview,strength,approach,glass,poolView,reprise};
 }
 
 // Attach the sphere to the walkable world with refracted light. Sample the
@@ -13591,7 +13636,9 @@ const crossing=(()=>{
   // Optional, deliberately separate from the shuffled decks. This is a
   // path through the existing worlds. It never lends or unlocks a craft.
   const film=['ilulissat','vavau','humboldt','haven','nebula'];
-  let scene=-1;
+  // After a complete circuit the next bead briefly holds the departing
+  // sky. It still opens to the ocean on the very first tap.
+  let scene=-1,returning=false;
   function spot(i){
     const key=film[i],chapter=chapterSets.findIndex(set=>set.some(s=>s.key===key));
     return {chapter,index:chapterSets[chapter].findIndex(s=>s.key===key)};
@@ -13610,10 +13657,11 @@ const crossing=(()=>{
   }
   function endFilm(){
     if(scene<0)return;
-    close();scene=-1;filmLabels();
+    close();scene=-1;returning=false;filmLabels();
   }
   function startFilm(key,view=false,surface=false){
     const pick=film.indexOf(key);
+    returning=key==='return'&&!view&&!surface;
     scene=Math.max(0,pick);
     const {chapter,index}=spot(scene);
     if(surface&&key==='vavau'){waterline.link(oceans[index],'ilulissat');return}
@@ -13635,8 +13683,11 @@ const crossing=(()=>{
   }
   function close(){
     if(!gate)return;
+    const resetLink=gate.homecoming&&location.hash==='#film/return';
+    gate.stopVoice?.();
     releasePortal(gate);
     gate=down=null;
+    if(resetLink)window.chapters.address();
     call.setAttribute('aria-expanded','false');
     panel.hidden=true;
     lastView='';reflectedAt=-1;
@@ -13687,8 +13738,11 @@ const crossing=(()=>{
     const site=chapterSets[chapter][index];
     const src=site.port===oceanPort?null:site.wood?globeMap.forestCover(site,scene>=0):site.realm?realmImages[site.key]:galleryImages[index];
     const image=src?new Image():null;
-    const portal=makeDroplet(image,false,site.port===oceanPort);
-    gate={...portal,chapter,index,age:0};
+    const homecoming=returning&&scene===0&&site.key==='vavau';
+    const portal=makeDroplet(image,false,site.port===oceanPort,homecoming&&!motionPreference.matches);
+    returning=false;
+    gate={...portal,chapter,index,age:0,homecoming};
+    if(homecoming)window.chapters.address();
     const point=ahead();
     gate.body.position.copy(point);
     gate.body.visible=!src;
@@ -13713,7 +13767,8 @@ const crossing=(()=>{
     $('weaveLabel').textContent=scene<0?site.country+'  /  '+site.title:'电影路线　'+order+' / '+film.length;
     call.setAttribute('aria-expanded','true');
     panel.hidden=false;
-    window.chapters.sfx('signal');
+    if(gate.reprise)gate.stopVoice=window.chapters.sfx('whaleEcho');
+    else window.chapters.sfx('signal');
     tick(0);
     lastView='';reflectedAt=-1;
   }
@@ -13745,7 +13800,10 @@ const crossing=(()=>{
     if(!gate||!available())return;
     const {chapter,index}=gate;
     if(scene<0)bags[chapter].pop();
-    else scene=(scene+1)%film.length;
+    else{
+      scene=(scene+1)%film.length;
+      returning=scene===0;
+    }
     window.chapters.sfx('drop');
     stopWalking();slide.stop();
     // Capture the drop with the departure scene. clearSite releases it
@@ -13769,6 +13827,12 @@ const crossing=(()=>{
       cross();return true;
     }
     gate.age+=dt;
+    if(gate.reprise&&gate.reprise.value<1){
+      // Give back the full whale view right away if the visitor walks
+      // towards the gate. Backing up must never rewind the memory.
+      gate.reprise.value=motionPreference.matches?1:Math.max(gate.reprise.value,
+        smoothRange(.84,2.76,gate.age),smoothRange(.03,.46,1-gap/gate.distance));
+    }
     const t=motionPreference.matches?1:smoothRange(0,.46,gate.age);
     gate.body.scale.setScalar(gate.radius*Math.max(.02,t));
     // Let the first whale read even on a phone. Keep ordinary travel
@@ -20195,12 +20259,22 @@ function viewpoint(){
 function chapterRoute(destination){
   return (!inPolar&&has3D?'#photo/':'#')+menu[i].dataset.scene+destination;
 }
-function address(){
+// Derive share links from the active public route. Never copy the incoming
+// hash or query: those can carry an invitation or the visitor's room.
+function publicView(share=false){
   const destination=viewpoint();
   const swim=inPolar&&has3D&&destination&&model?.afloat;
   const movie=inPolar&&has3D&&!!destination&&crossing.filmKey===(swim?.sea||currentSite).key;
-  const route=swim?(movie?'#film':'#ocean')+'/'+swim.sea.key+'/surface/'+swim.shore.key:
-    movie?'#film'+destination:chapterRoute(destination);
+  if(swim)return (movie?'#film':'#ocean')+'/'+swim.sea.key+'/surface/'+swim.shore.key;
+  if(!movie)return chapterRoute(destination);
+  if(currentSite.key==='ilulissat'&&alternate&&crossing.active?.poolView){
+    if(crossing.active.homecoming)return '#film/return';
+    if(share)return '#film';
+  }
+  return '#film'+destination;
+}
+function address(){
+  const route=publicView();
   if($('edition'))$('edition').href='aurora.html'+(inPolar?route:'#aurora');
   if(location.hash!==route){
     // Some file: browsers restrict replaceState. Keep the tabs usable.
@@ -20647,10 +20721,8 @@ addEventListener('resize',screenStatus);
 addEventListener('pagehide',freeScreen);
 screenStatus();
 const copyView=$('copyView'),linkField=$('viewLink'),copyLabel=copyView.querySelector('span');
-// Share the chapter and preset viewpoint only. Never forward the query
-// string, session state, or personal settings to another visitor.
 copyView.onclick=async()=>{
-  const link=location.origin+location.pathname+chapterRoute(viewpoint());
+  const link=location.origin+location.pathname+publicView(true);
   try{
     await navigator.clipboard.writeText(link);
     linkField.hidden=true;
@@ -20949,7 +21021,8 @@ function initSound(){
         tone(hz,hz*(1.36+i*.101),.096+i*.012,.009,Math.sin(5*i)*.54,
           t+delay+.013*i*i+.033*i);
       }
-    }else if(cue==='signal'){
+    }else if(cue==='whaleEcho')return voices.echo();
+    else if(cue==='signal'){
       cueTone(391,523,.55,.033,-.12,t);
       cueTone(782,1046,.79,.021,.14,t+.132);
     }else if(cue==='pulse'){
@@ -21129,7 +21202,7 @@ $('previous').onclick=()=>advance(-1);
 window.chapters={
   stop,interact,capture,finishPassage,locationChanged,address,tear,ripple,cycling:()=>cycle,silence:soundState,
   visit,forest:index=>visit(0,index),
-  sfx:cue=>{if(playing)audio?.sfx(cue)},
+  sfx:cue=>{if(playing)return audio?.sfx(cue)},
   submerge:enabled=>{underwater=enabled},
   engine:speed=>{if(playing||speed<0)audio?.engine(speed)},
   ambience:dist=>{if(playing)audio?.ambience(dist)},
